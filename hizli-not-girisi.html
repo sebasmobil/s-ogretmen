@@ -256,7 +256,7 @@ body.lk{position:fixed;left:0;right:0;width:100%}
 </style>
 </head>
 <body>
-<div id="vb"><span>Pro <span id="ver">2.0.15</span> | ©sebasmobil 2026 | AGPL v3.0</span></div>
+<div id="vb"><span>Pro <span id="ver">2.0.16</span> | ©sebasmobil 2026 | AGPL v3.0</span></div>
 <header>
   <h1>Hızlı Not Girişi</h1>
   <nav><button data-v="ex" class="on">Yazılılar</button><button data-v="st">Öğrenciler</button><a href="https://sebasmobil.github.io/s-ogretmen/not-doldurucu.html" target="_blank" rel="noopener" id="eoka">Not Doldurucu</a></nav>
@@ -983,5 +983,231 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#eo').hidden)$(
 if(!S.terms||!S.terms.ok)terms();else if(!S.noTour)setTimeout(tour,450);
 go('ex');
 </script>
+<!-- SBM-BRIDGE:BEGIN v1 (ortak tema köprüsü) -->
+<script>
+(function(){
+  if(window.SBMB)return;
+  var KT='sbm_theme',KC='sbm_color',KH='sbm_color_custom';
+  var ACC={blue:['#5b8eff','#3a6ef5'],rose:['#ff6b9d','#e11d78'],amber:['#f59e0b','#d97706'],green:['#10b981','#059669'],purple:['#a855f7','#9333ea'],cyan:['#22d3ee','#0891b2'],orange:['#fb923c','#ea580c'],mono:['#e2e8f0','#334155']};
+  var mq=null;try{mq=window.matchMedia('(prefers-color-scheme: dark)');}catch(e){}
+  function sys(){return mq?(mq.matches?'dark':'light'):'dark';}
+  function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsw(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function explicit(){var s=ls(KT);return(s==='light'||s==='dark')?s:null;}
+  function shared(){return explicit()||sys();}
+  function h2r(h){var n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255];}
+  function r2h(a){return'#'+a.map(function(v){return Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0');}).join('');}
+  function lum(a){function f(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}return 0.2126*f(a[0])+0.7152*f(a[1])+0.0722*f(a[2]);}
+  function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+  function fit(rgb,light){var i=0;while(i++<40){var L=lum(rgb);if(light&&L>0.28)rgb=mix(rgb,[0,0,0],0.06);else if(!light&&L<0.12)rgb=mix(rgb,[255,255,255],0.06);else break;}return rgb;}
+  function accentInfo(light){
+    var c=ls(KC);if(!c)return null;
+    var hex;
+    if(c==='custom'){hex=ls(KH);if(!/^#[0-9a-f]{6}$/i.test(hex||''))return null;}
+    else if(ACC[c])hex=ACC[c][light?1:0];else return null;
+    var rgb=fit(h2r(hex),light);hex=r2h(rgb);
+    return{hex:hex,hex2:r2h(mix(rgb,light?[0,0,0]:[255,255,255],0.18)),on:lum(rgb)>0.4?'#0b0e17':'#ffffff',rgb:rgb.map(Math.round).join(',')};
+  }
+  function setVars(map,a){
+    var st=document.documentElement.style;
+    for(var k in map){
+      if(!a){st.removeProperty(k);continue;}
+      st.setProperty(k,map[k].replace('{h}',a.hex).replace('{h2}',a.hex2).replace('{on}',a.on).replace('{rgb}',a.rgb));
+    }
+  }
+  window.SBMB={
+    sys:sys,
+    hook:function(cfg){
+      var last=null;
+      function cur(){try{var v=cfg.get();return(v==='light'||v==='dark')?v:null;}catch(e){return null;}}
+      function applyAccent(){
+        if(!cfg.vars)return;
+        var light=(cur()||shared())==='light';
+        setVars(cfg.vars,accentInfo(light));
+      }
+      function pull(){
+        var want=shared(),c=cur();
+        if(c!==want){try{cfg.set(want);}catch(e){}}
+        last=cur();applyAccent();
+      }
+      function push(){
+        var c=cur();
+        if(c===null||c===last)return;
+        last=c;
+        if(shared()!==c)lsw(KT,c);
+        applyAccent();
+      }
+      function start(){
+        if(explicit())pull();else{last=cur();applyAccent();}
+        try{
+          var mo=new MutationObserver(push);
+          mo.observe(document.documentElement,{attributes:true});
+          if(document.body)mo.observe(document.body,{attributes:true});
+        }catch(e){}
+      }
+      if(cfg.immediate&&explicit()){try{cfg.set(shared());}catch(e){}}
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+      window.addEventListener('load',function(){if(explicit())pull();else applyAccent();});
+      window.addEventListener('storage',function(e){
+        if(e.key===null||e.key===KT||e.key===KC||e.key===KH)pull();
+      });
+      if(mq){var f=function(){if(!explicit()){last=cur();applyAccent();}};if(mq.addEventListener)mq.addEventListener('change',f);}
+      setInterval(push,1500);
+    }
+  };
+})();
+
+try{SBMB.hook({get:function(){return document.documentElement.dataset.t||SBMB.sys()},set:function(m){S.theme=S.theme||{};S.theme.mode=m;save();applyTheme()}});}catch(e){}
+</script>
+<!-- SBM-BRIDGE:END -->
+<!-- SBM-POOL:BEGIN v1 (ortak öğrenci havuzu bağlantısı) -->
+<script>
+(function(){
+  if(window.SBMPool)return;
+  var K='sbm_pool_v1';
+  function uid(){return'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  function norm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim();}
+  function tr(s){return s.toLocaleUpperCase('tr');}
+  function normCls(c){
+    c=norm(c);if(!c)return'';
+    var m=/^(\d{1,2})\s*[-\/. ]?\s*([A-Za-zÇĞİÖŞÜçğıöşü]{1,3})$/.exec(c);
+    if(m)return m[1]+'/'+tr(m[2]);
+    m=/^(\d{1,2})\.?\s*sınıf\s*[-\/ ]?\s*([A-Za-zÇĞİÖŞÜçğıöşü]{1,3})?$/i.exec(c);
+    if(m)return m[1]+(m[2]?'/'+tr(m[2]):'');
+    return c;
+  }
+  function read(){
+    try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&Array.isArray(o.students))return o;}catch(e){}
+    return{v:1,rev:0,students:[]};
+  }
+  function write(o){o.rev=(o.rev||0)+1;o.updated=Date.now();try{localStorage.setItem(K,JSON.stringify(o));return true;}catch(e){return false;}}
+  function active(o){return(o||read()).students.filter(function(s){return!s.del;});}
+  function key(s){return norm(s.no)+'|'+normCls(s.cls);}
+  window.SBMPool={
+    K:K,uid:uid,norm:norm,normCls:normCls,read:read,write:write,active:active,key:key,
+    classes:function(){var m={};active().forEach(function(s){var c=normCls(s.cls)||'(sınıfsız)';m[c]=(m[c]||0)+1;});
+      return Object.keys(m).sort(function(a,b){return a.localeCompare(b,'tr',{numeric:true});}).map(function(c){return{cls:c,n:m[c]};});},
+    byId:function(id){var r=read().students;for(var i=0;i<r.length;i++)if(r[i].id===id)return r[i];return null;},
+    /* liste: [{no,name,cls,ozel}]; mode: 'add' (ekle/güncelle) | 'replace' (listede olmayanlar silinmiş işaretlenir) */
+    merge:function(list,mode){
+      var o=read(),idx={};o.students.forEach(function(s){idx[key(s)]=s;});
+      var seen={},add=0,upd=0,gone=0,now=Date.now();
+      list.forEach(function(r){
+        var s={no:norm(r.no),name:norm(r.name),cls:normCls(r.cls)};if(!s.name)return;
+        var k=key(s);seen[k]=1;var ex=idx[k];
+        if(ex){var ch=(ex.name!==s.name)||ex.del;ex.name=s.name;if(ex.del){ex.del=0;}if(r.ozel)ex.ozel=1;if(ch){ex.u=now;upd++;}}
+        else{var n={id:uid(),no:s.no,name:s.name,cls:s.cls,u:now};if(r.ozel)n.ozel=1;o.students.push(n);idx[k]=n;add++;}
+      });
+      if(mode==='replace'){o.students.forEach(function(s){if(!s.del&&!seen[key(s)]){s.del=1;s.u=now;gone++;}});}
+      write(o);return{add:add,upd:upd,gone:gone};
+    },
+    remove:function(id){var o=read();o.students.forEach(function(s){if(s.id===id){s.del=1;s.u=Date.now();}});write(o);},
+    save:function(id,f){var o=read(),found=null;o.students.forEach(function(s){if(s.id===id)found=s;});
+      if(!found){found={id:uid(),u:0};o.students.push(found);}
+      found.no=norm(f.no);found.name=norm(f.name);found.cls=normCls(f.cls);found.del=0;found.u=Date.now();if(f.ozel!==undefined){if(f.ozel)found.ozel=1;else delete found.ozel;}
+      write(o);return found;}
+  };
+})();
+
+(function(){
+  if(!window.SBMPool||SBMPool.dialog)return;
+  var P=SBMPool;
+  function mkKey(ad){return function(x){return ad.noClass?P.norm(x.no):P.key(x);};}
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  var css='#sbmpBg{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}'+
+  '#sbmpBox{width:100%;max-width:520px;max-height:86vh;overflow:auto;box-sizing:border-box;padding:16px 16px 22px;border-radius:18px 18px 0 0;background:var(--card,var(--bg2,var(--surface,var(--panel,Canvas))));color:var(--text,var(--tx,var(--ink,var(--tc,CanvasText))));border:1px solid rgba(128,128,128,.35);-webkit-overflow-scrolling:touch}'+
+  '#sbmpBox *{box-sizing:border-box}#sbmpBox h3{margin:0 0 4px;font-size:16px}#sbmpBox p{margin:0 0 10px;font-size:12.5px;opacity:.75;line-height:1.5}'+
+  '.sbmp-tabs{display:flex;gap:6px;margin:8px 0 12px}.sbmp-tabs button{flex:1;padding:9px 6px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font-size:13px;font-weight:600}'+
+  '.sbmp-tabs button.on{background:var(--accent,var(--ac,var(--pri,var(--btn,#2563eb))));border-color:transparent;color:var(--onac,#fff)}'+
+  '.sbmp-li{display:flex;gap:9px;align-items:center;padding:8px 4px;border-bottom:1px solid rgba(128,128,128,.25);font-size:13px}.sbmp-li input{width:18px;height:18px;flex-shrink:0}.sbmp-li .n{flex:1;min-width:0}.sbmp-li .s{font-size:11px;opacity:.65;white-space:nowrap}'+
+  '.sbmp-b{padding:10px 14px;border-radius:10px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font-size:13px;font-weight:700}.sbmp-b.p{background:var(--accent,var(--ac,var(--pri,var(--btn,#2563eb))));border-color:transparent;color:var(--onac,#fff)}'+
+  '.sbmp-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.sbmp-sel{width:100%;padding:9px;border-radius:10px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font-size:15px;margin-bottom:8px}.sbmp-ch{font-size:12px;opacity:.85}.sbmp-ch del{opacity:.6}';
+  P.dialog=function(ad){
+    var old=document.getElementById('sbmpBg');if(old)old.remove();
+    if(!document.getElementById('sbmpCss')){var st=document.createElement('style');st.id='sbmpCss';st.textContent=css;document.head.appendChild(st);}
+    var bg=document.createElement('div');bg.id='sbmpBg';
+    bg.innerHTML='<div id="sbmpBox"><h3>👥 Öğrenci havuzu</h3><p id="sbmpInfo"></p><div id="sbmpTgt"></div><div class="sbmp-tabs"><button data-t="pull" class="on">Havuzdan çek</button><button data-t="upd">Havuzla güncelle</button></div><div id="sbmpBody"></div></div>';
+    document.body.appendChild(bg);
+    var K=mkKey(ad);var box=bg.firstChild,body=box.querySelector('#sbmpBody'),tab='pull',target=null;
+    function close(){bg.remove();}
+    bg.onclick=function(e){if(e.target===bg)close();};
+    var pool=P.active();
+    var note=ad.note?ad.note():'';box.querySelector('#sbmpInfo').textContent=(note?note+' ':'')+(pool.length?('Havuzda '+pool.length+' öğrenci var. Çekilen öğrenciler bu uygulamada kopyalanır; yalnızca ad, numara ve sınıf havuzla eşlenir.'):'Havuz boş. Ana uygulamadaki 🗂️ Veri merkezi › Öğrenciler bölümünden öğrenci listesi yükleyin.');
+    if(ad.targets){
+      var ts=ad.targets();if(ts&&ts.length){target=ts[0].id;var cur=ad.currentTarget&&ad.currentTarget();if(cur!=null)target=cur;
+        var h='<label style="font-size:12px;opacity:.75">'+esc(ad.targetLabel||'Hedef')+'</label><select class="sbmp-sel" id="sbmpT">'+ts.map(function(t){return'<option value="'+esc(t.id)+'"'+(String(t.id)===String(target)?' selected':'')+'>'+esc(t.name)+'</option>';}).join('')+'</select>';
+        box.querySelector('#sbmpTgt').innerHTML=h;box.querySelector('#sbmpT').onchange=function(){target=this.value;render();};}
+    }
+    box.querySelectorAll('.sbmp-tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;box.querySelectorAll('.sbmp-tabs button').forEach(function(x){x.classList.toggle('on',x===b);});render();};});
+    function mine(){return ad.list(target)||[];}
+    function render(){tab==='pull'?renderPull():renderUpd();}
+    function renderPull(){
+      var cur=mine(),byPid={},byKey={};
+      cur.forEach(function(c){if(c.pid)byPid[c.pid]=c;byKey[K(c)]=c;});
+      var cls={};
+      pool.forEach(function(s){var c=P.normCls(s.cls)||'(sınıfsız)';(cls[c]=cls[c]||{all:[],fresh:[]}).all.push(s);if(!byPid[s.id]&&!byKey[K(s)])cls[c].fresh.push(s);});
+      var names=Object.keys(cls).sort(function(a,b){return a.localeCompare(b,'tr',{numeric:true});});
+      if(!names.length){body.innerHTML='<p>Çekilecek öğrenci yok.</p><div class="sbmp-row"><button class="sbmp-b" id="sbmpX">Kapat</button></div>';body.querySelector('#sbmpX').onclick=close;return;}
+      var anyPre=!ad.preselect||names.some(function(c){return cls[c].fresh.length&&ad.preselect(c);});var h='<p>Eklenecek sınıfları işaretleyin. Zaten listede olan öğrenciler tekrar eklenmez; eşleşenler havuza bağlanır.</p>';
+      names.forEach(function(c){var o=cls[c];h+='<label class="sbmp-li"><input type="checkbox" class="sbmpC" data-c="'+esc(c)+'"'+(o.fresh.length&&(!anyPre||!ad.preselect||ad.preselect(c))?' checked':'')+'><span class="n">'+esc(c)+'</span><span class="s">'+o.fresh.length+' yeni · '+(o.all.length-o.fresh.length)+' mevcut</span></label>';});
+      h+='<div class="sbmp-row"><button class="sbmp-b" id="sbmpX">Vazgeç</button><button class="sbmp-b p" id="sbmpGo">Seçilenleri ekle</button></div>';
+      body.innerHTML=h;body.querySelector('#sbmpX').onclick=close;
+      body.querySelector('#sbmpGo').onclick=function(){
+        var sel={};body.querySelectorAll('.sbmpC:checked').forEach(function(x){sel[x.dataset.c]=1;});
+        var add=0,link=0;
+        pool.forEach(function(s){var c=P.normCls(s.cls)||'(sınıfsız)';if(!sel[c])return;
+          if(byPid[s.id])return;var ex=byKey[K(s)];
+          if(ex){ad.link(ex.ref,s.id);link++;}else{ad.add(s,target);add++;}});
+        ad.done(add+link);
+        close();T(ad,add+' öğrenci eklendi'+(link?' · '+link+' mevcut öğrenci havuza bağlandı':''));
+      };
+    }
+    function renderUpd(){
+      var cur=mine(),byKey={},ch=[],gone=[],lk=[];
+      pool.forEach(function(s){byKey[K(s)]=s;});
+      cur.forEach(function(c){
+        if(c.pid){var s=P.byId(c.pid);
+          if(!s||s.del){gone.push(c);return;}
+          var f={};if(P.norm(c.name)!==s.name)f.name=s.name;if(P.norm(c.no)!==s.no)f.no=s.no;if(!ad.noClass&&P.normCls(c.cls)!==P.normCls(s.cls)&&ad.clsDiffers!==false)f.cls=s.cls;
+          if(Object.keys(f).length)ch.push({c:c,f:f});
+        }else{var m=byKey[K(c)];if(m)lk.push({c:c,s:m});}
+      });
+      var h='';
+      if(!ch.length&&!gone.length&&!lk.length)h+='<p>Her şey güncel: havuzdan değişiklik yok.</p>';
+      if(ch.length){h+='<p><b>'+ch.length+'</b> öğrencide değişiklik var. Yalnızca ad, numara ve sınıf güncellenir; notlar ve diğer verilere dokunulmaz.</p>';
+        ch.forEach(function(x,i){var t=[];['name','no','cls'].forEach(function(k){if(x.f[k]!==undefined)t.push('<span class="sbmp-ch">'+({name:'ad',no:'no',cls:'sınıf'})[k]+': <del>'+esc(x.c[k])+'</del> → '+esc(x.f[k])+'</span>');});
+          h+='<label class="sbmp-li"><input type="checkbox" class="sbmpU" data-i="'+i+'" checked><span class="n"><b>'+esc(x.c.name)+'</b><br>'+t.join('<br>')+'</span></label>';});}
+      if(lk.length)h+='<label class="sbmp-li"><input type="checkbox" id="sbmpL" checked><span class="n"><b>'+lk.length+'</b> öğrenci havuzdaki kayıtla eşleşiyor (aynı no ve sınıf); havuza bağlansın</span></label>';
+      if(gone.length){h+='<p style="margin-top:10px">⚠️ <b>'+gone.length+'</b> öğrenci havuzdan silinmiş. Bu uygulamada <b>silinmez</b>; kontrol edebilmeniz için aşağıda listelendi: '+gone.slice(0,8).map(function(g){return esc(g.name);}).join(', ')+(gone.length>8?'…':'')+'</p>';}
+      h+='<div class="sbmp-row"><button class="sbmp-b" id="sbmpX">Kapat</button>'+((ch.length||lk.length)?'<button class="sbmp-b p" id="sbmpGo">Uygula</button>':'')+'</div>';
+      body.innerHTML=h;body.querySelector('#sbmpX').onclick=close;
+      var go=body.querySelector('#sbmpGo');if(go)go.onclick=function(){
+        var n=0;body.querySelectorAll('.sbmpU:checked').forEach(function(x){var it=ch[+x.dataset.i];ad.update(it.c.ref,it.f);n++;});
+        var l=body.querySelector('#sbmpL');if(l&&l.checked)lk.forEach(function(x){ad.link(x.c.ref,x.s.id);n++;});
+        ad.done(n);close();T(ad,n+' kayıt havuzla güncellendi');
+      };
+    }
+    render();
+  };
+  function T(ad,m){if(ad.toast){ad.toast(m);return;}var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font:13px system-ui;z-index:2147483001;max-width:88vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
+  P.fab=function(label){var b=document.createElement('button');b.type='button';b.textContent=label||'👥 Havuzdan çek / güncelle';return b;};
+})();
+
+(function(){try{
+
+var AD={
+ list:function(){return S.st.map(function(s){return{ref:s,pid:s.pid,no:s.no,name:s.name,cls:s.cls};});},
+ add:function(p){var o={id:uid(),no:p.no,name:p.name,cls:p.cls,pid:p.id};if(p.ozel)o.ozel=true;S.st.push(o);},
+ update:function(r,f){for(var k in f)r[k]=f[k];},
+ link:function(r,pid){r.pid=pid;},
+ done:function(n){if(n){sortS();save();fillCls();rS();}},
+ toast:function(m){toast(m);}
+};
+var a=document.getElementById('impbtn'),row=a&&a.closest('.row');
+if(row){var b=SBMPool.fab();b.className='b';b.style.cssText='width:100%;margin:6px 0 0';b.onclick=function(){SBMPool.dialog(AD);};row.parentNode.insertBefore(b,row.nextSibling);}
+
+}catch(e){console.warn("SBMPool",e);}})();
+</script>
+<!-- SBM-POOL:END -->
 </body>
 </html>
