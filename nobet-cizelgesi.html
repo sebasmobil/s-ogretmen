@@ -100,7 +100,7 @@ button.r{background:#dc2626;color:#fff;padding:4px 8px;font-size:13px}
 <script>(function(){var t=null;try{t=localStorage.getItem('nbt_tema')}catch(e){}var m=(t==='light'||t==='dark')?t:'auto';if(m==='auto')t=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';var r=document.documentElement;r.setAttribute('data-theme',t);r.setAttribute('data-tmode',m)})()</script>
 </head>
 <body>
-<div id="vbar" class="np">Pro 1.6 | ©sebasmobil | <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL v3.0</a></div>
+<div id="vbar" class="np">Pro 1.7 | ©sebasmobil | <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL v3.0</a></div>
 <header><span>Nöbetçi Öğrenci Çizelgesi</span>
  <button id="thm" aria-label="Tema" title="Tema">
   <svg class="au" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
@@ -1286,18 +1286,24 @@ try{SBMB.hook({get:function(){return document.documentElement.getAttribute('data
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   var css='#sbmpBg{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}'+
   '#sbmpBox{width:100%;max-width:520px;max-height:86vh;overflow:auto;box-sizing:border-box;padding:16px 16px 22px;border-radius:18px 18px 0 0;background:var(--card,var(--bg2,var(--surface,var(--panel,Canvas))));color:var(--text,var(--tx,var(--ink,var(--tc,CanvasText))));border:1px solid rgba(128,128,128,.35);-webkit-overflow-scrolling:touch}'+
-  '#sbmpBox *{box-sizing:border-box}#sbmpBox h3{margin:0 0 4px;font-size:16px}#sbmpBox p{margin:0 0 10px;font-size:12.5px;opacity:.75;line-height:1.5}'+
+  '#sbmpBox *{box-sizing:border-box}#sbmpBox h3,#sbmpBox p,#sbmpBox label,#sbmpBox span,#sbmpBox div{color:inherit}#sbmpBox select,#sbmpBox option{color:var(--sbmp-fg,#000);background-color:transparent}[data-sbmp=dark] select option{background:#1c1f2a}#sbmpBox h3{margin:0 0 4px;font-size:16px}#sbmpBox p{margin:0 0 10px;font-size:12.5px;opacity:.75;line-height:1.5}'+
   '.sbmp-tabs{display:flex;gap:6px;margin:8px 0 12px}.sbmp-tabs button{flex:1;padding:9px 6px;border-radius:10px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit;font-size:13px;font-weight:600}'+
-  '.sbmp-tabs button.on{background:var(--accent,var(--ac,var(--pri,var(--btn,#2563eb))));border-color:transparent;color:var(--onac,#fff)}'+
+  '.sbmp-tabs button.on{background:var(--accent,var(--ac,var(--pri,var(--btn,#2563eb))));border-color:transparent;color:#fff}'+
   '.sbmp-li{display:flex;gap:9px;align-items:center;padding:8px 4px;border-bottom:1px solid rgba(128,128,128,.25);font-size:13px}.sbmp-li input{width:18px;height:18px;flex-shrink:0}.sbmp-li .n{flex:1;min-width:0}.sbmp-li .s{font-size:11px;opacity:.65;white-space:nowrap}'+
-  '.sbmp-b{padding:10px 14px;border-radius:10px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font-size:13px;font-weight:700}.sbmp-b.p{background:var(--accent,var(--ac,var(--pri,var(--btn,#2563eb))));border-color:transparent;color:var(--onac,#fff)}'+
-  '.sbmp-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.sbmp-sel{width:100%;padding:9px;border-radius:10px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font-size:15px;margin-bottom:8px}.sbmp-ch{font-size:12px;opacity:.85}.sbmp-ch del{opacity:.6}';
+  '.sbmp-b{padding:10px 14px;border-radius:10px;border:1px solid rgba(128,128,128,.45);background:transparent;color:var(--sbmp-fg,inherit);font-size:13px;font-weight:700}.sbmp-b.p{background:var(--accent,var(--ac,var(--pri,var(--btn,#2563eb))));border-color:transparent;color:#fff}'+
+  '.sbmp-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.sbmp-sel{width:100%;padding:9px;border-radius:10px;border:1px solid rgba(128,128,128,.45);background:transparent;color:var(--sbmp-fg,inherit);font-size:15px;margin-bottom:8px}.sbmp-ch{font-size:12px;opacity:.85}.sbmp-ch del{opacity:.6}';
   P.dialog=function(ad){
     var old=document.getElementById('sbmpBg');if(old)old.remove();
     if(!document.getElementById('sbmpCss')){var st=document.createElement('style');st.id='sbmpCss';st.textContent=css;document.head.appendChild(st);}
     var bg=document.createElement('div');bg.id='sbmpBg';
     bg.innerHTML='<div id="sbmpBox"><h3>👥 Öğrenci havuzu</h3><p id="sbmpInfo"></p><div id="sbmpTgt"></div><div class="sbmp-tabs"><button data-t="pull" class="on">Havuzdan çek</button><button data-t="upd">Havuzla güncelle</button></div><div id="sbmpBody"></div></div>';
     document.body.appendChild(bg);
+    var box0=bg.firstChild;
+    (function(){function lum(c){var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(c||'');if(!m)return null;if(m[4]!==undefined&&+m[4]<0.5)return null;return(0.299*m[1]+0.587*m[2]+0.114*m[3])/255;}
+      var L=null,e=document.body;while(e&&L===null){L=lum(getComputedStyle(e).backgroundColor);e=e.parentElement;}
+      if(L===null){var h=document.documentElement;L=(h.getAttribute('data-theme')==='dark'||h.classList.contains('dark')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?0:1;}
+      var dark=L<0.5;box0.style.setProperty('background',dark?'#1c1f2a':'#ffffff','important');box0.style.setProperty('color',dark?'#f2f4f8':'#14161c','important');
+      box0.style.setProperty('--sbmp-fg',dark?'#f2f4f8':'#14161c');box0.setAttribute('data-sbmp',dark?'dark':'light');})();
     var K=mkKey(ad);var box=bg.firstChild,body=box.querySelector('#sbmpBody'),tab='pull',target=null;
     function close(){bg.remove();}
     bg.onclick=function(e){if(e.target===bg)close();};
