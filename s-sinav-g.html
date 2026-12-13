@@ -360,7 +360,7 @@
       <div class="min-w-0 flex-1 sm:flex-initial">
         <div class="flex items-center gap-1.5 w-full sm:w-auto">
           <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">S-Sınav</h1>
-          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.61</span>
+          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.64</span>
           <div class="ml-auto sm:ml-1.5 flex items-center gap-1.5 shrink-0">
             <button id="btn-open-projects" class="p-1.5 md:px-2.5 md:py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center gap-1.5 transition shrink-0" title="Sınav Projeleri (Çoklu Proje Geçişi)" aria-label="Sınav Projeleri">
               <i data-lucide="folder-kanban" class="w-4 h-4"></i>
@@ -1261,7 +1261,7 @@
       </div>
 
       <!-- Mini Word Toolbar -->
-      <div id="tq-toolbar" class="px-3 py-2 border-b border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 flex flex-wrap items-center gap-1.5 text-xs shrink-0">
+      <div id="tq-toolbar" class="px-2.5 py-1.5 border-b border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 flex flex-wrap items-center gap-1.5 text-xs shrink-0 max-h-[36vh] sm:max-h-none overflow-y-auto">
         <select id="tq-font" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Yazı Tipi">
           <option value="Arial, Helvetica, sans-serif">Arial (Sans)</option>
           <option value="Times New Roman, Georgia, serif">Times (Serif)</option>
@@ -1320,46 +1320,48 @@
           <button type="button" data-tq-cmd="removeFormat" class="tq-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-rose-600 dark:text-rose-400 text-[11px] font-semibold hover:bg-rose-50" title="Biçimlendirmeyi Temizle">Biçim Sil</button>
         </div>
 
-        <div id="tq-table-bar" class="hidden w-full flex items-center gap-1 flex-wrap pt-1 border-t border-slate-200/80 dark:border-slate-800">
-          <span class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mr-0.5">Tablo:</span>
-          <button type="button" data-tq-tbl="addRow" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50">+ Satır</button>
-          <button type="button" data-tq-tbl="delRow" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50">- Satır</button>
-          <button type="button" data-tq-tbl="addCol" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50">+ Sütun</button>
-          <button type="button" data-tq-tbl="delCol" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50">- Sütun</button>
-          <select id="tq-tbl-width" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Tablo Genişliği">
-            <option value="100">Genişlik %100</option>
-            <option value="85">Genişlik %85</option>
-            <option value="70">Genişlik %70</option>
-            <option value="50">Genişlik %50</option>
-          </select>
-          <button type="button" data-tq-tbl="alignLeft" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Sola Hizala">T-Sol</button>
-          <button type="button" data-tq-tbl="alignCenter" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Ortala">T-Orta</button>
-          <button type="button" data-tq-tbl="alignRight" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Sağa Hizala">T-Sağ</button>
-          <button type="button" data-tq-tbl="colNarrow" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Aktif Sütunu Daralt">Sütun -</button>
-          <button type="button" data-tq-tbl="colWiden" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Aktif Sütunu Genişlet">Sütun +</button>
-          <button type="button" data-tq-tbl="colEqual" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Sütunları Eşitle">Eşitle</button>
-          <select id="tq-tbl-border" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Tablo Kenarlığı">
-            <option value="1">Kenarlık: İnce</option>
-            <option value="2">Kenarlık: Kalın</option>
-            <option value="0">Kenarlık: Yok</option>
-          </select>
-          <select id="tq-tbl-pad" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Hücre İç Boşluğu">
-            <option value="6">Boşluk: Normal</option>
-            <option value="3">Boşluk: Sıkı</option>
-            <option value="10">Boşluk: Geniş</option>
-          </select>
-          <button type="button" data-tq-tbl="toggleHeader" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="İlk Satırı Başlık Yap">Başlık</button>
-          <button type="button" data-tq-tbl="toggleZebra" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Satırları Alacalı Renklendir">Zebra</button>
-          <button type="button" data-tq-tbl="valign" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Hücre Dikey Hiza (Üst/Orta/Alt)">Dikey</button>
-          <label class="flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 cursor-pointer" title="Hücre Arka Plan Rengi">
-            <span>Dolgu</span>
-            <input id="tq-cell-bg" type="color" value="#eff6ff" class="w-4 h-4 rounded cursor-pointer border-0 bg-transparent p-0" />
-          </label>
-          <button type="button" data-tq-tbl="clearCellBg" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100" title="Hücre Rengini Temizle">Dolgu Sil</button>
-          <button type="button" id="tq-delete-table" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-[11px] font-semibold hover:bg-rose-50" title="İmlecin bulunduğu veya son eklenen tabloyu sil">Tablo Sil</button>
+        <div id="tq-table-bar" class="hidden w-full flex items-center gap-1.5 overflow-x-auto flex-nowrap pt-1.5 border-t border-slate-200/80 dark:border-slate-800" style="-webkit-overflow-scrolling: touch;">
+          <!-- Grup 1: Satır / Sütun + Sil -->
+          <div class="inline-flex items-center gap-0.5 shrink-0 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg p-0.5">
+            <span class="text-[9px] font-bold uppercase text-slate-400 px-1 shrink-0">Yapı</span>
+            <button type="button" data-tq-tbl="addRow" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50">+Satır</button>
+            <button type="button" data-tq-tbl="delRow" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-rose-50">-Satır</button>
+            <span class="text-slate-300 dark:text-slate-600 text-[10px]">|</span>
+            <button type="button" data-tq-tbl="addCol" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50">+Sütun</button>
+            <button type="button" data-tq-tbl="delCol" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-rose-50">-Sütun</button>
+          </div>
+          <button type="button" id="tq-delete-table" class="shrink-0 px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-[11px] font-bold whitespace-nowrap hover:bg-rose-100" title="Tabloyu Sil">Tablo Sil</button>
+
+          <!-- Grup 2: Boyut & Hiza -->
+          <div class="inline-flex items-center gap-0.5 shrink-0 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg p-0.5">
+            <span class="text-[9px] font-bold uppercase text-slate-400 px-1 shrink-0">Boyut</span>
+            <button type="button" id="tq-tbl-width-btn" class="px-1.5 py-0.5 rounded text-[11px] font-bold whitespace-nowrap text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50" title="Tablo Genişliğini Değiştir">%100</button>
+            <button type="button" data-tq-tbl="alignLeft" class="tq-tbl-align px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Sola Hizala">Sol</button>
+            <button type="button" data-tq-tbl="alignCenter" class="tq-tbl-align px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Ortala">Orta</button>
+            <button type="button" data-tq-tbl="alignRight" class="tq-tbl-align px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Sağa Hizala">Sağ</button>
+            <span class="text-slate-300 dark:text-slate-600 text-[10px]">|</span>
+            <button type="button" data-tq-tbl="colNarrow" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Aktif Sütunu Daralt">Süt-</button>
+            <button type="button" data-tq-tbl="colWiden" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Aktif Sütunu Genişlet">Süt+</button>
+            <button type="button" data-tq-tbl="colEqual" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Sütunları Eşitle">Eşit</button>
+          </div>
+
+          <!-- Grup 3: Stil & Renk -->
+          <div class="inline-flex items-center gap-0.5 shrink-0 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg p-0.5">
+            <span class="text-[9px] font-bold uppercase text-slate-400 px-1 shrink-0">Stil</span>
+            <button type="button" id="tq-tbl-border-btn" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Kenarlık Kalınlığı">Çizgi: İnce</button>
+            <button type="button" id="tq-tbl-pad-btn" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Hücre İç Boşluğu">Boşluk: Normal</button>
+            <button type="button" data-tq-tbl="toggleHeader" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="İlk Satırı Başlık Yap">Başlık</button>
+            <button type="button" data-tq-tbl="toggleZebra" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Satırları Alacalı Renklendir">Zebra</button>
+            <button type="button" data-tq-tbl="valign" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Hücre Dikey Hiza">Dikey</button>
+            <label class="flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 cursor-pointer hover:bg-blue-50" title="Hücre Rengi">
+              <span>Dolgu</span>
+              <input id="tq-cell-bg" type="color" value="#eff6ff" class="w-4 h-4 rounded cursor-pointer border-0 bg-transparent p-0" />
+            </label>
+            <button type="button" data-tq-tbl="clearCellBg" class="px-1.5 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap text-slate-500 hover:bg-slate-100" title="Hücre Rengini Temizle">Sil</button>
+          </div>
         </div>
 
-        <div class="w-full flex items-center gap-1 flex-wrap pt-1 border-t border-slate-200/80 dark:border-slate-800">
+        <div class="w-full flex items-center gap-1 overflow-x-auto flex-nowrap pt-1 border-t border-slate-200/80 dark:border-slate-800" style="-webkit-overflow-scrolling: touch;">
           <span class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mr-0.5">Semboller:</span>
           <button type="button" data-tq-sym="°" class="tq-sym px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-blue-50">°</button>
           <button type="button" data-tq-sym="±" class="tq-sym px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-blue-50">±</button>
@@ -1379,7 +1381,7 @@
       </div>
 
       <!-- Paper ContentEditable Area -->
-      <div class="flex-1 overflow-auto p-3 sm:p-5 bg-slate-200/70 dark:bg-slate-950/80">
+      <div class="flex-1 min-h-[120px] overflow-auto p-2.5 sm:p-5 bg-slate-200/70 dark:bg-slate-950/80">
         <div id="tq-editor" contenteditable="true" spellcheck="false" data-placeholder="Soru metninizi buraya yazın..." class="mx-auto max-w-2xl min-h-[240px] bg-white text-slate-900 rounded-xl border border-slate-300 shadow-sm p-4 outline-none focus:ring-2 focus:ring-indigo-500 text-[14px] leading-relaxed" style="font-family: Arial, Helvetica, sans-serif;"></div>
       </div>
 
@@ -1851,7 +1853,7 @@
     // =========================================================================
     // VERSION & STATE MANAGEMENT
     // =========================================================================
-    const APP_VERSION = 'v2.61';
+    const APP_VERSION = 'v2.64';
     const STORAGE_KEY = 'sinav_kagidi_pro_archive_v1';
     const THEME_KEY = 'sinav_kagidi_theme_pref';
     const APPEARANCE_KEY = 'sinav_kagidi_appearance_v1';
@@ -3579,12 +3581,23 @@
       }
       if (tbl && ed.contains(tbl)) {
         bar.classList.remove('hidden');
-        const wSel = document.getElementById('tq-tbl-width');
-        const bSel = document.getElementById('tq-tbl-border');
-        const pSel = document.getElementById('tq-tbl-pad');
-        if (wSel) wSel.value = tbl.getAttribute('data-twidth') || '100';
-        if (bSel) bSel.value = tbl.getAttribute('data-border') !== null ? tbl.getAttribute('data-border') : '1';
-        if (pSel) pSel.value = tbl.getAttribute('data-cellpad') || '6';
+        const wBtn = document.getElementById('tq-tbl-width-btn');
+        const bBtn = document.getElementById('tq-tbl-border-btn');
+        const pBtn = document.getElementById('tq-tbl-pad-btn');
+        const wVal = tbl.getAttribute('data-twidth') || '100';
+        const bVal = tbl.getAttribute('data-border') !== null ? tbl.getAttribute('data-border') : '1';
+        const pVal = tbl.getAttribute('data-cellpad') || '6';
+        const tAlign = tbl.getAttribute('data-talign') || 'left';
+        if (wBtn) wBtn.textContent = `%${wVal}`;
+        if (bBtn) bBtn.textContent = bVal === '2' ? 'Çizgi: Kalın' : bVal === '0' ? 'Çizgi: Yok' : 'Çizgi: İnce';
+        if (pBtn) pBtn.textContent = pVal === '3' ? 'Boşluk: Sıkı' : pVal === '10' ? 'Boşluk: Geniş' : 'Boşluk: Normal';
+        document.querySelectorAll('.tq-tbl-align').forEach(ab => {
+          const map = { alignLeft: 'left', alignCenter: 'center', alignRight: 'right' };
+          const active = map[ab.dataset.tqTbl] === tAlign;
+          ab.classList.toggle('bg-blue-600', active);
+          ab.classList.toggle('text-white', active);
+          ab.classList.toggle('text-slate-700', !active);
+        });
       } else {
         bar.classList.add('hidden');
       }
@@ -3713,12 +3726,15 @@
               if (r.children[colIdx]) r.children[colIdx].remove();
             });
           }
-        } else if (act === 'alignLeft') {
-          table.setAttribute('data-talign', 'left');
-        } else if (act === 'alignCenter') {
-          table.setAttribute('data-talign', 'center');
-        } else if (act === 'alignRight') {
-          table.setAttribute('data-talign', 'right');
+        } else if (act === 'alignLeft' || act === 'alignCenter' || act === 'alignRight') {
+          const dir = act === 'alignCenter' ? 'center' : act === 'alignRight' ? 'right' : 'left';
+          table.setAttribute('data-talign', dir);
+          const curW = parseInt(table.getAttribute('data-twidth') || '100', 10) || 100;
+          if (dir !== 'left' && curW >= 100) {
+            table.setAttribute('data-twidth', '75');
+            table.style.width = '75%';
+            showToast('Hizalamanın görünmesi için tablo genişliği %75 yapıldı.', 'info');
+          }
         } else if (act === 'colNarrow' || act === 'colWiden' || act === 'colEqual') {
           const firstRowCells = rows[0] ? Array.from(rows[0].children) : [];
           if (firstRowCells.length > 0) {
@@ -3775,25 +3791,37 @@
       });
     });
 
-    document.getElementById('tq-tbl-width').addEventListener('change', (e) => {
+    document.getElementById('tq-tbl-width-btn').addEventListener('click', () => {
       const { ed, table } = getActiveTqTableContext();
       if (!table) return showToast('Önce bir tablo ekleyin.', 'info');
-      table.setAttribute('data-twidth', e.target.value);
-      table.style.width = `${e.target.value}%`;
+      const opts = ['100', '85', '75', '50'];
+      const cur = table.getAttribute('data-twidth') || '100';
+      const next = opts[(opts.indexOf(cur) + 1) % opts.length];
+      table.setAttribute('data-twidth', next);
+      table.style.width = `${next}%`;
+      updateTqTableBarVisibility(table);
       ed.focus({ preventScroll: true });
     });
 
-    document.getElementById('tq-tbl-border').addEventListener('change', (e) => {
+    document.getElementById('tq-tbl-border-btn').addEventListener('click', () => {
       const { ed, table } = getActiveTqTableContext();
       if (!table) return showToast('Önce bir tablo ekleyin.', 'info');
-      table.setAttribute('data-border', e.target.value);
+      const opts = ['1', '2', '0'];
+      const cur = table.getAttribute('data-border') !== null ? table.getAttribute('data-border') : '1';
+      const next = opts[(opts.indexOf(cur) + 1) % opts.length];
+      table.setAttribute('data-border', next);
+      updateTqTableBarVisibility(table);
       ed.focus({ preventScroll: true });
     });
 
-    document.getElementById('tq-tbl-pad').addEventListener('change', (e) => {
+    document.getElementById('tq-tbl-pad-btn').addEventListener('click', () => {
       const { ed, table } = getActiveTqTableContext();
       if (!table) return showToast('Önce bir tablo ekleyin.', 'info');
-      table.setAttribute('data-cellpad', e.target.value);
+      const opts = ['6', '3', '10'];
+      const cur = table.getAttribute('data-cellpad') || '6';
+      const next = opts[(opts.indexOf(cur) + 1) % opts.length];
+      table.setAttribute('data-cellpad', next);
+      updateTqTableBarVisibility(table);
       ed.focus({ preventScroll: true });
     });
 
