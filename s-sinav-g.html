@@ -291,7 +291,7 @@
       <div class="min-w-0 flex-1 sm:flex-initial">
         <div class="flex items-center gap-1.5 w-full sm:w-auto">
           <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">S-Sınav</h1>
-          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.35</span>
+          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.36</span>
           <div class="ml-auto sm:ml-1.5 flex items-center gap-1.5 shrink-0">
             <button id="btn-open-projects" class="p-1.5 md:px-2.5 md:py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center gap-1.5 transition shrink-0" title="Sınav Projeleri (Çoklu Proje Geçişi)" aria-label="Sınav Projeleri">
               <i data-lucide="folder-kanban" class="w-4 h-4"></i>
@@ -574,9 +574,14 @@
                   <input id="chk-student-score-slot" type="checkbox" checked class="rounded text-blue-600 focus:ring-blue-500" />
                   <span>Öğrenci Puan Kutucuğu (Soru Yanı Boş Kutu)</span>
                 </label>
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">Boş Puan Kutucuğu Genişliği (<span id="lbl-score-slot-width">42</span>px)</span>
-                  <input id="inp-score-slot-width" type="range" min="28" max="84" value="42" class="w-24 accent-blue-600" />
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">Kutucuk Konumu:</span>
+                  <select id="sel-score-slot-pos" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 outline-none">
+                    <option value="right">Puan Yanı (Sağ)</option>
+                    <option value="left">Soru Yanı (Sol)</option>
+                  </select>
+                  <span class="text-[11px] text-slate-600 dark:text-slate-300 font-medium">Genişlik (<span id="lbl-score-slot-width">42</span>px)</span>
+                  <input id="inp-score-slot-width" type="range" min="28" max="84" value="42" class="w-20 accent-blue-600" />
                 </div>
               </div>
             </div>
@@ -1511,7 +1516,7 @@
     // =========================================================================
     // VERSION & STATE MANAGEMENT
     // =========================================================================
-    const APP_VERSION = 'v2.35';
+    const APP_VERSION = 'v2.36';
     const STORAGE_KEY = 'sinav_kagidi_pro_archive_v1';
     const THEME_KEY = 'sinav_kagidi_theme_pref';
     const APPEARANCE_KEY = 'sinav_kagidi_appearance_v1';
@@ -1535,6 +1540,7 @@
       showPointBorder: true,
       showStudentScoreSlot: true,
       studentScoreSlotWidth: 42,
+      studentScoreSlotPos: 'right',
       showSolutionLines: false,
       qGap: 8,
       colGap: 14,
@@ -2382,11 +2388,15 @@
       const scoreSlotHtml = state.showStudentScoreSlot
         ? `<span style="display:inline-block; width:${state.studentScoreSlotWidth || 42}px; height:19px; border:1px solid #94a3b8; border-radius:3px; background:#ffffff;"></span>`
         : '';
-      const rightPtsGroup = (ptsHtml || scoreSlotHtml)
-        ? `<div class="flex items-center gap-1">${ptsHtml}${scoreSlotHtml}</div>`
-        : '';
-      const labelRow = (numHtml || rightPtsGroup)
-        ? `<div class="flex items-center justify-between text-[11px] mb-1">${numHtml}${rightPtsGroup}</div>`
+      const slotOnLeft = state.studentScoreSlotPos === 'left';
+      const leftGroup = slotOnLeft
+        ? ((numHtml || scoreSlotHtml) ? `<div class="flex items-center gap-1.5">${numHtml}${scoreSlotHtml}</div>` : '')
+        : numHtml;
+      const rightGroup = slotOnLeft
+        ? ptsHtml
+        : ((ptsHtml || scoreSlotHtml) ? `<div class="flex items-center gap-1">${ptsHtml}${scoreSlotHtml}</div>` : '');
+      const labelRow = (leftGroup || rightGroup)
+        ? `<div class="flex items-center justify-between text-[11px] mb-1">${leftGroup}${rightGroup}</div>`
         : '';
 
       const solSpace = q.solutionSpace || 0;
@@ -4037,6 +4047,7 @@
           showSolutionLines: state.showSolutionLines,
           showStudentScoreSlot: state.showStudentScoreSlot,
           studentScoreSlotWidth: state.studentScoreSlotWidth,
+          studentScoreSlotPos: state.studentScoreSlotPos,
           qGap: state.qGap,
           colGap: state.colGap
         };
@@ -4170,6 +4181,7 @@
         if (L.showSolutionLines !== undefined) state.showSolutionLines = L.showSolutionLines;
         if (L.showStudentScoreSlot !== undefined) state.showStudentScoreSlot = L.showStudentScoreSlot;
         if (L.studentScoreSlotWidth !== undefined) state.studentScoreSlotWidth = L.studentScoreSlotWidth;
+        if (L.studentScoreSlotPos) state.studentScoreSlotPos = L.studentScoreSlotPos;
         if (L.qGap !== undefined) state.qGap = L.qGap;
         if (L.colGap !== undefined) state.colGap = L.colGap;
       }
@@ -4349,6 +4361,7 @@
       document.getElementById('chk-student-score-slot').checked = state.showStudentScoreSlot !== false;
       document.getElementById('inp-score-slot-width').value = state.studentScoreSlotWidth || 42;
       document.getElementById('lbl-score-slot-width').textContent = state.studentScoreSlotWidth || 42;
+      document.getElementById('sel-score-slot-pos').value = state.studentScoreSlotPos || 'right';
       document.getElementById('inp-top-note').value = state.topNote;
       document.getElementById('inp-bottom-note').value = state.bottomNote;
 
@@ -4707,6 +4720,7 @@
     document.getElementById('chk-show-points').addEventListener('change', (e) => { state.showPoints = e.target.checked; renderPreview(); });
     document.getElementById('chk-point-border').addEventListener('change', (e) => { state.showPointBorder = e.target.checked; renderPreview(); });
     document.getElementById('chk-student-score-slot').addEventListener('change', (e) => { state.showStudentScoreSlot = e.target.checked; renderPreview(); });
+    document.getElementById('sel-score-slot-pos').addEventListener('change', (e) => { state.studentScoreSlotPos = e.target.value; renderPreview(); });
     document.getElementById('inp-score-slot-width').addEventListener('input', (e) => {
       state.studentScoreSlotWidth = parseInt(e.target.value, 10);
       document.getElementById('lbl-score-slot-width').textContent = state.studentScoreSlotWidth;
