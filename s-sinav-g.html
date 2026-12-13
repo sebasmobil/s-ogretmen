@@ -291,7 +291,7 @@
       <div class="min-w-0 flex-1 sm:flex-initial">
         <div class="flex items-center gap-1.5 w-full sm:w-auto">
           <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">S-Sınav</h1>
-          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.42</span>
+          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.51</span>
           <div class="ml-auto sm:ml-1.5 flex items-center gap-1.5 shrink-0">
             <button id="btn-open-projects" class="p-1.5 md:px-2.5 md:py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center gap-1.5 transition shrink-0" title="Sınav Projeleri (Çoklu Proje Geçişi)" aria-label="Sınav Projeleri">
               <i data-lucide="folder-kanban" class="w-4 h-4"></i>
@@ -401,7 +401,8 @@
               </div>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <select id="q-sort-select" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none cursor-pointer" title="Soruları Sırala">
+              <div class="flex items-center gap-1">
+                <select id="q-sort-select" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none cursor-pointer transition" title="Soruları Sırala">
                 <option value="">Sırala...</option>
                 <option value="added-asc">Eklenme Sırası (İlk → Son)</option>
                 <option value="added-desc">Eklenme Sırası (Son → İlk)</option>
@@ -414,6 +415,10 @@
                 <option value="reverse">Sırayı Ters Çevir</option>
                 <option value="shuffle">Karıştır (Rastgele)</option>
               </select>
+                <button id="btn-q-sort-repeat" type="button" class="hidden px-2 py-1 rounded-lg border border-blue-500 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold items-center justify-center transition" title="Tekrar Uygula">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
               <button id="btn-clear-questions" class="text-xs text-red-600 dark:text-red-400 hover:text-red-700 font-semibold flex items-center gap-1">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 <span>Tümünü Temizle</span>
@@ -645,14 +650,11 @@
 
           <!-- Card 1: Exam Header Info -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center justify-between">
               <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 cursor-pointer">
                 <input id="chk-show-header" type="checkbox" checked class="rounded text-blue-600" />
                 <span>Sınav Başlık Alanı</span>
               </label>
-              <button type="button" data-reset-card="hdr_info" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
-                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
-              </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -679,10 +681,10 @@
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Tarih</label>
                 <div class="flex items-start gap-1.5">
-                  <textarea id="inp-date" rows="1" class="header-autogrow flex-1 min-w-0 px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">12.12.2026</textarea>
+                  <textarea id="inp-date" rows="1" class="header-autogrow flex-1 min-w-0 px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden"></textarea>
                   <label class="relative shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer overflow-hidden transition" title="Takvimden Tarih Seç">
                     <i data-lucide="calendar" class="w-4 h-4 pointer-events-none"></i>
-                    <input id="inp-date-picker" type="date" value="2026-12-12" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Takvimden Tarih Seç" />
+                    <input id="inp-date-picker" type="date" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Takvimden Tarih Seç" />
                   </label>
                 </div>
               </div>
@@ -1130,7 +1132,12 @@
           <i data-lucide="eye" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
           <span class="font-bold text-sm">A4 Sınav Kağıdı Önizleme</span>
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap justify-end">
+          <button id="btn-preview-reorder" type="button" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1 transition" title="Önizlemede Soruların Sırasını Değiştir">
+            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
+            <span class="hidden sm:inline">Sıra Düzenle</span>
+            <span class="sm:hidden">Sırala</span>
+          </button>
           <button id="btn-zoom-out" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200" title="Küçült"><i data-lucide="zoom-out" class="w-4 h-4"></i></button>
           <span id="zoom-label" class="font-semibold text-slate-700 dark:text-slate-200 w-11 text-center">75%</span>
           <button id="btn-zoom-in" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200" title="Büyüt"><i data-lucide="zoom-in" class="w-4 h-4"></i></button>
@@ -1139,6 +1146,11 @@
             <i data-lucide="x" class="w-3.5 h-3.5"></i> Kapat
           </button>
         </div>
+      </div>
+
+      <div id="preview-reorder-banner" class="no-print hidden bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800 px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] font-medium text-amber-900 dark:text-amber-200 shrink-0">
+        <span id="preview-reorder-hint">Sıra Düzenle Açık: Yer değiştirmek istediğiniz iki soruya sırayla dokunun veya ↑ ↓ oklarını kullanın.</span>
+        <button id="btn-preview-reorder-cancel" type="button" class="hidden px-2 py-0.5 rounded bg-amber-200 dark:bg-amber-800 text-amber-950 dark:text-amber-100 font-bold shrink-0">Seçimi İptal Et</button>
       </div>
 
       <div id="preview-scroll-area" class="flex-1 overflow-auto p-4 sm:p-6 flex flex-col items-center" style="touch-action: pan-x pan-y; overscroll-behavior: contain;">
@@ -1590,10 +1602,18 @@
     // =========================================================================
     // VERSION & STATE MANAGEMENT
     // =========================================================================
-    const APP_VERSION = 'v2.42';
+    const APP_VERSION = 'v2.51';
     const STORAGE_KEY = 'sinav_kagidi_pro_archive_v1';
     const THEME_KEY = 'sinav_kagidi_theme_pref';
     const APPEARANCE_KEY = 'sinav_kagidi_appearance_v1';
+
+    function getTodayFormatted() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = String(now.getFullYear());
+      return { display: `${dd}.${mm}.${yyyy}`, iso: `${yyyy}-${mm}-${dd}` };
+    }
 
     const state = {
       questions: [], // { id, src, editorBaseSrc, editorObjects, width, height, points, colSpan }
@@ -1625,7 +1645,7 @@
         lesson: 'Fen Bilimleri Dersi',
         title: '1. Dönem 1. Yazılı Sınavı',
         teacher: 'Fen Bilimleri Öğretmeni',
-        date: '12.12.2026',
+        date: getTodayFormatted().display,
         duration: '40 Dakika',
         showStudentBox: true,
         titleBold: true
@@ -1700,6 +1720,8 @@
       bottomNote: 'Cevaplarınızı kağıt üzerindeki ayrılan alanlara yazınız.',
       showNextPageHint: true,
       showPageNumbers: true,
+      previewReorderMode: false,
+      previewSwapSourceIdx: null,
       zoom: 0.72,
       computedScale: 1,
       themeMode: 'auto', // auto | light | dark
@@ -2298,6 +2320,7 @@
           if (!isNaN(fromIdx) && fromIdx !== toIdx) {
             const [moved] = state.questions.splice(fromIdx, 1);
             state.questions.splice(toIdx, 0, moved);
+            if (typeof updateSortSelectUI === 'function') updateSortSelectUI('');
             renderAll();
           }
         });
@@ -2370,6 +2393,7 @@
           const i = parseInt(btn.dataset.up, 10);
           if (i > 0) {
             [state.questions[i - 1], state.questions[i]] = [state.questions[i], state.questions[i - 1]];
+            if (typeof updateSortSelectUI === 'function') updateSortSelectUI('');
             renderAll();
           }
         });
@@ -2380,6 +2404,7 @@
           const i = parseInt(btn.dataset.down, 10);
           if (i < state.questions.length - 1) {
             [state.questions[i + 1], state.questions[i]] = [state.questions[i], state.questions[i + 1]];
+            if (typeof updateSortSelectUI === 'function') updateSortSelectUI('');
             renderAll();
           }
         });
@@ -2589,8 +2614,27 @@
 
         let itemsHtml = '';
         pageData.items.forEach((item) => {
+          const qIdx = item.index - 1;
+          const isSwapSrc = state.previewReorderMode && state.previewSwapSourceIdx === qIdx;
+          const reorderClass = state.previewReorderMode ? ' cursor-pointer select-none' : '';
+          const reorderStyle = state.previewReorderMode
+            ? (isSwapSrc
+                ? ' outline:2.5px solid #2563eb; outline-offset:2px; border-radius:6px; background:rgba(37,99,235,0.06); z-index:4;'
+                : ' outline:1.5px dashed rgba(245,158,11,0.75); outline-offset:1px; border-radius:6px;')
+            : '';
+          const btnSz = Math.round(48 / Math.min(1, Math.max(0.38, state.zoom || 1)));
+          const btnFont = Math.round(btnSz * 0.5);
+          const btnRad = Math.round(btnSz * 0.24);
+          const btnGap = Math.max(6, Math.round(btnSz * 0.16));
+          const reorderControls = state.previewReorderMode ? `
+            <div class="no-print preview-reorder-ctl" style="position:absolute; top:4px; right:4px; display:flex; align-items:center; gap:${btnGap}px; z-index:8;">
+              <button type="button" class="preview-move-btn" data-preview-move="-1" data-q-idx="${qIdx}" ${qIdx === 0 ? 'disabled' : ''} style="width:${btnSz}px; height:${btnSz}px; border-radius:${btnRad}px; background:#0f172a; color:#fff; font-size:${btnFont}px; font-weight:800; line-height:1; display:flex; align-items:center; justify-content:center; opacity:${qIdx === 0 ? '0.32' : '0.94'}; border:2px solid rgba(255,255,255,0.85); box-shadow:0 3px 10px rgba(0,0,0,0.35); cursor:${qIdx === 0 ? 'default' : 'pointer'};" title="Yukarı Taşı">↑</button>
+              <button type="button" class="preview-move-btn" data-preview-move="1" data-q-idx="${qIdx}" ${qIdx === state.questions.length - 1 ? 'disabled' : ''} style="width:${btnSz}px; height:${btnSz}px; border-radius:${btnRad}px; background:#0f172a; color:#fff; font-size:${btnFont}px; font-weight:800; line-height:1; display:flex; align-items:center; justify-content:center; opacity:${qIdx === state.questions.length - 1 ? '0.32' : '0.94'}; border:2px solid rgba(255,255,255,0.85); box-shadow:0 3px 10px rgba(0,0,0,0.35); cursor:${qIdx === state.questions.length - 1 ? 'default' : 'pointer'};" title="Aşağı Taşı">↓</button>
+            </div>
+          ` : '';
           itemsHtml += `
-            <div style="position:absolute; left:${Math.round(item.left)}px; top:${Math.round(item.top)}px; width:${Math.round(item.boxW)}px; z-index:1;">
+            <div class="preview-q-slot${reorderClass}" data-q-idx="${qIdx}" style="position:absolute; left:${Math.round(item.left)}px; top:${Math.round(item.top)}px; width:${Math.round(item.boxW)}px; z-index:1;${reorderStyle}">
+              ${reorderControls}
               ${renderQuestionCardHtml(item)}
             </div>
           `;
@@ -2625,6 +2669,47 @@
         wrapper.appendChild(pageEl);
       });
 
+      if (state.previewReorderMode) {
+        wrapper.querySelectorAll('[data-preview-move]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const idx = parseInt(btn.dataset.qIdx, 10);
+            const delta = parseInt(btn.dataset.previewMove, 10);
+            const target = idx + delta;
+            if (isNaN(idx) || target < 0 || target >= state.questions.length) return;
+            [state.questions[idx], state.questions[target]] = [state.questions[target], state.questions[idx]];
+            state.previewSwapSourceIdx = null;
+            if (typeof updateSortSelectUI === 'function') updateSortSelectUI('');
+            updatePreviewReorderUI();
+            renderAll();
+            showToast(`Soru ${idx + 1} ile Soru ${target + 1} yer değiştirildi.`, 'success');
+          });
+        });
+        wrapper.querySelectorAll('.preview-q-slot').forEach(slot => {
+          slot.addEventListener('click', () => {
+            const idx = parseInt(slot.dataset.qIdx, 10);
+            if (isNaN(idx)) return;
+            if (state.previewSwapSourceIdx === null) {
+              state.previewSwapSourceIdx = idx;
+              updatePreviewReorderUI();
+              renderPreview();
+            } else if (state.previewSwapSourceIdx === idx) {
+              state.previewSwapSourceIdx = null;
+              updatePreviewReorderUI();
+              renderPreview();
+            } else {
+              const fromIdx = state.previewSwapSourceIdx;
+              [state.questions[fromIdx], state.questions[idx]] = [state.questions[idx], state.questions[fromIdx]];
+              state.previewSwapSourceIdx = null;
+              if (typeof updateSortSelectUI === 'function') updateSortSelectUI('');
+              updatePreviewReorderUI();
+              renderAll();
+              showToast(`Soru ${fromIdx + 1} ile Soru ${idx + 1} yer değiştirildi.`, 'success');
+            }
+          });
+        });
+      }
+
       applyZoom();
     }
 
@@ -2644,6 +2729,19 @@
       }
       wrapper.style.transform = `scale(${state.zoom})`;
       document.getElementById('zoom-label').textContent = `${Math.round(state.zoom * 100)}%`;
+      if (state.previewReorderMode) {
+        const btnSz = Math.round(48 / Math.min(1, Math.max(0.38, state.zoom || 1)));
+        const btnFont = Math.round(btnSz * 0.5);
+        const btnRad = Math.round(btnSz * 0.24);
+        const btnGap = Math.max(6, Math.round(btnSz * 0.16));
+        wrapper.querySelectorAll('.preview-reorder-ctl').forEach(el => { el.style.gap = `${btnGap}px`; });
+        wrapper.querySelectorAll('.preview-move-btn').forEach(b => {
+          b.style.width = `${btnSz}px`;
+          b.style.height = `${btnSz}px`;
+          b.style.fontSize = `${btnFont}px`;
+          b.style.borderRadius = `${btnRad}px`;
+        });
+      }
     }
 
     function renderAll() {
@@ -4401,7 +4499,9 @@
       document.getElementById('inp-teacher').value = state.header.teacher;
       document.getElementById('inp-date').value = state.header.date;
       const mDate = (state.header.date || '').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-      if (mDate) document.getElementById('inp-date-picker').value = `${mDate[3]}-${mDate[2].padStart(2, '0')}-${mDate[1].padStart(2, '0')}`;
+      document.getElementById('inp-date-picker').value = mDate
+        ? `${mDate[3]}-${mDate[2].padStart(2, '0')}-${mDate[1].padStart(2, '0')}`
+        : getTodayFormatted().iso;
       document.getElementById('inp-duration').value = state.header.duration;
       requestAnimationFrame(refreshHeaderTextareas);
       document.getElementById('chk-student-box').checked = state.header.showStudentBox;
@@ -4943,10 +5043,40 @@
       if (files.length) handleFiles(files);
     });
 
-    document.getElementById('q-sort-select').addEventListener('change', (e) => {
-      const mode = e.target.value;
-      e.target.value = '';
-      if (!mode || state.questions.length < 2) return;
+    function updateSortSelectUI(mode) {
+      const sel = document.getElementById('q-sort-select');
+      const repeatBtn = document.getElementById('btn-q-sort-repeat');
+      if (!sel) return;
+      sel.value = mode || '';
+      const active = !!mode;
+      sel.classList.toggle('border-blue-500', active);
+      sel.classList.toggle('bg-blue-50', active);
+      sel.classList.toggle('dark:bg-blue-950/50', active);
+      sel.classList.toggle('text-blue-700', active);
+      sel.classList.toggle('dark:text-blue-300', active);
+      sel.classList.toggle('border-slate-300', !active);
+      sel.classList.toggle('dark:border-slate-600', !active);
+      sel.classList.toggle('bg-white', !active);
+      sel.classList.toggle('dark:bg-slate-800', !active);
+      sel.classList.toggle('text-slate-700', !active);
+      sel.classList.toggle('dark:text-slate-200', !active);
+      if (repeatBtn) {
+        const showRepeat = mode === 'reverse' || mode === 'shuffle';
+        repeatBtn.classList.toggle('hidden', !showRepeat);
+        repeatBtn.classList.toggle('inline-flex', showRepeat);
+      }
+    }
+
+    function applyQuestionSort(mode) {
+      if (!mode) {
+        updateSortSelectUI('');
+        return;
+      }
+      if (state.questions.length < 2) {
+        updateSortSelectUI('');
+        showToast('Sıralamak için en az 2 soru eklemelisiniz.', 'info');
+        return;
+      }
       ensureQuestionOrders();
       const labels = {
         'added-asc': 'Eklenme sırasına (ilk → son) göre sıralandı.',
@@ -4975,14 +5105,25 @@
           [state.questions[i], state.questions[j]] = [state.questions[j], state.questions[i]];
         }
       }
+      updateSortSelectUI(mode);
       renderAll();
       showToast(labels[mode] || 'Sorular sıralandı.', 'success');
+    }
+
+    document.getElementById('q-sort-select').addEventListener('change', (e) => {
+      applyQuestionSort(e.target.value);
+    });
+
+    document.getElementById('btn-q-sort-repeat').addEventListener('click', () => {
+      const mode = document.getElementById('q-sort-select').value;
+      if (mode) applyQuestionSort(mode);
     });
 
     document.getElementById('btn-clear-questions').addEventListener('click', () => {
       if (state.questions.length === 0) return;
       showConfirm('Tüm Soruları Temizle', `Yüklenen ${state.questions.length} sorunun tamamını silmek istediğinize emin misiniz?`, () => {
         state.questions = [];
+        updateSortSelectUI('');
         renderAll();
         showToast('Tüm sorular temizlendi.', 'info');
       });
@@ -5061,21 +5202,6 @@
           state.studentScoreSlotPos = def.layout.studentScoreSlotPos;
           state.qGap = def.layout.qGap;
           state.colGap = def.layout.colGap;
-        }
-      },
-      hdr_info: {
-        title: 'Sınav Başlık Alanını Sıfırla',
-        message: 'Sınav Başlık Alanı kartındaki metinler ve başlık seçenekleri varsayılan değerlere döndürülsün mü?',
-        toast: 'Sınav başlık alanı varsayılana döndürüldü.',
-        isDirty: (snap, def) => (
-          snap.headerSection.showHeader !== def.headerSection.showHeader ||
-          JSON.stringify(snap.headerSection.header) !== JSON.stringify(def.headerSection.header) ||
-          snap.headerSection.headerStyle.topLine !== def.headerSection.headerStyle.topLine
-        ),
-        reset: (def) => {
-          state.showHeader = def.headerSection.showHeader;
-          state.header = { ...def.headerSection.header };
-          state.headerStyle.topLine = def.headerSection.headerStyle.topLine;
         }
       },
       hdr_style: {
@@ -5175,7 +5301,8 @@
       const snap = buildAutoSaveSnapshot();
       const layoutDirty = snap.quality !== INITIAL_DEFAULT_SNAPSHOT.quality ||
         JSON.stringify(snap.layout) !== JSON.stringify(INITIAL_DEFAULT_SNAPSHOT.layout);
-      const headerDirty = JSON.stringify(snap.headerSection) !== JSON.stringify(INITIAL_DEFAULT_SNAPSHOT.headerSection);
+      const headerCardKeys = ['hdr_style', 'hdr_scorebox', 'hdr_stubox', 'hdr_topnote', 'hdr_bottomnote', 'hdr_watermark'];
+      const headerDirty = headerCardKeys.some(k => CARD_RESET_SPECS[k].isDirty(snap, INITIAL_DEFAULT_SNAPSHOT));
       btnLayout.classList.toggle('hidden', !layoutDirty);
       btnLayout.classList.toggle('inline-flex', layoutDirty);
       btnHeader.classList.toggle('hidden', !headerDirty);
@@ -5223,15 +5350,15 @@
     document.getElementById('btn-reset-header').addEventListener('click', () => {
       showConfirm(
         'Başlık & Filigran Ayarlarını Sıfırla',
-        'Başlık metinleri, çerçeve, puan kutusu, öğrenci satırı, üst/alt notlar ve filigran ayarları varsayılan değerlere döndürülsün mü? Sorularınız korunacaktır.',
+        'Başlık stili, puan kutusu, öğrenci bilgi kutusu, üst/alt notlar ve filigran ayarları varsayılan değerlere döndürülsün mü? Sınav Başlık Alanı bilgileriniz ve sorularınız korunacaktır.',
         () => {
           if (!INITIAL_DEFAULT_SNAPSHOT) return;
-          applyAutoSaveSnapshot({
-            headerSection: JSON.parse(JSON.stringify(INITIAL_DEFAULT_SNAPSHOT.headerSection))
+          ['hdr_style', 'hdr_scorebox', 'hdr_stubox', 'hdr_topnote', 'hdr_bottomnote', 'hdr_watermark'].forEach(k => {
+            CARD_RESET_SPECS[k].reset(INITIAL_DEFAULT_SNAPSHOT);
           });
           syncInputsFromState();
           renderAll();
-          showToast('Başlık ve filigran ayarları varsayılana döndürüldü.', 'info');
+          showToast('Başlık stili ve filigran ayarları varsayılana döndürüldü.', 'info');
         }
       );
     });
@@ -5244,7 +5371,62 @@
       document.getElementById('backup-modal').classList.add('hidden');
     });
 
+    function updatePreviewReorderUI() {
+      const btn = document.getElementById('btn-preview-reorder');
+      const banner = document.getElementById('preview-reorder-banner');
+      const hint = document.getElementById('preview-reorder-hint');
+      const cancelBtn = document.getElementById('btn-preview-reorder-cancel');
+      if (!btn || !banner || !hint || !cancelBtn) return;
+      const active = !!state.previewReorderMode;
+      btn.classList.toggle('bg-amber-500', active);
+      btn.classList.toggle('border-amber-500', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('bg-white', !active);
+      btn.classList.toggle('dark:bg-slate-800', !active);
+      btn.classList.toggle('border-slate-300', !active);
+      btn.classList.toggle('dark:border-slate-700', !active);
+      btn.classList.toggle('text-slate-700', !active);
+      btn.classList.toggle('dark:text-slate-200', !active);
+      const icon = btn.querySelector('svg, i');
+      if (icon) {
+        icon.classList.toggle('text-white', active);
+        icon.classList.toggle('text-amber-600', !active);
+        icon.classList.toggle('dark:text-amber-400', !active);
+      }
+      banner.classList.toggle('hidden', !active);
+      if (active) {
+        if (state.previewSwapSourceIdx !== null) {
+          hint.textContent = `Soru ${state.previewSwapSourceIdx + 1} seçildi — yer değiştirmek istediğiniz diğer soruya dokunun.`;
+          cancelBtn.classList.remove('hidden');
+        } else {
+          hint.textContent = 'Sıra Düzenle Açık: Yer değiştirmek istediğiniz iki soruya sırayla dokunun veya ↑ ↓ oklarını kullanın.';
+          cancelBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    document.getElementById('btn-preview-reorder').addEventListener('click', () => {
+      if (state.questions.length < 2) {
+        showToast('Sıra değiştirmek için en az 2 soru olmalıdır.', 'info');
+        return;
+      }
+      state.previewReorderMode = !state.previewReorderMode;
+      state.previewSwapSourceIdx = null;
+      updatePreviewReorderUI();
+      renderPreview();
+    });
+
+    document.getElementById('btn-preview-reorder-cancel').addEventListener('click', () => {
+      state.previewSwapSourceIdx = null;
+      updatePreviewReorderUI();
+      renderPreview();
+    });
+
     document.getElementById('btn-open-preview').addEventListener('click', () => {
+      state.previewReorderMode = false;
+      state.previewSwapSourceIdx = null;
+      updatePreviewReorderUI();
+      renderPreview();
       document.getElementById('preview-modal').classList.remove('hidden');
       const area = document.getElementById('preview-scroll-area');
       const targetW = state.orientation === 'portrait' ? 794 : 1123;
@@ -5252,6 +5434,10 @@
       applyZoom();
     });
     document.getElementById('btn-close-preview').addEventListener('click', () => {
+      state.previewReorderMode = false;
+      state.previewSwapSourceIdx = null;
+      updatePreviewReorderUI();
+      renderPreview();
       document.getElementById('preview-modal').classList.add('hidden');
     });
 
@@ -5602,7 +5788,7 @@
       if (d.headerSection) {
         const H = d.headerSection;
         if (H.showHeader !== undefined) state.showHeader = H.showHeader;
-        if (H.header) state.header = { ...state.header, ...H.header };
+        if (H.header) { state.header = { ...state.header, ...H.header }; if (!state.header.date) state.header.date = getTodayFormatted().display; }
         if (H.scoreBox) state.scoreBox = { ...state.scoreBox, ...H.scoreBox };
         if (H.studentBox) state.studentBox = { ...state.studentBox, ...H.studentBox };
         if (H.headerStyle) state.headerStyle = { ...state.headerStyle, ...H.headerStyle };
@@ -5910,13 +6096,108 @@
       if (document.visibilityState === 'hidden') saveAutoSaveNow();
     });
 
+    function setupHeaderClearButtons() {
+      const fields = [
+        ['inp-year', 'year'],
+        ['inp-school', 'school'],
+        ['inp-lesson', 'lesson'],
+        ['inp-title', 'title'],
+        ['inp-teacher', 'teacher'],
+        ['inp-date', 'date'],
+        ['inp-duration', 'duration']
+      ];
+      fields.forEach(([id, key]) => {
+        const ta = document.getElementById(id);
+        if (!ta || ta.dataset.clearReady) return;
+        ta.dataset.clearReady = '1';
+        ta.classList.add('pr-7');
+
+        const wrap = document.createElement('div');
+        wrap.className = id === 'inp-date' ? 'relative flex-1 min-w-0' : 'relative w-full';
+        ta.parentNode.insertBefore(wrap, ta);
+        wrap.appendChild(ta);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.tabIndex = -1;
+        btn.title = 'Metni Temizle';
+        btn.setAttribute('aria-label', 'Metni Temizle');
+        btn.className = 'hidden absolute right-1.5 top-1.5 w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-rose-500 hover:text-white text-slate-600 dark:text-slate-200 items-center justify-center text-xs font-bold leading-none transition z-10 shadow-sm';
+        btn.textContent = '×';
+        wrap.appendChild(btn);
+
+        const updateVis = () => {
+          const show = document.activeElement === ta && ta.value.length > 0;
+          btn.classList.toggle('hidden', !show);
+          btn.classList.toggle('flex', show);
+        };
+
+        btn.addEventListener('pointerdown', (e) => e.preventDefault());
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
+        btn.addEventListener('click', () => {
+          ta.value = '';
+          state.header[key] = '';
+          if (key === 'date') {
+            const picker = document.getElementById('inp-date-picker');
+            if (picker) picker.value = getTodayFormatted().iso;
+          }
+          autoResizeHeaderTextarea(ta);
+          renderPreview();
+          ta.focus();
+          updateVis();
+        });
+
+        ta.addEventListener('focus', updateVis);
+        ta.addEventListener('input', updateVis);
+        ta.addEventListener('blur', () => {
+          btn.classList.add('hidden');
+          btn.classList.remove('flex');
+        });
+      });
+    }
+
+    function setupGlobalTextSelectOnFocus() {
+      if (window._globalTextSelectBound) return;
+      window._globalTextSelectBound = true;
+      const isSelectableField = (el) => {
+        if (!el || el.readOnly || el.disabled) return false;
+        if (el.classList.contains('header-autogrow')) return false;
+        if (el.tagName === 'TEXTAREA') return true;
+        if (el.tagName === 'INPUT') {
+          const t = (el.type || 'text').toLowerCase();
+          return t === 'text' || t === 'search' || t === 'number' || t === 'url' || t === 'email' || t === 'tel';
+        }
+        return false;
+      };
+      document.addEventListener('focusin', (e) => {
+        const el = e.target;
+        if (!isSelectableField(el)) return;
+        el._justFocusedSelect = true;
+        setTimeout(() => {
+          if (document.activeElement === el && typeof el.select === 'function') {
+            try { el.select(); } catch (_) {}
+          }
+        }, 0);
+      });
+      document.addEventListener('mouseup', (e) => {
+        const el = e.target;
+        if (!isSelectableField(el) || !el._justFocusedSelect) return;
+        el._justFocusedSelect = false;
+        if (typeof el.select === 'function') {
+          e.preventDefault();
+          try { el.select(); } catch (_) {}
+        }
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       initTheme();
       const restored = await loadAutoSavedProject();
       autoSaveReady = true;
-      if (restored) {
-        syncInputsFromState();
-      }
+      if (!state.header.date) state.header.date = getTodayFormatted().display;
+      setupHeaderClearButtons();
+      setupGlobalTextSelectOnFocus();
+      syncInputsFromState();
       renderAll();
       if (restored && state.questions.length > 0) {
         showToast(`Son çalışmanız (${state.questions.length} soru) otomatik geri yüklendi.`, 'info');
