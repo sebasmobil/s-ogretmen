@@ -106,6 +106,20 @@
     input[type="checkbox"] {
       accent-color: var(--accent-control, var(--accent)) !important;
     }
+    .quality-btn.active,
+    .orient-btn.active,
+    .col-btn.active,
+    .fit-btn.active,
+    .div-btn.active,
+    .frame-btn.active,
+    .qalign-btn.active,
+    .halign-btn.active,
+    .tnalign-btn.active,
+    .bnalign-btn.active {
+      border-color: var(--accent-border) !important;
+      box-shadow: inset 0 0 0 1px var(--accent-border) !important;
+      font-weight: 700 !important;
+    }
     .focus\:ring-blue-500:focus {
       --tw-ring-color: var(--accent-border) !important;
       border-color: var(--accent-badge-fg) !important;
@@ -263,7 +277,7 @@
       <div class="min-w-0 flex-1 sm:flex-initial">
         <div class="flex items-center gap-1.5 w-full sm:w-auto">
           <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">S-Sınav</h1>
-          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.21</span>
+          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.25</span>
           <div class="ml-auto sm:ml-1.5 flex items-center gap-1.5 shrink-0">
             <button id="btn-open-backup" class="p-1.5 md:px-2.5 md:py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center gap-1.5 transition shrink-0" title="Tam Yedekleme ve Geri Yükleme" aria-label="Tam Yedekleme ve Geri Yükleme">
               <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
@@ -1047,10 +1061,18 @@
       <div class="px-3 py-1.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-1.5 text-xs overflow-x-auto shrink-0">
         <button data-tool="eraser" class="ed-tool-btn active shrink-0 px-2.5 py-1.5 rounded-lg font-semibold bg-blue-600 text-white flex items-center gap-1"><i data-lucide="eraser" class="w-3.5 h-3.5"></i> Silgi</button>
         <button data-tool="pen" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Çizim</button>
+        <button data-tool="highlighter" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="highlighter" class="w-3.5 h-3.5"></i> Fosforlu</button>
         <button data-tool="crop" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="crop" class="w-3.5 h-3.5"></i> Kırp</button>
         <button data-tool="rect" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="square" class="w-3.5 h-3.5"></i> Kutu</button>
+        <button data-tool="blankBox" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="rectangle-horizontal" class="w-3.5 h-3.5"></i> Boşluk</button>
         <button data-tool="circle" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="circle" class="w-3.5 h-3.5"></i> Daire</button>
         <button data-tool="triangle" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="triangle" class="w-3.5 h-3.5"></i> Üçgen</button>
+        <button data-tool="rightTriangle" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="triangle-right" class="w-3.5 h-3.5"></i> Dik Üçgen</button>
+        <button data-tool="parallelogram" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="diamond" class="w-3.5 h-3.5"></i> Paralelkenar</button>
+        <button data-tool="star" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5"></i> Yıldız</button>
+        <button data-tool="callout" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="message-square" class="w-3.5 h-3.5"></i> Balon</button>
+        <button data-tool="check" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Tik</button>
+        <button data-tool="cross" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="x" class="w-3.5 h-3.5"></i> Çarpı</button>
         <button data-tool="arrow" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i> Ok</button>
         <button data-tool="line" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="minus" class="w-3.5 h-3.5"></i> Çizgi</button>
         <button data-tool="text" class="ed-tool-btn shrink-0 px-2.5 py-1.5 rounded-lg font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1"><i data-lucide="type" class="w-3.5 h-3.5"></i> Metin</button>
@@ -1071,6 +1093,14 @@
         <label id="ed-size-group" class="flex items-center gap-1 text-slate-700 dark:text-slate-300 font-medium shrink-0">
           Boyut: <input id="ed-size" type="range" min="2" max="45" value="16" class="w-20 sm:w-24 accent-blue-600" />
         </label>
+        <label id="ed-dash-group" class="flex items-center gap-1 text-slate-700 dark:text-slate-300 font-medium shrink-0">
+          Çizgi:
+          <select id="ed-dash" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-[11px] font-medium outline-none">
+            <option value="solid" selected>Düz</option>
+            <option value="dashed">Kesikli</option>
+            <option value="dotted">Noktalı</option>
+          </select>
+        </label>
         <label id="ed-opacity-group" class="flex items-center gap-1 text-slate-700 dark:text-slate-300 font-medium shrink-0">
           Şeffaflık: <input id="ed-opacity" type="range" min="10" max="100" step="5" value="100" class="w-16 sm:w-20 accent-blue-600" />
           <span id="lbl-ed-opacity" class="w-8 text-[10px] font-mono text-slate-500 dark:text-slate-400">%100</span>
@@ -1081,6 +1111,8 @@
       <div id="ed-style-drawer" class="hidden sm:flex px-3 py-1.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-wrap items-center gap-1.5 text-[11px] shrink-0">
         <button id="ed-rotate-left" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Sola</button>
         <button id="ed-rotate-right" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Sağa</button>
+        <button id="ed-flip-h" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1"><i data-lucide="flip-horizontal-2" class="w-3.5 h-3.5"></i> Yatay Çevir</button>
+        <button id="ed-flip-v" class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1"><i data-lucide="flip-vertical-2" class="w-3.5 h-3.5"></i> Dikey Çevir</button>
         <button id="ed-autotrim" class="px-2 py-1 rounded bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-medium flex items-center gap-1"><i data-lucide="scissors" class="w-3.5 h-3.5"></i> Boşluk Kırp</button>
         <button id="ed-photocopy" class="px-2 py-1 rounded bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 font-medium flex items-center gap-1"><i data-lucide="contrast" class="w-3.5 h-3.5"></i> Fotokopi</button>
       </div>
@@ -1155,20 +1187,35 @@
         <label class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1">Çizgi: <input id="ed-sel-color" type="color" class="w-6 h-6 rounded border border-indigo-300 dark:border-indigo-700 cursor-pointer" /></label>
         <label id="ed-sel-fill-wrap" class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1"><input id="ed-sel-filled" type="checkbox" class="rounded text-indigo-600" /> Dolgu: <input id="ed-sel-fill-color" type="color" class="w-6 h-6 rounded border border-indigo-300 dark:border-indigo-700 cursor-pointer" /></label>
         <label class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1 shrink-0">Şeffaflık: <input id="ed-sel-opacity" type="range" min="10" max="100" step="5" value="100" class="w-16 sm:w-20 accent-indigo-600" /><span id="lbl-ed-sel-opacity" class="text-[10px] font-mono w-8">%100</span></label>
-        <div class="ml-auto flex items-center gap-1.5">
+        <label id="ed-sel-dash-wrap" class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1 shrink-0">Çizgi:
+          <select id="ed-sel-dash" class="px-1.5 py-0.5 rounded border border-indigo-300 dark:border-indigo-700 bg-white dark:bg-slate-900 text-[11px] font-medium outline-none">
+            <option value="solid">Düz</option>
+            <option value="dashed">Kesikli</option>
+            <option value="dotted">Noktalı</option>
+          </select>
+        </label>
+        <div class="ml-auto flex flex-wrap items-center gap-1.5">
+          <button id="ed-sel-dup" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-indigo-300 dark:border-indigo-700 text-indigo-800 dark:text-indigo-200 font-semibold flex items-center gap-1 hover:bg-indigo-100" title="Seçili nesneyi kopyala"><i data-lucide="copy" class="w-3 h-3"></i> Çoğalt</button>
+          <button id="ed-sel-front" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-indigo-300 dark:border-indigo-700 text-indigo-800 dark:text-indigo-200 font-semibold hover:bg-indigo-100" title="En üste getir">Öne</button>
+          <button id="ed-sel-back" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-indigo-300 dark:border-indigo-700 text-indigo-800 dark:text-indigo-200 font-semibold hover:bg-indigo-100" title="En alta gönder">Arkaya</button>
           <button id="ed-sel-new-same" type="button" class="px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">+ Yeni</button>
           <button id="ed-sel-delete" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Sil</button>
         </div>
       </div>
 
       <!-- Large Canvas Workspace -->
-      <div class="flex-1 overflow-auto p-2 sm:p-4 editor-canvas-wrap flex items-center justify-center min-h-0">
+      <div id="ed-canvas-wrap" class="flex-1 overflow-auto p-2 sm:p-4 editor-canvas-wrap flex items-center justify-center min-h-0">
         <canvas id="editor-canvas" style="touch-action: none;" class="max-w-full max-h-full w-auto h-auto shadow-lg bg-white cursor-crosshair"></canvas>
       </div>
 
       <!-- Compact Footer -->
-      <div class="px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center justify-between shrink-0">
-        <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">Şekli çizdikten sonra otomatik Seç/Taşı moduna geçer; Metin modunda ise arka arkaya ekleme yapabilirsiniz.</p>
+      <div class="px-3 py-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1">
+          <button id="ed-zoom-out" type="button" class="p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100" title="Uzaklaştır"><i data-lucide="zoom-out" class="w-3.5 h-3.5"></i></button>
+          <span id="ed-zoom-label" class="text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-200 w-10 text-center">%100</span>
+          <button id="ed-zoom-in" type="button" class="p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100" title="Yakınlaştır"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></button>
+          <button id="ed-zoom-fit" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100">Sığdır</button>
+        </div>
         <div class="flex items-center gap-2 ml-auto">
           <button id="ed-cancel" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100">İptal</button>
           <button id="ed-save" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm">Kaydet</button>
@@ -1391,7 +1438,7 @@
     // =========================================================================
     // VERSION & STATE MANAGEMENT
     // =========================================================================
-    const APP_VERSION = 'v2.21';
+    const APP_VERSION = 'v2.25';
     const STORAGE_KEY = 'sinav_kagidi_pro_archive_v1';
     const THEME_KEY = 'sinav_kagidi_theme_pref';
     const APPEARANCE_KEY = 'sinav_kagidi_appearance_v1';
@@ -1582,10 +1629,14 @@
       const fg = isLightAccent ? '#0f172a' : '#ffffff';
       const hover = lum > 0.85 ? '#e2e8f0' : (lum < 0.08 ? '#1e293b' : shiftHex(accent, isLightAccent ? -20 : -22));
       const { r, g, b } = hexToRgb(accent);
-      const soft = `rgba(${r}, ${g}, ${b}, ${isDark ? 0.22 : 0.12})`;
-      const border = isLightAccent
-        ? (isDark ? 'rgba(255,255,255,0.28)' : '#94a3b8')
-        : `rgba(${r}, ${g}, ${b}, 0.45)`;
+      const isWhiteInLight = !isDark && lum > 0.78;
+      const isBlackInDark = isDark && lum < 0.08;
+      const soft = isWhiteInLight
+        ? 'rgba(15, 23, 42, 0.10)'
+        : (isBlackInDark ? 'rgba(248, 250, 252, 0.16)' : `rgba(${r}, ${g}, ${b}, ${isDark ? 0.22 : 0.12})`);
+      const border = isWhiteInLight
+        ? '#0f172a'
+        : (isBlackInDark ? '#e2e8f0' : (isLightAccent ? (isDark ? 'rgba(255,255,255,0.35)' : '#475569') : `rgba(${r}, ${g}, ${b}, 0.55)`));
       const badgeFg = (isDark && lum < 0.04) ? '#f8fafc' : ((isDark && lum < 0.22) ? shiftHex(accent, 65) : ((!isDark && lum > 0.75) ? '#0f172a' : accent));
 
       const rootStyle = document.documentElement.style;
@@ -1837,8 +1888,8 @@
       const bottomNoteH = state.bottomNote.trim() ? (state.bottomNoteStyle.fontSize + 24) : 0;
       const footerH = (state.showNextPageHint || state.showPageNumbers) ? 24 : 0;
 
-      const firstPageBodyH = Math.max(150, innerH - headerH - topNoteH - signatureH - bottomNoteH - footerH - 14);
-      const nextPageBodyH = Math.max(170, innerH - topNoteH - signatureH - bottomNoteH - footerH - 12);
+      const firstPageBodyH = Math.max(150, innerH - headerH - topNoteH - signatureH - bottomNoteH - footerH - 28);
+      const nextPageBodyH = Math.max(170, innerH - topNoteH - signatureH - bottomNoteH - footerH - 22);
 
       const cols = state.columns;
       const colW = (innerW - (cols - 1) * state.colGap) / cols;
@@ -1867,8 +1918,8 @@
       pages.push(currentPage);
       let currentCol = 0;
 
-      const labelOverhead = (state.showNumbers || state.showPoints || state.showStudentScoreSlot) ? 20 : 0;
-      const frameOverhead = state.frameStyle !== 'none' ? 12 : 0;
+      const labelOverhead = (state.showNumbers || state.showPoints || state.showStudentScoreSlot) ? 28 : 0;
+      const frameOverhead = state.frameStyle !== 'none' ? 16 : 0;
 
       for (let i = 0; i < state.questions.length; i++) {
         const q = state.questions[i];
@@ -1914,8 +1965,8 @@
           } else {
             const isEmptyPage = currentPage.items.length === 0;
             if (isEmptyPage) {
-              const clampedH = Math.max(40, currentPage.bodyH - labelOverhead - frameOverhead);
-              const clampedItemH = clampedH + labelOverhead + frameOverhead;
+              const clampedH = Math.max(40, currentPage.bodyH - labelOverhead - frameOverhead - solSpace);
+              const clampedItemH = clampedH + labelOverhead + frameOverhead + solSpace;
               currentPage.items.push({ q, index: i + 1, left: 0, top: 0, boxW, drawW, imgH: clampedH, span });
               for (let k = 0; k < span; k++) {
                 currentPage.colHeights[k] = clampedItemH;
@@ -2217,9 +2268,9 @@
 
     function renderQuestionCardHtml({ q, index, drawW, imgH }) {
       let frameClass = 'p-0';
-      if (state.frameStyle === 'sharp') frameClass = 'border border-slate-700 p-1.5';
-      else if (state.frameStyle === 'rounded') frameClass = 'border border-slate-400 rounded-lg p-1.5';
-      else if (state.frameStyle === 'dashed') frameClass = 'border border-dashed border-slate-500 rounded p-1.5';
+      if (state.frameStyle === 'sharp') frameClass = 'border border-slate-700';
+      else if (state.frameStyle === 'rounded') frameClass = 'border border-slate-400 rounded-lg';
+      else if (state.frameStyle === 'dashed') frameClass = 'border border-dashed border-slate-500 rounded';
 
       const rawPrefix = (state.numberPrefix || '').trim();
       const numText = rawPrefix
@@ -2256,8 +2307,9 @@
         }
       }
 
+      const framePad = state.frameStyle !== 'none' ? 'padding:6px;' : '';
       return `
-        <div class="${frameClass} bg-white/95 shrink-0" style="margin-bottom: ${state.qGap}px;">
+        <div class="${frameClass} bg-white/95 shrink-0" style="${framePad} margin-bottom: ${state.qGap}px;">
           ${labelRow}
           <img src="${q.src}" style="width: ${Math.round(drawW)}px; height: ${Math.round(imgH)}px; object-fit: contain; display: block; margin: ${state.questionAlign === 'left' ? '0 auto 0 0' : (state.questionAlign === 'right' ? '0 0 0 auto' : '0 auto')};" />
           ${solHtml}
@@ -2443,8 +2495,15 @@
     const TOOL_LABELS = {
       text: { btn: '+ Yeni Metin', tool: 'text' },
       rect: { btn: '+ Yeni Kutu', tool: 'rect' },
+      blankBox: { btn: '+ Yeni Boşluk', tool: 'blankBox' },
       circle: { btn: '+ Yeni Daire', tool: 'circle' },
       triangle: { btn: '+ Yeni Üçgen', tool: 'triangle' },
+      rightTriangle: { btn: '+ Yeni Dik Üçgen', tool: 'rightTriangle' },
+      parallelogram: { btn: '+ Yeni Paralelkenar', tool: 'parallelogram' },
+      star: { btn: '+ Yeni Yıldız', tool: 'star' },
+      callout: { btn: '+ Yeni Balon', tool: 'callout' },
+      check: { btn: '+ Yeni Tik', tool: 'check' },
+      cross: { btn: '+ Yeni Çarpı', tool: 'cross' },
       arrow: { btn: '+ Yeni Ok', tool: 'arrow' },
       line: { btn: '+ Yeni Çizgi', tool: 'line' },
       path: { btn: '+ Yeni Çizim', tool: 'pen' }
@@ -2500,9 +2559,17 @@
       ctx.globalAlpha = obj.opacity !== undefined ? Math.max(0.05, Math.min(1, obj.opacity)) : 1;
       ctx.strokeStyle = obj.strokeColor;
       ctx.fillStyle = obj.fillColor || obj.strokeColor;
-      ctx.lineWidth = obj.lineWidth || 3;
+      const lw = obj.lineWidth || 3;
+      ctx.lineWidth = lw;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
+      if (obj.dash === 'dashed') {
+        ctx.setLineDash([Math.max(8, lw * 3), Math.max(6, lw * 2)]);
+      } else if (obj.dash === 'dotted') {
+        ctx.setLineDash([Math.max(2, lw), Math.max(5, lw * 2)]);
+      } else {
+        ctx.setLineDash([]);
+      }
 
       if (obj.type === 'rect') {
         if (obj.filled) ctx.fillRect(obj.x, obj.y, obj.w, obj.h);
@@ -2523,6 +2590,83 @@
         ctx.lineTo(obj.x, obj.y + obj.h);
         ctx.closePath();
         if (obj.filled) ctx.fill();
+        ctx.stroke();
+      } else if (obj.type === 'rightTriangle') {
+        ctx.beginPath();
+        ctx.moveTo(obj.x, obj.y);
+        ctx.lineTo(obj.x, obj.y + obj.h);
+        ctx.lineTo(obj.x + obj.w, obj.y + obj.h);
+        ctx.closePath();
+        if (obj.filled) ctx.fill();
+        ctx.stroke();
+      } else if (obj.type === 'parallelogram') {
+        const skew = obj.w * 0.22;
+        ctx.beginPath();
+        ctx.moveTo(obj.x + skew, obj.y);
+        ctx.lineTo(obj.x + obj.w, obj.y);
+        ctx.lineTo(obj.x + obj.w - skew, obj.y + obj.h);
+        ctx.lineTo(obj.x, obj.y + obj.h);
+        ctx.closePath();
+        if (obj.filled) ctx.fill();
+        ctx.stroke();
+      } else if (obj.type === 'star') {
+        const cx = obj.x + obj.w / 2;
+        const cy = obj.y + obj.h / 2;
+        const rx = Math.abs(obj.w) / 2;
+        const ry = Math.abs(obj.h) / 2;
+        ctx.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const ang = -Math.PI / 2 + (k * Math.PI) / 5;
+          const rad = k % 2 === 0 ? 1 : 0.42;
+          const px = cx + Math.cos(ang) * rx * rad;
+          const py = cy + Math.sin(ang) * ry * rad;
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        if (obj.filled) ctx.fill();
+        ctx.stroke();
+      } else if (obj.type === 'callout') {
+        const r = Math.min(12, Math.abs(obj.w) / 5, Math.abs(obj.h) / 5);
+        const bh = obj.h * 0.78;
+        ctx.beginPath();
+        ctx.moveTo(obj.x + r, obj.y);
+        ctx.lineTo(obj.x + obj.w - r, obj.y);
+        ctx.quadraticCurveTo(obj.x + obj.w, obj.y, obj.x + obj.w, obj.y + r);
+        ctx.lineTo(obj.x + obj.w, obj.y + bh - r);
+        ctx.quadraticCurveTo(obj.x + obj.w, obj.y + bh, obj.x + obj.w - r, obj.y + bh);
+        ctx.lineTo(obj.x + obj.w * 0.36, obj.y + bh);
+        ctx.lineTo(obj.x + obj.w * 0.18, obj.y + obj.h);
+        ctx.lineTo(obj.x + obj.w * 0.22, obj.y + bh);
+        ctx.lineTo(obj.x + r, obj.y + bh);
+        ctx.quadraticCurveTo(obj.x, obj.y + bh, obj.x, obj.y + bh - r);
+        ctx.lineTo(obj.x, obj.y + r);
+        ctx.quadraticCurveTo(obj.x, obj.y, obj.x + r, obj.y);
+        ctx.closePath();
+        if (obj.filled) ctx.fill();
+        ctx.stroke();
+      } else if (obj.type === 'blankBox') {
+        if (obj.filled) ctx.fillRect(obj.x, obj.y, obj.w, obj.h);
+        ctx.strokeRect(obj.x, obj.y, obj.w, obj.h);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(obj.x + obj.w * 0.12, obj.y + obj.h * 0.72);
+        ctx.lineTo(obj.x + obj.w * 0.88, obj.y + obj.h * 0.72);
+        ctx.stroke();
+        ctx.restore();
+      } else if (obj.type === 'check') {
+        ctx.beginPath();
+        ctx.moveTo(obj.x + obj.w * 0.15, obj.y + obj.h * 0.55);
+        ctx.lineTo(obj.x + obj.w * 0.42, obj.y + obj.h * 0.85);
+        ctx.lineTo(obj.x + obj.w * 0.88, obj.y + obj.h * 0.18);
+        ctx.stroke();
+      } else if (obj.type === 'cross') {
+        ctx.beginPath();
+        ctx.moveTo(obj.x + obj.w * 0.18, obj.y + obj.h * 0.18);
+        ctx.lineTo(obj.x + obj.w * 0.82, obj.y + obj.h * 0.82);
+        ctx.moveTo(obj.x + obj.w * 0.82, obj.y + obj.h * 0.18);
+        ctx.lineTo(obj.x + obj.w * 0.18, obj.y + obj.h * 0.82);
         ctx.stroke();
       } else if (obj.type === 'line') {
         ctx.beginPath();
@@ -2697,7 +2841,7 @@
       bar.classList.remove('hidden');
       if (deselectBtn) deselectBtn.classList.remove('hidden');
       const isText = sel.type === 'text';
-      const canFill = sel.type === 'rect' || sel.type === 'circle' || sel.type === 'triangle' || isText;
+      const canFill = ['rect', 'blankBox', 'circle', 'triangle', 'rightTriangle', 'parallelogram', 'star', 'callout'].includes(sel.type) || isText;
 
       document.getElementById('ed-sel-text').classList.toggle('hidden', !isText);
       document.getElementById('ed-sel-fsize-wrap').classList.toggle('hidden', !isText);
@@ -2705,6 +2849,8 @@
       document.getElementById('ed-sel-align-wrap').classList.toggle('hidden', !isText);
       document.getElementById('ed-sel-align-wrap').classList.toggle('flex', isText);
       document.getElementById('ed-sel-fill-wrap').classList.toggle('hidden', !canFill);
+      document.getElementById('ed-sel-dash-wrap').classList.toggle('hidden', isText);
+      if (!isText) document.getElementById('ed-sel-dash').value = sel.dash || 'solid';
 
       const meta = TOOL_LABELS[sel.type] || { btn: '+ Yeni', tool: 'rect' };
       document.getElementById('ed-sel-new-same').textContent = meta.btn;
@@ -2745,6 +2891,8 @@
         editor.baseCtx.drawImage(img, 0, 0);
         resetFilterSliders();
         pushEditorHistory();
+        editor.zoom = 1;
+        applyEditorZoom();
         setEditorTool('eraser');
         renderEditorCanvas();
         document.getElementById('editor-modal').classList.remove('hidden');
@@ -2974,6 +3122,13 @@
     document.getElementById('ed-opacity').addEventListener('input', (e) => {
       document.getElementById('lbl-ed-opacity').textContent = '%' + e.target.value;
     });
+    document.getElementById('ed-sel-dash').addEventListener('change', (e) => {
+      const sel = editor.objects.find(o => o.id === editor.selectedId);
+      if (sel) {
+        sel.dash = e.target.value;
+        renderEditorCanvas();
+      }
+    });
     document.getElementById('ed-sel-opacity').addEventListener('input', (e) => {
       const val = parseInt(e.target.value, 10) || 100;
       document.getElementById('lbl-ed-sel-opacity').textContent = '%' + val;
@@ -3116,7 +3271,19 @@
           points: [{ x: pos.x, y: pos.y }],
           strokeColor: color === '#ffffff' ? '#dc2626' : color,
           lineWidth: Math.max(2, Math.round(size / 3)),
-          opacity: (parseInt(document.getElementById('ed-opacity').value, 10) || 100) / 100
+          opacity: (parseInt(document.getElementById('ed-opacity').value, 10) || 100) / 100,
+          dash: document.getElementById('ed-dash').value || 'solid'
+        };
+      } else if (editor.tool === 'highlighter') {
+        const color = document.getElementById('ed-color').value;
+        const size = parseInt(document.getElementById('ed-size').value, 10);
+        editor.pendingObj = {
+          type: 'path',
+          points: [{ x: pos.x, y: pos.y }],
+          strokeColor: color === '#ffffff' ? '#fde047' : color,
+          lineWidth: Math.max(14, Math.round(size * 1.4)),
+          opacity: (parseInt(document.getElementById('ed-opacity').value, 10) || 35) / 100,
+          dash: 'solid'
         };
       }
     });
@@ -3178,7 +3345,7 @@
         return;
       }
 
-      if (editor.tool === 'pen' && editor.pendingObj) {
+      if ((editor.tool === 'pen' || editor.tool === 'highlighter') && editor.pendingObj) {
         editor.pendingObj.points.push({ x: pos.x, y: pos.y });
         renderEditorCanvas(false);
         drawObjectOnCtx(editor.ctx, editor.pendingObj);
@@ -3234,7 +3401,7 @@
         editor.cropRect = { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
         updateCropDimsBadge();
         renderEditorCanvas();
-      } else if (editor.tool === 'rect' || editor.tool === 'circle' || editor.tool === 'triangle') {
+      } else if (['rect', 'blankBox', 'circle', 'triangle', 'rightTriangle', 'parallelogram', 'star', 'callout', 'check', 'cross'].includes(editor.tool)) {
         const previewObj = {
           type: editor.tool,
           x: Math.min(editor.startX, pos.x),
@@ -3245,7 +3412,8 @@
           fillColor: fillC,
           filled: isFilled,
           lineWidth: lw,
-          opacity: (parseInt(document.getElementById('ed-opacity').value, 10) || 100) / 100
+          opacity: (parseInt(document.getElementById('ed-opacity').value, 10) || 100) / 100,
+          dash: document.getElementById('ed-dash').value || 'solid'
         };
         drawObjectOnCtx(editor.ctx, previewObj);
         editor.pendingObj = previewObj;
@@ -3258,7 +3426,8 @@
           y2: pos.y,
           strokeColor: strokeC,
           lineWidth: lw,
-          opacity: (parseInt(document.getElementById('ed-opacity').value, 10) || 100) / 100
+          opacity: (parseInt(document.getElementById('ed-opacity').value, 10) || 100) / 100,
+          dash: document.getElementById('ed-dash').value || 'solid'
         };
         drawObjectOnCtx(editor.ctx, previewObj);
         editor.pendingObj = previewObj;
@@ -3338,9 +3507,9 @@
       const quickBar = document.getElementById('ed-quick-props');
       const hasObjects = editor.objects && editor.objects.length > 0;
       const showSelectBtn = hasObjects || editor.tool === 'select';
-      const isShapeWithFill = ['rect', 'circle', 'triangle'].includes(editor.tool);
-      const showColor = ['pen', 'rect', 'circle', 'triangle', 'arrow', 'line', 'text'].includes(editor.tool);
-      const showSize = ['eraser', 'pen', 'rect', 'circle', 'triangle', 'arrow', 'line'].includes(editor.tool);
+      const isShapeWithFill = ['rect', 'blankBox', 'circle', 'triangle', 'rightTriangle', 'parallelogram', 'star', 'callout'].includes(editor.tool);
+      const showColor = ['pen', 'highlighter', 'rect', 'blankBox', 'circle', 'triangle', 'rightTriangle', 'parallelogram', 'star', 'callout', 'check', 'cross', 'arrow', 'line', 'text'].includes(editor.tool);
+      const showSize = ['eraser', 'pen', 'highlighter', 'rect', 'blankBox', 'circle', 'triangle', 'rightTriangle', 'parallelogram', 'star', 'callout', 'check', 'cross', 'arrow', 'line'].includes(editor.tool);
 
       document.getElementById('ed-select-btn').classList.toggle('hidden', !showSelectBtn);
       document.getElementById('ed-select-sep').classList.toggle('hidden', !(showSelectBtn && (showColor || isShapeWithFill || showSize)));
@@ -3348,12 +3517,29 @@
       document.getElementById('ed-fill-group').classList.toggle('hidden', !isShapeWithFill);
       document.getElementById('ed-size-group').classList.toggle('hidden', !showSize);
       document.getElementById('ed-opacity-group').classList.toggle('hidden', !showColor);
+      document.getElementById('ed-dash-group').classList.toggle('hidden', !(showSize && editor.tool !== 'eraser' && editor.tool !== 'highlighter'));
       quickBar.classList.toggle('hidden', editor.tool === 'crop' || (!showSelectBtn && !showColor && !isShapeWithFill && !showSize));
 
       if (editor.tool === 'eraser') {
         document.getElementById('ed-color').value = '#ffffff';
-      } else if (document.getElementById('ed-color').value === '#ffffff') {
-        document.getElementById('ed-color').value = '#dc2626';
+      } else if (editor.tool === 'highlighter') {
+        document.getElementById('ed-color').value = '#fde047';
+        document.getElementById('ed-opacity').value = '35';
+        document.getElementById('lbl-ed-opacity').textContent = '%35';
+      } else if (editor.tool === 'blankBox') {
+        document.getElementById('ed-color').value = '#334155';
+        document.getElementById('ed-filled').checked = true;
+        document.getElementById('ed-fill-color').value = '#ffffff';
+        document.getElementById('ed-opacity').value = '100';
+        document.getElementById('lbl-ed-opacity').textContent = '%100';
+      } else {
+        if (document.getElementById('ed-color').value === '#ffffff' || document.getElementById('ed-color').value === '#fde047') {
+          document.getElementById('ed-color').value = '#dc2626';
+        }
+        if (document.getElementById('ed-opacity').value === '35') {
+          document.getElementById('ed-opacity').value = '100';
+          document.getElementById('lbl-ed-opacity').textContent = '%100';
+        }
       }
     }
 
@@ -3418,11 +3604,183 @@
       editor.baseCtx.rotate((deg * Math.PI) / 180);
       editor.baseCtx.drawImage(tmp, -tmp.width / 2, -tmp.height / 2);
       editor.baseCtx.restore();
+
+      const W = tmp.width;
+      const H = tmp.height;
+      const rotPt = (x, y) => (deg === 90 ? { x: H - y, y: x } : { x: y, y: W - x });
+
+      editor.objects.forEach(o => {
+        if (o.type === 'line' || o.type === 'arrow') {
+          const p1 = rotPt(o.x1, o.y1);
+          const p2 = rotPt(o.x2, o.y2);
+          o.x1 = p1.x; o.y1 = p1.y;
+          o.x2 = p2.x; o.y2 = p2.y;
+        } else if (o.type === 'path') {
+          o.points = o.points.map(p => rotPt(p.x, p.y));
+        } else if (o.type === 'text') {
+          const b = getObjectBounds(o);
+          const pt = deg === 90
+            ? { x: Math.max(0, H - (b.y + b.h)), y: b.x }
+            : { x: b.y, y: Math.max(0, W - (b.x + b.w)) };
+          o.x = pt.x;
+          o.y = pt.y;
+        } else {
+          if (deg === 90) {
+            const nx = H - (o.y + o.h);
+            const ny = o.x;
+            const nw = o.h;
+            const nh = o.w;
+            o.x = nx; o.y = ny; o.w = nw; o.h = nh;
+          } else {
+            const nx = o.y;
+            const ny = W - (o.x + o.w);
+            const nw = o.h;
+            const nh = o.w;
+            o.x = nx; o.y = ny; o.w = nw; o.h = nh;
+          }
+        }
+      });
+
+      if (editor.cropRect) {
+        const cr = editor.cropRect;
+        if (deg === 90) {
+          editor.cropRect = { x: H - (cr.y + cr.h), y: cr.x, w: cr.h, h: cr.w };
+        } else {
+          editor.cropRect = { x: cr.y, y: W - (cr.x + cr.w), w: cr.h, h: cr.w };
+        }
+        updateCropDimsBadge();
+      }
+
       renderEditorCanvas();
     }
 
     document.getElementById('ed-rotate-left').addEventListener('click', () => rotateEditor(-90));
     document.getElementById('ed-rotate-right').addEventListener('click', () => rotateEditor(90));
+
+    function flipEditor(axis) {
+      pushEditorHistory();
+      const W = editor.baseCanvas.width;
+      const H = editor.baseCanvas.height;
+      const tmp = document.createElement('canvas');
+      tmp.width = W;
+      tmp.height = H;
+      tmp.getContext('2d').drawImage(editor.baseCanvas, 0, 0);
+
+      editor.baseCtx.save();
+      editor.baseCtx.clearRect(0, 0, W, H);
+      if (axis === 'h') {
+        editor.baseCtx.translate(W, 0);
+        editor.baseCtx.scale(-1, 1);
+      } else {
+        editor.baseCtx.translate(0, H);
+        editor.baseCtx.scale(1, -1);
+      }
+      editor.baseCtx.drawImage(tmp, 0, 0);
+      editor.baseCtx.restore();
+
+      editor.objects.forEach(o => {
+        if (o.type === 'line' || o.type === 'arrow') {
+          if (axis === 'h') { o.x1 = W - o.x1; o.x2 = W - o.x2; }
+          else { o.y1 = H - o.y1; o.y2 = H - o.y2; }
+        } else if (o.type === 'path') {
+          o.points.forEach(p => {
+            if (axis === 'h') p.x = W - p.x;
+            else p.y = H - p.y;
+          });
+        } else if (o.type === 'text') {
+          const b = getObjectBounds(o);
+          if (axis === 'h') o.x = Math.max(0, W - (b.x + b.w));
+          else o.y = Math.max(0, H - (b.y + b.h));
+        } else {
+          if (axis === 'h') o.x = W - (o.x + o.w);
+          else o.y = H - (o.y + o.h);
+        }
+      });
+
+      if (editor.cropRect) {
+        if (axis === 'h') editor.cropRect.x = W - (editor.cropRect.x + editor.cropRect.w);
+        else editor.cropRect.y = H - (editor.cropRect.y + editor.cropRect.h);
+      }
+      renderEditorCanvas();
+    }
+
+    document.getElementById('ed-flip-h').addEventListener('click', () => flipEditor('h'));
+    document.getElementById('ed-flip-v').addEventListener('click', () => flipEditor('v'));
+
+    document.getElementById('ed-sel-dup').addEventListener('click', () => {
+      const sel = editor.objects.find(o => o.id === editor.selectedId);
+      if (!sel) return;
+      pushEditorHistory();
+      const copy = JSON.parse(JSON.stringify(sel));
+      copy.id = 'obj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      if (copy.type === 'line' || copy.type === 'arrow') {
+        copy.x1 += 18; copy.y1 += 18; copy.x2 += 18; copy.y2 += 18;
+      } else if (copy.type === 'path') {
+        copy.points.forEach(p => { p.x += 18; p.y += 18; });
+      } else {
+        copy.x += 18; copy.y += 18;
+      }
+      editor.objects.push(copy);
+      editor.selectedId = copy.id;
+      updateSelectedInspector();
+      renderEditorCanvas();
+      showToast('Nesne çoğaltıldı.', 'success');
+    });
+
+    document.getElementById('ed-sel-front').addEventListener('click', () => {
+      const idx = editor.objects.findIndex(o => o.id === editor.selectedId);
+      if (idx === -1 || idx === editor.objects.length - 1) return;
+      pushEditorHistory();
+      const [item] = editor.objects.splice(idx, 1);
+      editor.objects.push(item);
+      renderEditorCanvas();
+    });
+
+    document.getElementById('ed-sel-back').addEventListener('click', () => {
+      const idx = editor.objects.findIndex(o => o.id === editor.selectedId);
+      if (idx <= 0) return;
+      pushEditorHistory();
+      const [item] = editor.objects.splice(idx, 1);
+      editor.objects.unshift(item);
+      renderEditorCanvas();
+    });
+
+    function applyEditorZoom() {
+      const z = Math.max(1, Math.min(3, editor.zoom || 1));
+      editor.zoom = z;
+      const wrap = document.getElementById('ed-canvas-wrap');
+      const cvs = editor.canvas;
+      const lbl = document.getElementById('ed-zoom-label');
+      if (lbl) lbl.textContent = '%' + Math.round(z * 100);
+      if (!wrap || !cvs) return;
+      if (z <= 1.01) {
+        cvs.classList.add('max-w-full', 'max-h-full', 'w-auto', 'h-auto');
+        cvs.style.width = '';
+        cvs.style.height = '';
+        wrap.classList.add('items-center', 'justify-center');
+        wrap.classList.remove('items-start', 'justify-start');
+      } else {
+        const baseW = Math.min(wrap.clientWidth - 24, cvs.width || 600);
+        cvs.classList.remove('max-w-full', 'max-h-full', 'w-auto', 'h-auto');
+        cvs.style.width = Math.round(Math.max(240, baseW) * z) + 'px';
+        cvs.style.height = 'auto';
+        wrap.classList.remove('items-center', 'justify-center');
+        wrap.classList.add('items-start', 'justify-start');
+      }
+    }
+
+    document.getElementById('ed-zoom-in').addEventListener('click', () => {
+      editor.zoom = Math.min(3, (editor.zoom || 1) + 0.25);
+      applyEditorZoom();
+    });
+    document.getElementById('ed-zoom-out').addEventListener('click', () => {
+      editor.zoom = Math.max(1, (editor.zoom || 1) - 0.25);
+      applyEditorZoom();
+    });
+    document.getElementById('ed-zoom-fit').addEventListener('click', () => {
+      editor.zoom = 1;
+      applyEditorZoom();
+    });
 
     document.getElementById('ed-autotrim').addEventListener('click', () => {
       pushEditorHistory();
@@ -3937,6 +4295,56 @@
       document.getElementById('inp-wm-size').value = state.watermark.size;
       document.getElementById('inp-wm-opacity').value = state.watermark.opacity;
       document.getElementById('inp-wm-color').value = state.watermark.color;
+
+      // Sync Quality, Orientation, Columns, Target Pages, Divider, Frame, Gaps & Display checkboxes
+      document.querySelectorAll('.quality-btn').forEach(b => {
+        const act = b.dataset.quality === state.quality;
+        b.className = act
+          ? 'quality-btn active py-1.5 px-2 rounded-lg text-xs font-semibold border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 transition'
+          : 'quality-btn py-1.5 px-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition';
+      });
+      document.querySelectorAll('.orient-btn').forEach(b => {
+        const act = b.dataset.orient === state.orientation;
+        b.className = act
+          ? 'orient-btn active py-2 px-3 rounded-xl border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition'
+          : 'orient-btn py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium flex items-center justify-center gap-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 transition';
+      });
+      document.querySelectorAll('.col-btn').forEach(b => {
+        const act = parseInt(b.dataset.cols, 10) === state.columns;
+        b.className = act
+          ? 'col-btn active py-2 rounded-lg border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-xs font-semibold text-blue-700 dark:text-blue-300'
+          : 'col-btn py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300';
+      });
+      document.querySelectorAll('.fit-btn').forEach(b => {
+        const act = b.dataset.fit === String(state.targetPages);
+        b.className = act
+          ? 'fit-btn active py-1.5 px-2 rounded-lg border border-blue-600 bg-blue-600 text-white text-xs font-semibold transition'
+          : 'fit-btn py-1.5 px-2 rounded-lg border border-blue-200 dark:border-blue-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium';
+      });
+      document.querySelectorAll('.div-btn').forEach(b => {
+        const act = b.dataset.divider === state.dividerStyle;
+        b.className = act
+          ? 'div-btn active py-1.5 rounded-lg border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-xs font-semibold text-blue-700 dark:text-blue-300'
+          : 'div-btn py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300';
+      });
+      document.querySelectorAll('.frame-btn').forEach(b => {
+        const act = b.dataset.frame === state.frameStyle;
+        b.className = act
+          ? 'frame-btn active py-1.5 rounded-lg border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-xs font-semibold text-blue-700 dark:text-blue-300'
+          : 'frame-btn py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300';
+      });
+
+      document.getElementById('inp-divider-width').value = state.dividerWidth || 1;
+      document.getElementById('inp-divider-color').value = state.dividerColor || '#cbd5e1';
+      document.getElementById('chk-show-numbers').checked = state.showNumbers !== false;
+      document.getElementById('chk-show-points').checked = state.showPoints !== false;
+      document.getElementById('inp-qgap').value = state.qGap;
+      document.getElementById('lbl-qgap').textContent = state.qGap;
+      document.getElementById('inp-cgap').value = state.colGap;
+      document.getElementById('lbl-cgap').textContent = state.colGap;
+      document.getElementById('chk-show-header').checked = state.showHeader !== false;
+      document.getElementById('chk-next-page-hint').checked = state.showNextPageHint !== false;
+      document.getElementById('chk-page-numbers').checked = state.showPageNumbers !== false;
     }
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
