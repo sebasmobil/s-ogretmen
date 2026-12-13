@@ -291,7 +291,7 @@
       <div class="min-w-0 flex-1 sm:flex-initial">
         <div class="flex items-center gap-1.5 w-full sm:w-auto">
           <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">S-Sınav</h1>
-          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.36</span>
+          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.42</span>
           <div class="ml-auto sm:ml-1.5 flex items-center gap-1.5 shrink-0">
             <button id="btn-open-projects" class="p-1.5 md:px-2.5 md:py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center gap-1.5 transition shrink-0" title="Sınav Projeleri (Çoklu Proje Geçişi)" aria-label="Sınav Projeleri">
               <i data-lucide="folder-kanban" class="w-4 h-4"></i>
@@ -427,13 +427,24 @@
 
         <!-- TAB 2: LAYOUT (Grouped into clean cards) -->
         <div id="tab-layout" class="tab-panel hidden space-y-4 pb-4">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Sayfa Düzeni &amp; Soru Yerleşimi</span>
+            <button id="btn-reset-layout" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm items-center gap-1.5 transition shrink-0">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Genel Varsayılanlara Dön
+            </button>
+          </div>
 
           <!-- Card 1: Page Orientation, Columns & Auto-Fit -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="layout-template" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
-              Sayfa Düzeni &amp; Akıllı Sığdırma
-            </h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="layout-template" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+                Sayfa Düzeni &amp; Akıllı Sığdırma
+              </h3>
+              <button type="button" data-reset-card="layout_page" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -481,10 +492,15 @@
 
           <!-- Card 2: Page Margins -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="maximize" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-              Sayfa Kenar Boşlukları
-            </h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="maximize" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                Sayfa Kenar Boşlukları
+              </h3>
+              <button type="button" data-reset-card="layout_margins" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
                 <div class="flex justify-between text-[11px] text-slate-600 dark:text-slate-300"><span>Üst</span><span id="lbl-mtop">24px</span></div>
@@ -507,13 +523,18 @@
 
           <!-- Card 3: Column Dividers (with per-divider selection) -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="columns-3" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-              Sütunlar Arası Çizgiler
-            </h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="columns-3" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                Sütunlar Arası Çizgiler
+              </h3>
+              <button type="button" data-reset-card="layout_dividers" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+            </div>
             <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" data-divider="none" class="div-btn py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">Yok</button>
-              <button type="button" data-divider="solid" class="div-btn active py-1.5 rounded-lg border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-xs font-semibold text-blue-700 dark:text-blue-300">Düz</button>
+              <button type="button" data-divider="none" class="div-btn active py-1.5 rounded-lg border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-xs font-semibold text-blue-700 dark:text-blue-300">Yok</button>
+              <button type="button" data-divider="solid" class="div-btn py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">Düz</button>
               <button type="button" data-divider="dashed" class="div-btn py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">Kesikli</button>
               <button type="button" data-divider="dotted" class="div-btn py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">Noktalı</button>
             </div>
@@ -538,10 +559,15 @@
 
           <!-- Card 4: Question Frames, Labels & Spacing -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="square" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
-              Soru Kutusu, Çerçeve &amp; Aralıklar
-            </h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="square" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+                Soru Kutusu, Çerçeve &amp; Aralıklar
+              </h3>
+              <button type="button" data-reset-card="layout_frames" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+            </div>
             <div class="grid grid-cols-4 gap-1.5">
               <button type="button" data-frame="none" class="frame-btn py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">Yok</button>
               <button type="button" data-frame="sharp" class="frame-btn py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300">Köşeli</button>
@@ -610,15 +636,23 @@
 
         <!-- TAB 3: HEADER, NOTES & WATERMARK (Grouped into clean cards) -->
         <div id="tab-header" class="tab-panel hidden space-y-4 pb-4">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Başlık, Notlar &amp; Filigran</span>
+            <button id="btn-reset-header" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm items-center gap-1.5 transition shrink-0">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Genel Varsayılanlara Dön
+            </button>
+          </div>
 
           <!-- Card 1: Exam Header Info -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 cursor-pointer">
                 <input id="chk-show-header" type="checkbox" checked class="rounded text-blue-600" />
                 <span>Sınav Başlık Alanı</span>
               </label>
-
+              <button type="button" data-reset-card="hdr_info" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -644,7 +678,13 @@
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Tarih</label>
-                <textarea id="inp-date" rows="1" class="header-autogrow w-full px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">12.12.2026</textarea>
+                <div class="flex items-start gap-1.5">
+                  <textarea id="inp-date" rows="1" class="header-autogrow flex-1 min-w-0 px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">12.12.2026</textarea>
+                  <label class="relative shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer overflow-hidden transition" title="Takvimden Tarih Seç">
+                    <i data-lucide="calendar" class="w-4 h-4 pointer-events-none"></i>
+                    <input id="inp-date-picker" type="date" value="2026-12-12" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" aria-label="Takvimden Tarih Seç" />
+                  </label>
+                </div>
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Süre</label>
@@ -660,6 +700,10 @@
                 <input id="chk-title-bold" type="checkbox" checked class="rounded text-blue-600" />
                 <span>Yazılı Başlığı Kalın (Bold)</span>
               </label>
+              <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input id="chk-header-top-line" type="checkbox" checked class="rounded text-blue-600" />
+                <span>Eğitim-Öğretim / Tarih Alt Çizgisi</span>
+              </label>
             </div>
             <div class="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-700">
               <div class="flex items-center gap-2.5">
@@ -674,10 +718,15 @@
 
           <!-- Card 2: Başlık Stili & Hizalaması -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="palette" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
-              Başlık Stili &amp; Hizalaması
-            </h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="palette" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+                Başlık Stili &amp; Hizalaması
+              </h3>
+              <button type="button" data-reset-card="hdr_style" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div>
                 <label class="text-[11px] text-slate-600 dark:text-slate-300 block">Başlık Boyutu (<span id="lbl-hsize">14</span>px)</label>
@@ -704,10 +753,10 @@
               <div>
                 <label class="text-[11px] text-slate-600 dark:text-slate-300 block mb-0.5">Çerçeve Tipi</label>
                 <select id="sel-hborder-style" class="w-full px-2 py-1 text-xs border border-slate-300 dark:border-slate-600 rounded bg-white dark:bg-slate-900">
-                  <option value="solid" selected>Düz Çizgi</option>
+                  <option value="solid">Düz Çizgi</option>
                   <option value="dashed">Kesikli</option>
                   <option value="dotted">Noktalı</option>
-                  <option value="none">Çerçevesiz</option>
+                  <option value="none" selected>Çerçevesiz</option>
                 </select>
               </div>
               <div>
@@ -723,15 +772,20 @@
 
                     <!-- Card 2.5: Puan Kutusu (Başlık Sağ Taraf) -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
                 <i data-lucide="award" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
                 Puan Kutusu (Başlık Sağ Taraf)
               </h3>
-              <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
-                <input id="chk-scorebox-enabled" type="checkbox" checked class="rounded text-blue-600" />
-                <span>Göster</span>
-              </label>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-reset-card="hdr_scorebox" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+                <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+                  <input id="chk-scorebox-enabled" type="checkbox" checked class="rounded text-blue-600" />
+                  <span>Göster</span>
+                </label>
+              </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div>
@@ -781,15 +835,20 @@
 
           <!-- Card 2.6: Öğrenci Bilgi Kutusu (Ad / Soyad / Sınıf / No) -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
                 <i data-lucide="user-square-2" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
                 Öğrenci Bilgi Kutusu (Ad / Soyad / No)
               </h3>
-              <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
-                <input id="chk-stubox-enabled" type="checkbox" checked class="rounded text-blue-600" />
-                <span>Göster</span>
-              </label>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-reset-card="hdr_stubox" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+                <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+                  <input id="chk-stubox-enabled" type="checkbox" checked class="rounded text-blue-600" />
+                  <span>Göster</span>
+                </label>
+              </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div>
@@ -834,10 +893,15 @@
 
           <!-- Card 3A: Sayfa Başı (Üst) Açıklaması & Ayrı Stili -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="arrow-up-square" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
-              Üst Açıklama (Sayfa Başı) &amp; Stili
-            </h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="arrow-up-square" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+                Üst Açıklama (Sayfa Başı) &amp; Stili
+              </h3>
+              <button type="button" data-reset-card="hdr_topnote" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+            </div>
             <textarea id="inp-top-note" rows="2" placeholder="Örn: Tüm soruları dikkatlice okuyunuz..." class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">Soruların puanları yanlarında belirtilmiştir. Başarılar dileriz.</textarea>
             <div class="space-y-1.5">
               <div class="flex items-center gap-2.5">
@@ -910,10 +974,15 @@
 
           <!-- Card 3B: Sayfa Sonu (Alt) Açıklaması, Ayrı Stili & Sayfalama -->
           <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="arrow-down-square" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
-              Alt Açıklama (Sayfa Sonu) &amp; Stili
-            </h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="arrow-down-square" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+                Alt Açıklama (Sayfa Sonu) &amp; Stili
+              </h3>
+              <button type="button" data-reset-card="hdr_bottomnote" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+            </div>
             <textarea id="inp-bottom-note" rows="2" placeholder="Örn: Sınav süresi 40 dakikadır..." class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">Cevaplarınızı kağıt üzerindeki ayrılan alanlara yazınız.</textarea>
             <div class="space-y-1.5">
               <div class="flex items-center gap-2.5">
@@ -932,8 +1001,8 @@
               <div>
                 <label class="text-[11px] text-slate-600 dark:text-slate-300 block mb-0.5">Hizalama</label>
                 <div class="grid grid-cols-3 gap-1">
-                  <button type="button" data-bnalign="left" class="bnalign-btn py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-medium text-slate-700 dark:text-slate-300">Sol</button>
-                  <button type="button" data-bnalign="center" class="bnalign-btn active py-1 rounded border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-[11px] font-semibold text-blue-700 dark:text-blue-300">Orta</button>
+                  <button type="button" data-bnalign="left" class="bnalign-btn active py-1 rounded border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-[11px] font-semibold text-blue-700 dark:text-blue-300">Sol</button>
+                  <button type="button" data-bnalign="center" class="bnalign-btn py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-medium text-slate-700 dark:text-slate-300">Orta</button>
                   <button type="button" data-bnalign="right" class="bnalign-btn py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-medium text-slate-700 dark:text-slate-300">Sağ</button>
                 </div>
               </div>
@@ -996,14 +1065,19 @@
 
           <!-- Card 4: Watermark (Filigran) -->
           <div class="bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <label class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-900 dark:text-indigo-200 cursor-pointer">
                 <input id="chk-wm-enabled" type="checkbox" class="rounded text-indigo-600" />
                 <span>Filigran</span>
               </label>
-              <div class="flex gap-1">
-                <button type="button" data-wm-mode="single" class="wm-mode-btn active px-2.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-600 text-white">Tek Büyük</button>
-                <button type="button" data-wm-mode="tiled" class="wm-mode-btn px-2.5 py-0.5 rounded text-[11px] font-medium bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300">Döşeme</button>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" data-reset-card="hdr_watermark" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm items-center gap-1 transition shrink-0">
+                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Varsayılana Dön
+              </button>
+                <div class="flex gap-1">
+                  <button type="button" data-wm-mode="single" class="wm-mode-btn active px-2.5 py-0.5 rounded text-[11px] font-semibold bg-indigo-600 text-white">Tek Büyük</button>
+                  <button type="button" data-wm-mode="tiled" class="wm-mode-btn px-2.5 py-0.5 rounded text-[11px] font-medium bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300">Döşeme</button>
+                </div>
               </div>
             </div>
             <input id="inp-wm-text" type="text" value="FEN BİLİMLERİ ZÜMRESİ" placeholder="Filigran yazısı..." class="w-full px-2.5 py-1.5 text-xs border border-indigo-200 dark:border-indigo-700 rounded-lg bg-white dark:bg-slate-900 outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -1516,7 +1590,7 @@
     // =========================================================================
     // VERSION & STATE MANAGEMENT
     // =========================================================================
-    const APP_VERSION = 'v2.36';
+    const APP_VERSION = 'v2.42';
     const STORAGE_KEY = 'sinav_kagidi_pro_archive_v1';
     const THEME_KEY = 'sinav_kagidi_theme_pref';
     const APPEARANCE_KEY = 'sinav_kagidi_appearance_v1';
@@ -1528,7 +1602,7 @@
       columns: 2,
       targetPages: 'auto',
       margins: { top: 24, right: 28, bottom: 24, left: 28 },
-      dividerStyle: 'solid',
+      dividerStyle: 'none',
       dividerWidth: 1,
       dividerColor: '#cbd5e1',
       activeDividers: [true, true, true, true], // up to 4 dividers for 5 columns
@@ -1578,10 +1652,11 @@
         gapTop: 6
       },
       headerStyle: {
+        topLine: true,
         titleSize: 14,
         align: 'center',
         textColor: '#0f172a',
-        borderStyle: 'solid',
+        borderStyle: 'none',
         borderWidth: 1,
         borderColor: '#1e293b',
         borderRadius: 4
@@ -1603,7 +1678,7 @@
         fontSize: 11,
         bold: false,
         italic: false,
-        align: 'center',
+        align: 'left',
         textColor: '#0f172a',
         bgEnabled: true,
         bgColor: '#f8fafc',
@@ -2425,6 +2500,7 @@
     }
 
     function renderPreview() {
+      if (typeof updateResetButtonsVisibility === 'function') updateResetButtonsVisibility();
       if (typeof scheduleAutoSave === 'function') scheduleAutoSave();
       const wrapper = document.getElementById('pages-zoom-wrapper');
       const layout = computeOptimalLayout();
@@ -2459,7 +2535,7 @@
               <div style="flex:1;"></div>
             </div>` : '';
 
-          const hInnerBorder = borderCss !== 'none' ? borderCss : 'none';
+          const hInnerBorder = (hs.topLine === false) ? 'none' : (borderCss !== 'none' ? borderCss : `${hs.borderWidth || 1}px solid ${hs.borderColor || '#1e293b'}`);
           const stBox = state.studentBox || { borderStyle: 'solid', borderWidth: 1, borderColor: '#1e293b', borderRadius: 4, bgEnabled: true, bgColor: '#f8fafc', gapTop: 6 };
           const stBorderCss = stBox.borderStyle === 'none' ? 'none' : `${stBox.borderWidth || 1}px ${stBox.borderStyle} ${stBox.borderColor || '#1e293b'}`;
           const stInnerBorder = stBorderCss !== 'none' ? stBorderCss : 'none';
@@ -2530,7 +2606,7 @@
           : '';
 
         const bottomNoteHtml = state.bottomNote.trim()
-          ? `<div class="mt-1 px-2.5 py-1 shrink-0" style="font-size:${bns.fontSize}px; font-weight:${bns.bold ? '700' : '400'}; font-style:${bns.italic ? 'italic' : 'normal'}; text-align:${bns.align || 'center'}; color:${bns.textColor}; background:${bns.bgEnabled !== false ? (bns.bgColor || '#f8fafc') : 'transparent'}; border:${bnBorderCss}; border-radius:${bns.borderRadius}px; white-space:pre-line;">${escapeHtml(state.bottomNote)}</div>`
+          ? `<div class="mt-1 px-2.5 py-1 shrink-0" style="font-size:${bns.fontSize}px; font-weight:${bns.bold ? '700' : '400'}; font-style:${bns.italic ? 'italic' : 'normal'}; text-align:${bns.align || 'left'}; color:${bns.textColor}; background:${bns.bgEnabled !== false ? (bns.bgColor || '#f8fafc') : 'transparent'}; border:${bnBorderCss}; border-radius:${bns.borderRadius}px; white-space:pre-line;">${escapeHtml(state.bottomNote)}</div>`
           : '';
 
         const nextHintText = (state.showNextPageHint && totalPages > 1)
@@ -4324,10 +4400,13 @@
       document.getElementById('inp-title').value = state.header.title;
       document.getElementById('inp-teacher').value = state.header.teacher;
       document.getElementById('inp-date').value = state.header.date;
+      const mDate = (state.header.date || '').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      if (mDate) document.getElementById('inp-date-picker').value = `${mDate[3]}-${mDate[2].padStart(2, '0')}-${mDate[1].padStart(2, '0')}`;
       document.getElementById('inp-duration').value = state.header.duration;
       requestAnimationFrame(refreshHeaderTextareas);
       document.getElementById('chk-student-box').checked = state.header.showStudentBox;
       document.getElementById('chk-title-bold').checked = state.header.titleBold !== false;
+      document.getElementById('chk-header-top-line').checked = state.headerStyle.topLine !== false;
 
       document.getElementById('chk-scorebox-enabled').checked = state.scoreBox.enabled;
       document.getElementById('inp-scorebox-label').value = state.scoreBox.label;
@@ -4472,6 +4551,7 @@
       document.getElementById('chk-show-header').checked = state.showHeader !== false;
       document.getElementById('chk-next-page-hint').checked = state.showNextPageHint !== false;
       document.getElementById('chk-page-numbers').checked = state.showPageNumbers !== false;
+      if (typeof updateResetButtonsVisibility === 'function') updateResetButtonsVisibility();
     }
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -4761,6 +4841,19 @@
     document.getElementById('inp-title').addEventListener('input', (e) => { state.header.title = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
     document.getElementById('inp-teacher').addEventListener('input', (e) => { state.header.teacher = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
     document.getElementById('inp-date').addEventListener('input', (e) => { state.header.date = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
+    document.getElementById('inp-date-picker').addEventListener('change', (e) => {
+      const v = e.target.value;
+      if (!v) return;
+      const parts = v.split('-');
+      if (parts.length === 3) {
+        const formatted = `${parts[2]}.${parts[1]}.${parts[0]}`;
+        const inp = document.getElementById('inp-date');
+        inp.value = formatted;
+        state.header.date = formatted;
+        autoResizeHeaderTextarea(inp);
+        renderPreview();
+      }
+    });
     document.getElementById('inp-duration').addEventListener('input', (e) => { state.header.duration = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
     document.getElementById('chk-student-box').addEventListener('change', (e) => {
       state.header.showStudentBox = e.target.checked;
@@ -4792,6 +4885,7 @@
     document.getElementById('chk-stubox-bgenabled').addEventListener('change', (e) => { state.studentBox.bgEnabled = e.target.checked; renderPreview(); });
     document.getElementById('inp-stubox-bgcolor').addEventListener('input', (e) => { state.studentBox.bgColor = e.target.value; renderPreview(); });
     document.getElementById('chk-title-bold').addEventListener('change', (e) => { state.header.titleBold = e.target.checked; renderPreview(); });
+    document.getElementById('chk-header-top-line').addEventListener('change', (e) => { state.headerStyle.topLine = e.target.checked; renderPreview(); });
 
     document.getElementById('chk-scorebox-enabled').addEventListener('change', (e) => { state.scoreBox.enabled = e.target.checked; renderPreview(); });
     document.getElementById('inp-scorebox-label').addEventListener('input', (e) => { state.scoreBox.label = e.target.value; renderPreview(); });
@@ -4892,6 +4986,254 @@
         renderAll();
         showToast('Tüm sorular temizlendi.', 'info');
       });
+    });
+
+    const CARD_RESET_SPECS = {
+      layout_page: {
+        title: 'Sayfa Düzenini Sıfırla',
+        message: 'Sayfa Düzeni & Akıllı Sığdırma kartındaki ayarlar (sayfa yönü, sütun sayısı, hedef sayfa) varsayılan değerlere döndürülsün mü?',
+        toast: 'Sayfa düzeni ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => (
+          snap.layout.orientation !== def.layout.orientation ||
+          snap.layout.columns !== def.layout.columns ||
+          snap.layout.targetPages !== def.layout.targetPages
+        ),
+        reset: (def) => {
+          state.orientation = def.layout.orientation;
+          state.columns = def.layout.columns;
+          state.targetPages = def.layout.targetPages;
+        }
+      },
+      layout_margins: {
+        title: 'Sayfa Kenar Boşluklarını Sıfırla',
+        message: 'Sayfa Kenar Boşlukları kartındaki üst, alt, sol ve sağ boşluk değerleri varsayılana döndürülsün mü?',
+        toast: 'Sayfa kenar boşlukları varsayılana döndürüldü.',
+        isDirty: (snap, def) => JSON.stringify(snap.layout.margins) !== JSON.stringify(def.layout.margins),
+        reset: (def) => {
+          state.margins = { ...def.layout.margins };
+        }
+      },
+      layout_dividers: {
+        title: 'Sütun Çizgilerini Sıfırla',
+        message: 'Sütunlar Arası Çizgiler kartındaki tüm ayarlar varsayılan değerlere döndürülsün mü?',
+        toast: 'Sütun çizgisi ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => (
+          snap.layout.dividerStyle !== def.layout.dividerStyle ||
+          snap.layout.dividerWidth !== def.layout.dividerWidth ||
+          snap.layout.dividerColor !== def.layout.dividerColor ||
+          JSON.stringify(snap.layout.activeDividers) !== JSON.stringify(def.layout.activeDividers)
+        ),
+        reset: (def) => {
+          state.dividerStyle = def.layout.dividerStyle;
+          state.dividerWidth = def.layout.dividerWidth;
+          state.dividerColor = def.layout.dividerColor;
+          state.activeDividers = [...def.layout.activeDividers];
+        }
+      },
+      layout_frames: {
+        title: 'Soru Kutusu & Aralıkları Sıfırla',
+        message: 'Soru Kutusu, Çerçeve & Aralıklar kartındaki tüm ayarlar varsayılan değerlere döndürülsün mü?',
+        toast: 'Soru kutusu ve aralık ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => (
+          snap.layout.frameStyle !== def.layout.frameStyle ||
+          snap.layout.questionAlign !== def.layout.questionAlign ||
+          snap.layout.showNumbers !== def.layout.showNumbers ||
+          snap.layout.numberPrefix !== def.layout.numberPrefix ||
+          snap.layout.showPoints !== def.layout.showPoints ||
+          snap.layout.showPointBorder !== def.layout.showPointBorder ||
+          snap.layout.showSolutionLines !== def.layout.showSolutionLines ||
+          snap.layout.showStudentScoreSlot !== def.layout.showStudentScoreSlot ||
+          snap.layout.studentScoreSlotWidth !== def.layout.studentScoreSlotWidth ||
+          snap.layout.studentScoreSlotPos !== def.layout.studentScoreSlotPos ||
+          snap.layout.qGap !== def.layout.qGap ||
+          snap.layout.colGap !== def.layout.colGap
+        ),
+        reset: (def) => {
+          state.frameStyle = def.layout.frameStyle;
+          state.questionAlign = def.layout.questionAlign;
+          state.showNumbers = def.layout.showNumbers;
+          state.numberPrefix = def.layout.numberPrefix;
+          state.showPoints = def.layout.showPoints;
+          state.showPointBorder = def.layout.showPointBorder;
+          state.showSolutionLines = def.layout.showSolutionLines;
+          state.showStudentScoreSlot = def.layout.showStudentScoreSlot;
+          state.studentScoreSlotWidth = def.layout.studentScoreSlotWidth;
+          state.studentScoreSlotPos = def.layout.studentScoreSlotPos;
+          state.qGap = def.layout.qGap;
+          state.colGap = def.layout.colGap;
+        }
+      },
+      hdr_info: {
+        title: 'Sınav Başlık Alanını Sıfırla',
+        message: 'Sınav Başlık Alanı kartındaki metinler ve başlık seçenekleri varsayılan değerlere döndürülsün mü?',
+        toast: 'Sınav başlık alanı varsayılana döndürüldü.',
+        isDirty: (snap, def) => (
+          snap.headerSection.showHeader !== def.headerSection.showHeader ||
+          JSON.stringify(snap.headerSection.header) !== JSON.stringify(def.headerSection.header) ||
+          snap.headerSection.headerStyle.topLine !== def.headerSection.headerStyle.topLine
+        ),
+        reset: (def) => {
+          state.showHeader = def.headerSection.showHeader;
+          state.header = { ...def.headerSection.header };
+          state.headerStyle.topLine = def.headerSection.headerStyle.topLine;
+        }
+      },
+      hdr_style: {
+        title: 'Başlık Stili & Hizalamasını Sıfırla',
+        message: 'Başlık Stili & Hizalaması kartındaki tüm stil ve çerçeve ayarları varsayılan değerlere döndürülsün mü?',
+        toast: 'Başlık stili ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => {
+          const a = snap.headerSection.headerStyle;
+          const b = def.headerSection.headerStyle;
+          return (
+            a.titleSize !== b.titleSize ||
+            a.align !== b.align ||
+            a.textColor !== b.textColor ||
+            a.borderStyle !== b.borderStyle ||
+            a.borderWidth !== b.borderWidth ||
+            a.borderColor !== b.borderColor ||
+            a.borderRadius !== b.borderRadius
+          );
+        },
+        reset: (def) => {
+          const b = def.headerSection.headerStyle;
+          state.headerStyle = {
+            ...state.headerStyle,
+            titleSize: b.titleSize,
+            align: b.align,
+            textColor: b.textColor,
+            borderStyle: b.borderStyle,
+            borderWidth: b.borderWidth,
+            borderColor: b.borderColor,
+            borderRadius: b.borderRadius
+          };
+        }
+      },
+      hdr_scorebox: {
+        title: 'Puan Kutusunu Sıfırla',
+        message: 'Puan Kutusu (Başlık Sağ Taraf) kartındaki tüm ayarlar varsayılan değerlere döndürülsün mü?',
+        toast: 'Puan kutusu ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => JSON.stringify(snap.headerSection.scoreBox) !== JSON.stringify(def.headerSection.scoreBox),
+        reset: (def) => {
+          state.scoreBox = { ...def.headerSection.scoreBox };
+        }
+      },
+      hdr_stubox: {
+        title: 'Öğrenci Bilgi Kutusunu Sıfırla',
+        message: 'Öğrenci Bilgi Kutusu (Ad / Soyad / No) kartındaki tüm ayarlar varsayılan değerlere döndürülsün mü?',
+        toast: 'Öğrenci bilgi kutusu ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => JSON.stringify(snap.headerSection.studentBox) !== JSON.stringify(def.headerSection.studentBox),
+        reset: (def) => {
+          state.studentBox = { ...def.headerSection.studentBox };
+        }
+      },
+      hdr_topnote: {
+        title: 'Üst Açıklamayı Sıfırla',
+        message: 'Üst Açıklama (Sayfa Başı) & Stili kartındaki metin ve stil ayarları varsayılan değerlere döndürülsün mü?',
+        toast: 'Üst açıklama ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => (
+          snap.headerSection.topNote !== def.headerSection.topNote ||
+          JSON.stringify(snap.headerSection.topNoteStyle) !== JSON.stringify(def.headerSection.topNoteStyle)
+        ),
+        reset: (def) => {
+          state.topNote = def.headerSection.topNote;
+          state.topNoteStyle = { ...def.headerSection.topNoteStyle };
+        }
+      },
+      hdr_bottomnote: {
+        title: 'Alt Açıklamayı Sıfırla',
+        message: 'Alt Açıklama (Sayfa Sonu) & Stili kartındaki metin, stil ve sayfalama ayarları varsayılan değerlere döndürülsün mü?',
+        toast: 'Alt açıklama ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => (
+          snap.headerSection.bottomNote !== def.headerSection.bottomNote ||
+          snap.headerSection.showNextPageHint !== def.headerSection.showNextPageHint ||
+          snap.headerSection.showPageNumbers !== def.headerSection.showPageNumbers ||
+          JSON.stringify(snap.headerSection.bottomNoteStyle) !== JSON.stringify(def.headerSection.bottomNoteStyle)
+        ),
+        reset: (def) => {
+          state.bottomNote = def.headerSection.bottomNote;
+          state.showNextPageHint = def.headerSection.showNextPageHint;
+          state.showPageNumbers = def.headerSection.showPageNumbers;
+          state.bottomNoteStyle = { ...def.headerSection.bottomNoteStyle };
+        }
+      },
+      hdr_watermark: {
+        title: 'Filigran Ayarlarını Sıfırla',
+        message: 'Filigran kartındaki tüm ayarlar varsayılan değerlere döndürülsün mü?',
+        toast: 'Filigran ayarları varsayılana döndürüldü.',
+        isDirty: (snap, def) => JSON.stringify(snap.headerSection.watermark) !== JSON.stringify(def.headerSection.watermark),
+        reset: (def) => {
+          state.watermark = { ...def.headerSection.watermark };
+        }
+      }
+    };
+
+    function updateResetButtonsVisibility() {
+      const btnLayout = document.getElementById('btn-reset-layout');
+      const btnHeader = document.getElementById('btn-reset-header');
+      if (!INITIAL_DEFAULT_SNAPSHOT || !btnLayout || !btnHeader) return;
+      const snap = buildAutoSaveSnapshot();
+      const layoutDirty = snap.quality !== INITIAL_DEFAULT_SNAPSHOT.quality ||
+        JSON.stringify(snap.layout) !== JSON.stringify(INITIAL_DEFAULT_SNAPSHOT.layout);
+      const headerDirty = JSON.stringify(snap.headerSection) !== JSON.stringify(INITIAL_DEFAULT_SNAPSHOT.headerSection);
+      btnLayout.classList.toggle('hidden', !layoutDirty);
+      btnLayout.classList.toggle('inline-flex', layoutDirty);
+      btnHeader.classList.toggle('hidden', !headerDirty);
+      btnHeader.classList.toggle('inline-flex', headerDirty);
+
+      document.querySelectorAll('[data-reset-card]').forEach(btn => {
+        const spec = CARD_RESET_SPECS[btn.dataset.resetCard];
+        if (!spec) return;
+        const dirty = spec.isDirty(snap, INITIAL_DEFAULT_SNAPSHOT);
+        btn.classList.toggle('hidden', !dirty);
+        btn.classList.toggle('inline-flex', dirty);
+      });
+    }
+
+    document.querySelectorAll('[data-reset-card]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const spec = CARD_RESET_SPECS[btn.dataset.resetCard];
+        if (!spec || !INITIAL_DEFAULT_SNAPSHOT) return;
+        showConfirm(spec.title, spec.message, () => {
+          spec.reset(INITIAL_DEFAULT_SNAPSHOT);
+          syncInputsFromState();
+          renderAll();
+          showToast(spec.toast, 'info');
+        });
+      });
+    });
+
+    document.getElementById('btn-reset-layout').addEventListener('click', () => {
+      showConfirm(
+        'Yerleşim Ayarlarını Sıfırla',
+        'Yerleşim sekmesindeki tüm ayarlar (sütun sayısı, boşluklar, çerçeve ve puan/numara ayarları) varsayılan değerlere döndürülsün mü? Sorularınız korunacaktır.',
+        () => {
+          if (!INITIAL_DEFAULT_SNAPSHOT) return;
+          applyAutoSaveSnapshot({
+            quality: INITIAL_DEFAULT_SNAPSHOT.quality,
+            layout: JSON.parse(JSON.stringify(INITIAL_DEFAULT_SNAPSHOT.layout))
+          });
+          syncInputsFromState();
+          renderAll();
+          showToast('Yerleşim ayarları varsayılana döndürüldü.', 'info');
+        }
+      );
+    });
+
+    document.getElementById('btn-reset-header').addEventListener('click', () => {
+      showConfirm(
+        'Başlık & Filigran Ayarlarını Sıfırla',
+        'Başlık metinleri, çerçeve, puan kutusu, öğrenci satırı, üst/alt notlar ve filigran ayarları varsayılan değerlere döndürülsün mü? Sorularınız korunacaktır.',
+        () => {
+          if (!INITIAL_DEFAULT_SNAPSHOT) return;
+          applyAutoSaveSnapshot({
+            headerSection: JSON.parse(JSON.stringify(INITIAL_DEFAULT_SNAPSHOT.headerSection))
+          });
+          syncInputsFromState();
+          renderAll();
+          showToast('Başlık ve filigran ayarları varsayılana döndürüldü.', 'info');
+        }
+      );
     });
 
     document.getElementById('btn-open-backup').addEventListener('click', () => {
@@ -5207,6 +5549,7 @@
           showSolutionLines: state.showSolutionLines,
           showStudentScoreSlot: state.showStudentScoreSlot,
           studentScoreSlotWidth: state.studentScoreSlotWidth,
+          studentScoreSlotPos: state.studentScoreSlotPos,
           qGap: state.qGap,
           colGap: state.colGap
         },
@@ -5252,6 +5595,7 @@
         if (L.showSolutionLines !== undefined) state.showSolutionLines = L.showSolutionLines;
         if (L.showStudentScoreSlot !== undefined) state.showStudentScoreSlot = L.showStudentScoreSlot;
         if (L.studentScoreSlotWidth !== undefined) state.studentScoreSlotWidth = L.studentScoreSlotWidth;
+        if (L.studentScoreSlotPos !== undefined) state.studentScoreSlotPos = L.studentScoreSlotPos;
         if (L.qGap !== undefined) state.qGap = L.qGap;
         if (L.colGap !== undefined) state.colGap = L.colGap;
       }
