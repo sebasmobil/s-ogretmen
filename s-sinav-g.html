@@ -54,6 +54,20 @@
       color: var(--accent-badge-fg) !important;
       border-color: var(--accent-border) !important;
     }
+    .q-move-btn {
+      background-color: var(--accent-soft);
+      color: var(--accent-badge-fg);
+      border-color: var(--accent-border);
+    }
+    .q-move-btn:hover:not(:disabled) {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .q-move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
     .accent-text {
       color: var(--accent-badge-fg) !important;
     }
@@ -277,8 +291,13 @@
       <div class="min-w-0 flex-1 sm:flex-initial">
         <div class="flex items-center gap-1.5 w-full sm:w-auto">
           <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">S-Sınav</h1>
-          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.25</span>
+          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.33</span>
           <div class="ml-auto sm:ml-1.5 flex items-center gap-1.5 shrink-0">
+            <button id="btn-open-projects" class="p-1.5 md:px-2.5 md:py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center gap-1.5 transition shrink-0" title="Sınav Projeleri (Çoklu Proje Geçişi)" aria-label="Sınav Projeleri">
+              <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+              <span class="hidden md:inline">Projeler</span>
+              <span id="proj-count-badge" class="px-1.5 py-0.2 rounded bg-emerald-600/15 dark:bg-emerald-400/20 text-[10px] font-bold">1</span>
+            </button>
             <button id="btn-open-backup" class="p-1.5 md:px-2.5 md:py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center gap-1.5 transition shrink-0" title="Tam Yedekleme ve Geri Yükleme" aria-label="Tam Yedekleme ve Geri Yükleme">
               <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
               <span class="hidden md:inline">Yedekle</span>
@@ -381,10 +400,25 @@
                 <span id="total-points-text">Toplam: 0 Puan</span>
               </div>
             </div>
-            <button id="btn-clear-questions" class="text-xs text-red-600 dark:text-red-400 hover:text-red-700 font-semibold flex items-center gap-1">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>Tümünü Temizle</span>
-            </button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="q-sort-select" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none cursor-pointer" title="Soruları Sırala">
+                <option value="">Sırala...</option>
+                <option value="added-asc">Eklenme Sırası (İlk → Son)</option>
+                <option value="added-desc">Eklenme Sırası (Son → İlk)</option>
+                <option value="col-asc">Sütun Sayısı (Artan)</option>
+                <option value="col-desc">Sütun Sayısı (Azalan)</option>
+                <option value="points-asc">Puan (Artan)</option>
+                <option value="points-desc">Puan (Azalan)</option>
+                <option value="height-asc">Boyut (Kısa → Uzun)</option>
+                <option value="height-desc">Boyut (Uzun → Kısa)</option>
+                <option value="reverse">Sırayı Ters Çevir</option>
+                <option value="shuffle">Karıştır (Rastgele)</option>
+              </select>
+              <button id="btn-clear-questions" class="text-xs text-red-600 dark:text-red-400 hover:text-red-700 font-semibold flex items-center gap-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Tümünü Temizle</span>
+              </button>
+            </div>
           </div>
 
           <!-- Question Items -->
@@ -585,31 +619,31 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Eğitim-Öğretim Yılı</label>
-                <input id="inp-year" type="text" value="2026-2027 Eğitim-Öğretim Yılı" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <textarea id="inp-year" rows="1" class="header-autogrow w-full px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">2026-2027 Eğitim-Öğretim Yılı</textarea>
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Okul / Kurum Adı</label>
-                <input id="inp-school" type="text" value="Cumhuriyet Ortaokulu" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <textarea id="inp-school" rows="1" class="header-autogrow w-full px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">Cumhuriyet Ortaokulu</textarea>
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Ders Adı</label>
-                <input id="inp-lesson" type="text" value="Fen Bilimleri Dersi" placeholder="Örn: Fen Bilimleri Dersi" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <textarea id="inp-lesson" rows="1" placeholder="Örn: Fen Bilimleri Dersi" class="header-autogrow w-full px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">Fen Bilimleri Dersi</textarea>
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Sınav / Yazılı Başlığı</label>
-                <input id="inp-title" type="text" value="1. Dönem 1. Yazılı Sınavı" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <textarea id="inp-title" rows="1" class="header-autogrow w-full px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">1. Dönem 1. Yazılı Sınavı</textarea>
               </div>
-              <div>
-                <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Öğretmen / Zümre (Son Sayfa Sağ Alt)</label>
-                <input id="inp-teacher" type="text" value="Fen Bilimleri Öğretmeni" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Öğretmen / Zümre (Son Sayfa Sağ Alt — Enter ile en fazla 3 satır)</label>
+                <textarea id="inp-teacher" rows="1" placeholder="Örn: Serkan Sarı&#10;Fen Bilimleri Öğretmeni" class="header-autogrow w-full px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">Fen Bilimleri Öğretmeni</textarea>
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Tarih</label>
-                <input id="inp-date" type="text" value="12.12.2026" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <textarea id="inp-date" rows="1" class="header-autogrow w-full px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">12.12.2026</textarea>
               </div>
               <div>
                 <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-0.5">Süre</label>
-                <input id="inp-duration" type="text" value="40 Dakika" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+                <textarea id="inp-duration" rows="1" class="header-autogrow w-full px-2.5 py-1.5 text-xs leading-normal border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none overflow-hidden">40 Dakika</textarea>
               </div>
             </div>
             <div class="flex flex-wrap gap-x-5 gap-y-1.5 pt-0.5">
@@ -1038,22 +1072,22 @@
   <div id="editor-modal" class="no-print fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-0 sm:p-4">
     <div class="bg-white dark:bg-slate-900 sm:rounded-2xl shadow-2xl w-full max-w-5xl h-[100dvh] sm:h-auto sm:max-h-[95vh] flex flex-col overflow-hidden">
       <!-- Compact Header -->
-      <div class="px-3 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950 shrink-0">
-        <div class="flex items-center gap-1.5">
-          <i data-lucide="wand-2" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
-          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Fotoğraf Editörü</h3>
+      <div class="px-3 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950 shrink-0">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <i data-lucide="wand-2" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0"></i>
+          <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate"><span class="sm:hidden">Editör</span><span class="hidden sm:inline">Fotoğraf Editörü</span></h3>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button id="ed-toggle-style" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1">
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="ed-toggle-style" class="px-2.5 py-1.5 min-h-[36px] rounded-xl text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1">
             <i data-lucide="wrench" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i> Araçlar
           </button>
-          <button id="ed-toggle-filters" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1">
+          <button id="ed-toggle-filters" class="px-2.5 py-1.5 min-h-[36px] rounded-xl text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i> Filtre
           </button>
-          <button id="ed-undo" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1">
-            <i data-lucide="undo-2" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Geri Al</span>
+          <button id="ed-undo" class="px-3.5 py-2 min-h-[40px] min-w-[44px] rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-95 transition flex items-center justify-center gap-1.5 shadow-sm" title="Son İşlemi Geri Al">
+            <i data-lucide="undo-2" class="w-4 h-4"></i> <span>Geri Al</span>
           </button>
-          <button id="ed-close" class="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button id="ed-close" class="w-9 h-9 ml-0.5 flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition" title="Kapat"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
       </div>
 
@@ -1185,6 +1219,7 @@
           <button type="button" data-sel-align="justify" class="ed-sel-align-btn p-1 rounded text-slate-600 dark:text-slate-300" title="İki Yana Yasla"><i data-lucide="align-justify" class="w-3 h-3"></i></button>
         </div>
         <label class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1">Çizgi: <input id="ed-sel-color" type="color" class="w-6 h-6 rounded border border-indigo-300 dark:border-indigo-700 cursor-pointer" /></label>
+        <label id="ed-sel-lw-wrap" class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1 shrink-0">Kalınlık: <input id="ed-sel-lw" type="range" min="1" max="48" step="1" value="3" class="w-16 sm:w-20 accent-indigo-600" /><span id="lbl-ed-sel-lw" class="text-[10px] font-mono w-7">3px</span></label>
         <label id="ed-sel-fill-wrap" class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1"><input id="ed-sel-filled" type="checkbox" class="rounded text-indigo-600" /> Dolgu: <input id="ed-sel-fill-color" type="color" class="w-6 h-6 rounded border border-indigo-300 dark:border-indigo-700 cursor-pointer" /></label>
         <label class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1 shrink-0">Şeffaflık: <input id="ed-sel-opacity" type="range" min="10" max="100" step="5" value="100" class="w-16 sm:w-20 accent-indigo-600" /><span id="lbl-ed-sel-opacity" class="text-[10px] font-mono w-8">%100</span></label>
         <label id="ed-sel-dash-wrap" class="text-indigo-800 dark:text-indigo-200 flex items-center gap-1 shrink-0">Çizgi:
@@ -1313,6 +1348,33 @@
     </div>
   </div>
 
+  <!-- PROJECTS MANAGER MODAL -->
+  <div id="projects-modal" class="no-print fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800">
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950 shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="folder-kanban" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Sınav Projeleri</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Farklı ders ve sınavları ayrı projeler halinde saklayıp geçiş yapın</p>
+          </div>
+        </div>
+        <button id="projects-close" class="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 shrink-0">
+        <div class="flex items-center gap-2">
+          <input id="new-project-name" type="text" placeholder="Yeni proje adı (Örn: Matematik 1. Yazılı)" class="flex-1 min-w-0 px-3 py-2 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none" />
+          <button id="btn-create-project" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 shrink-0 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Yeni Proje
+          </button>
+        </div>
+      </div>
+
+      <div id="projects-list" class="p-3.5 space-y-2.5 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
   <!-- FULL BACKUP & RESTORE MODAL -->
   <div id="backup-modal" class="no-print fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-xl max-h-[90dvh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800">
@@ -1438,7 +1500,7 @@
     // =========================================================================
     // VERSION & STATE MANAGEMENT
     // =========================================================================
-    const APP_VERSION = 'v2.25';
+    const APP_VERSION = 'v2.33';
     const STORAGE_KEY = 'sinav_kagidi_pro_archive_v1';
     const THEME_KEY = 'sinav_kagidi_theme_pref';
     const APPEARANCE_KEY = 'sinav_kagidi_appearance_v1';
@@ -1855,11 +1917,25 @@
       });
     }
 
+    function ensureQuestionOrders() {
+      let maxOrd = state.questions.reduce((m, item) => Math.max(m, item.addedOrder || 0), 0);
+      state.questions.forEach((item) => {
+        if (!item.addedOrder) {
+          maxOrd += 1;
+          item.addedOrder = maxOrd;
+        }
+      });
+    }
+
     async function handleFiles(fileList) {
       const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
       if (!files.length) return;
+      ensureQuestionOrders();
+      let nextOrd = state.questions.reduce((m, item) => Math.max(m, item.addedOrder || 0), 0);
       for (const f of files) {
         const q = await processImageFile(f);
+        nextOrd += 1;
+        q.addedOrder = nextOrd;
         state.questions.push(q);
       }
       renderAll();
@@ -1881,11 +1957,19 @@
         const mainRowH = Math.max(58, state.scoreBox.enabled ? (state.scoreBox.height + 16) : 58);
         const topBarH = 26;
         const studentRowH = state.header.showStudentBox ? (28 + (state.studentBox ? state.studentBox.gapTop : 6)) : 0;
-        headerH = topBarH + mainRowH + studentRowH + Math.max(0, state.headerStyle.titleSize - 14) * 3 + 8;
+        const extraHeaderLines =
+          Math.max(0, (state.header.school || '').split(/\r?\n/).length - 1) +
+          Math.max(0, (state.header.lesson || '').split(/\r?\n/).length - 1) +
+          Math.max(0, (state.header.title || '').split(/\r?\n/).length - 1) +
+          Math.max(0, (state.header.year || '').split(/\r?\n/).length - 1);
+        headerH = topBarH + mainRowH + studentRowH + Math.max(0, state.headerStyle.titleSize - 14) * 3 + extraHeaderLines * (state.headerStyle.titleSize + 4) + 8;
       }
-      const topNoteH = state.topNote.trim() ? (state.topNoteStyle.fontSize + 22) : 0;
-      const signatureH = state.header.teacher.trim() ? (state.bottomNoteStyle.fontSize + 20) : 0;
-      const bottomNoteH = state.bottomNote.trim() ? (state.bottomNoteStyle.fontSize + 24) : 0;
+      const topNoteLines = state.topNote.trim() ? state.topNote.trim().split(/\r?\n/).length : 0;
+      const teacherLines = state.header.teacher.trim() ? state.header.teacher.trim().split(/\r?\n/).length : 0;
+      const bottomNoteLines = state.bottomNote.trim() ? state.bottomNote.trim().split(/\r?\n/).length : 0;
+      const topNoteH = topNoteLines ? (topNoteLines * (state.topNoteStyle.fontSize + 6) + 16) : 0;
+      const signatureH = teacherLines ? (teacherLines * (state.bottomNoteStyle.fontSize + 5) + 16) : 0;
+      const bottomNoteH = bottomNoteLines ? (bottomNoteLines * (state.bottomNoteStyle.fontSize + 6) + 18) : 0;
       const footerH = (state.showNextPageHint || state.showPageNumbers) ? 24 : 0;
 
       const firstPageBodyH = Math.max(150, innerH - headerH - topNoteH - signatureH - bottomNoteH - footerH - 28);
@@ -2057,7 +2141,14 @@
         card.draggable = true;
         card.dataset.idx = idx;
 
-        const curSpan = q.colSpan || 1;
+        const maxCols = Math.max(1, state.columns || 2);
+        const rawSpan = q.colSpan || 1;
+        const curSpan = rawSpan >= 99 ? maxCols : Math.min(rawSpan, maxCols);
+        const colOptionsHtml = Array.from({ length: maxCols }, (_, i) => {
+          const c = i + 1;
+          const label = c === maxCols ? `${c} Sütun (Tam Genişlik)` : `${c} Sütun`;
+          return `<option value="${c}" ${curSpan === c ? 'selected' : ''}>${label}</option>`;
+        }).join('');
         card.innerHTML = `
           <!-- Card Header -->
           <div class="px-3 py-2 bg-slate-50/90 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between gap-2">
@@ -2072,9 +2163,9 @@
                 <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Puan:</span>
                 <input type="number" min="0" max="100" value="${q.points}" data-qpoints="${q.id}" class="w-11 text-xs font-bold text-slate-900 dark:text-white bg-transparent text-center focus:outline-none" />
               </div>
-              <button data-up="${idx}" class="p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Yukarı Taşı"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
-              <button data-down="${idx}" class="p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Aşağı Taşı"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
-              <button data-del="${q.id}" class="p-1.5 rounded-lg bg-red-50 dark:bg-red-900/40 border border-red-200 dark:border-red-800/60 hover:bg-red-100 text-red-600 dark:text-red-400 transition" title="Sil"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              <button data-up="${idx}" ${idx === 0 ? 'disabled' : ''} class="q-move-btn w-9 h-9 flex items-center justify-center rounded-xl border transition active:scale-95" title="Yukarı Taşı"><i data-lucide="arrow-up" class="w-4 h-4"></i></button>
+              <button data-down="${idx}" ${idx === state.questions.length - 1 ? 'disabled' : ''} class="q-move-btn w-9 h-9 flex items-center justify-center rounded-xl border transition active:scale-95" title="Aşağı Taşı"><i data-lucide="arrow-down" class="w-4 h-4"></i></button>
+              <button data-del="${q.id}" class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-50 dark:bg-red-900/40 border border-red-200 dark:border-red-800/60 hover:bg-red-100 text-red-600 dark:text-red-400 transition active:scale-95" title="Sil"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
           </div>
 
@@ -2093,19 +2184,14 @@
                 <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Düzenle
               </button>
               <select data-colspan="${q.id}" class="flex-1 min-w-[105px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Soru kaç sütun kaplasın">
-                <option value="1" ${curSpan === 1 ? 'selected' : ''}>1 Sütun</option>
-                <option value="2" ${curSpan === 2 ? 'selected' : ''}>2 Sütun</option>
-                <option value="3" ${curSpan === 3 ? 'selected' : ''}>3 Sütun</option>
-                <option value="4" ${curSpan === 4 ? 'selected' : ''}>4 Sütun</option>
-                <option value="5" ${curSpan === 5 ? 'selected' : ''}>5 Sütun</option>
-                <option value="99" ${curSpan >= 99 ? 'selected' : ''}>Tüm Sütun</option>
+                ${colOptionsHtml}
               </select>
-              <select data-solspace="${q.id}" class="flex-1 min-w-[125px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Soru altına ekstra çözüm/yazma boşluğu ekle">
-                <option value="0" ${(q.solutionSpace || 0) === 0 ? 'selected' : ''}>Çözüm: Yok</option>
-                <option value="40" ${q.solutionSpace === 40 ? 'selected' : ''}>Çözüm: +2 Satır</option>
-                <option value="75" ${q.solutionSpace === 75 ? 'selected' : ''}>Çözüm: +4 Satır</option>
-                <option value="115" ${q.solutionSpace === 115 ? 'selected' : ''}>Çözüm: +6 Satır</option>
-                <option value="160" ${q.solutionSpace === 160 ? 'selected' : ''}>Çözüm: Geniş</option>
+              <select data-solspace="${q.id}" class="flex-1 min-w-[148px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Soru altına ekstra çözüm alanı ekle">
+                <option value="0" ${(q.solutionSpace || 0) === 0 ? 'selected' : ''}>Çözüm Alanı: Yok</option>
+                <option value="40" ${q.solutionSpace === 40 ? 'selected' : ''}>Çözüm Alanı: +2 Satır</option>
+                <option value="75" ${q.solutionSpace === 75 ? 'selected' : ''}>Çözüm Alanı: +4 Satır</option>
+                <option value="115" ${q.solutionSpace === 115 ? 'selected' : ''}>Çözüm Alanı: +6 Satır</option>
+                <option value="160" ${q.solutionSpace === 160 ? 'selected' : ''}>Çözüm Alanı: Geniş</option>
               </select>
             </div>
           </div>
@@ -2372,13 +2458,13 @@
           headerHtml = `
             <div class="${hdrBottomClass} shrink-0 overflow-hidden bg-white/95" style="border: ${borderCss}; border-radius: ${hs.borderRadius}px; color: ${hs.textColor};">
               <div class="px-3 py-1 flex items-center justify-between ${borderCss !== 'none' ? 'bg-slate-50/80' : ''}" style="border-bottom: ${hInnerBorder};">
-                <div class="text-[11px] font-semibold">${escapeHtml(state.header.year)}</div>
-                <div class="text-[11px] font-semibold">${escapeHtml(state.header.date)} • Süre: ${escapeHtml(state.header.duration)}</div>
+                <div class="text-[11px] font-semibold" style="white-space:pre-line;">${escapeHtml(state.header.year)}</div>
+                <div class="text-[11px] font-semibold text-right" style="white-space:pre-line;">${escapeHtml(state.header.date)} • Süre: ${escapeHtml(state.header.duration)}</div>
               </div>
               <div class="px-3 py-1.5 flex items-center justify-between gap-3">
                 <div class="flex-1 min-w-0" style="text-align:${hs.align || 'center'};">
-                  <div class="font-bold uppercase tracking-wide" style="font-size:${Math.max(10, hs.titleSize - 1)}px;">${escapeHtml(state.header.school)}</div>
-                  <div class="mt-0.5 leading-snug" style="font-size:${hs.titleSize}px; font-weight:${titleWeight};">${escapeHtml(mergedExamTitle)}</div>
+                  <div class="font-bold uppercase tracking-wide" style="font-size:${Math.max(10, hs.titleSize - 1)}px; white-space:pre-line;">${escapeHtml(state.header.school)}</div>
+                  <div class="mt-0.5 leading-snug" style="font-size:${hs.titleSize}px; font-weight:${titleWeight}; white-space:pre-line;">${escapeHtml(mergedExamTitle)}</div>
                 </div>
                 ${scoreBoxHtml}
               </div>
@@ -2388,7 +2474,7 @@
         }
 
         const topNoteHtml = state.topNote.trim()
-          ? `<div class="px-2.5 py-1 mb-2 shrink-0" style="font-size:${tns.fontSize}px; font-weight:${tns.bold ? '700' : '400'}; font-style:${tns.italic ? 'italic' : 'normal'}; text-align:${tns.align || 'left'}; color:${tns.textColor}; background:${tns.bgEnabled !== false ? (tns.bgColor || '#f8fafc') : 'transparent'}; border:${tnBorderCss}; border-radius:${tns.borderRadius}px;">${escapeHtml(state.topNote)}</div>`
+          ? `<div class="px-2.5 py-1 mb-2 shrink-0" style="font-size:${tns.fontSize}px; font-weight:${tns.bold ? '700' : '400'}; font-style:${tns.italic ? 'italic' : 'normal'}; text-align:${tns.align || 'left'}; color:${tns.textColor}; background:${tns.bgEnabled !== false ? (tns.bgColor || '#f8fafc') : 'transparent'}; border:${tnBorderCss}; border-radius:${tns.borderRadius}px; white-space:pre-line;">${escapeHtml(state.topNote)}</div>`
           : '';
 
         const dividerCss = state.dividerStyle === 'none'
@@ -2418,12 +2504,12 @@
         const isLast = pIdx === totalPages - 1;
         const signatureHtml = (isLast && state.header.teacher.trim())
           ? `<div class="mt-1 mb-1 flex justify-end shrink-0">
-               <div class="text-right px-2 font-bold" style="font-size:${Math.max(10, bns.fontSize)}px; color:${hs.textColor};">${escapeHtml(state.header.teacher)}</div>
+               <div class="text-right px-2 font-bold leading-snug" style="font-size:${Math.max(10, bns.fontSize)}px; color:${hs.textColor}; white-space:pre-line;">${escapeHtml(state.header.teacher)}</div>
              </div>`
           : '';
 
         const bottomNoteHtml = state.bottomNote.trim()
-          ? `<div class="mt-1 px-2.5 py-1 shrink-0" style="font-size:${bns.fontSize}px; font-weight:${bns.bold ? '700' : '400'}; font-style:${bns.italic ? 'italic' : 'normal'}; text-align:${bns.align || 'center'}; color:${bns.textColor}; background:${bns.bgEnabled !== false ? (bns.bgColor || '#f8fafc') : 'transparent'}; border:${bnBorderCss}; border-radius:${bns.borderRadius}px;">${escapeHtml(state.bottomNote)}</div>`
+          ? `<div class="mt-1 px-2.5 py-1 shrink-0" style="font-size:${bns.fontSize}px; font-weight:${bns.bold ? '700' : '400'}; font-style:${bns.italic ? 'italic' : 'normal'}; text-align:${bns.align || 'center'}; color:${bns.textColor}; background:${bns.bgEnabled !== false ? (bns.bgColor || '#f8fafc') : 'transparent'}; border:${bnBorderCss}; border-radius:${bns.borderRadius}px; white-space:pre-line;">${escapeHtml(state.bottomNote)}</div>`
           : '';
 
         const nextHintText = (state.showNextPageHint && totalPages > 1)
@@ -2849,6 +2935,13 @@
       document.getElementById('ed-sel-align-wrap').classList.toggle('hidden', !isText);
       document.getElementById('ed-sel-align-wrap').classList.toggle('flex', isText);
       document.getElementById('ed-sel-fill-wrap').classList.toggle('hidden', !canFill);
+      document.getElementById('ed-sel-lw-wrap').classList.toggle('hidden', isText);
+      document.getElementById('ed-sel-lw-wrap').classList.toggle('flex', !isText);
+      if (!isText) {
+        const lwVal = Math.max(1, Math.min(48, Math.round(sel.lineWidth || 3)));
+        document.getElementById('ed-sel-lw').value = lwVal;
+        document.getElementById('lbl-ed-sel-lw').textContent = lwVal + 'px';
+      }
       document.getElementById('ed-sel-dash-wrap').classList.toggle('hidden', isText);
       if (!isText) document.getElementById('ed-sel-dash').value = sel.dash || 'solid';
 
@@ -3109,6 +3202,15 @@
       const sel = editor.objects.find(o => o.id === editor.selectedId);
       if (sel) {
         sel.strokeColor = e.target.value;
+        renderEditorCanvas();
+      }
+    });
+    document.getElementById('ed-sel-lw').addEventListener('input', (e) => {
+      const val = Math.max(1, parseInt(e.target.value, 10) || 3);
+      document.getElementById('lbl-ed-sel-lw').textContent = val + 'px';
+      const sel = editor.objects.find(o => o.id === editor.selectedId);
+      if (sel) {
+        sel.lineWidth = val;
         renderEditorCanvas();
       }
     });
@@ -4200,6 +4302,7 @@
       document.getElementById('inp-teacher').value = state.header.teacher;
       document.getElementById('inp-date').value = state.header.date;
       document.getElementById('inp-duration').value = state.header.duration;
+      requestAnimationFrame(refreshHeaderTextareas);
       document.getElementById('chk-student-box').checked = state.header.showStudentBox;
       document.getElementById('chk-title-bold').checked = state.header.titleBold !== false;
 
@@ -4355,6 +4458,7 @@
         btn.className = 'tab-btn active py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm transition';
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
         document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+        if (btn.dataset.tab === 'header') requestAnimationFrame(refreshHeaderTextareas);
       });
     });
 
@@ -4387,6 +4491,7 @@
         });
         btn.className = 'col-btn active py-2 rounded-lg border border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-xs font-semibold text-blue-700 dark:text-blue-300';
         renderPerDividerCheckboxes();
+        renderQuestionList();
         renderPreview();
       });
     });
@@ -4609,13 +4714,29 @@
     });
 
     document.getElementById('chk-show-header').addEventListener('change', (e) => { state.showHeader = e.target.checked; renderPreview(); });
-    document.getElementById('inp-year').addEventListener('input', (e) => { state.header.year = e.target.value; renderPreview(); });
-    document.getElementById('inp-school').addEventListener('input', (e) => { state.header.school = e.target.value; renderPreview(); });
-    document.getElementById('inp-lesson').addEventListener('input', (e) => { state.header.lesson = e.target.value; renderPreview(); });
-    document.getElementById('inp-title').addEventListener('input', (e) => { state.header.title = e.target.value; renderPreview(); });
-    document.getElementById('inp-teacher').addEventListener('input', (e) => { state.header.teacher = e.target.value; renderPreview(); });
-    document.getElementById('inp-date').addEventListener('input', (e) => { state.header.date = e.target.value; renderPreview(); });
-    document.getElementById('inp-duration').addEventListener('input', (e) => { state.header.duration = e.target.value; renderPreview(); });
+    function autoResizeHeaderTextarea(el) {
+      if (!el) return;
+      const cs = window.getComputedStyle(el);
+      const lh = parseFloat(cs.lineHeight) || 18;
+      const pad = (parseFloat(cs.paddingTop) || 6) + (parseFloat(cs.paddingBottom) || 6) + (parseFloat(cs.borderTopWidth) || 1) + (parseFloat(cs.borderBottomWidth) || 1);
+      const minH = Math.ceil(lh + pad);
+      const maxH = Math.ceil(lh * 3 + pad);
+      el.style.height = 'auto';
+      const nextH = Math.min(maxH, Math.max(minH, el.scrollHeight));
+      el.style.height = nextH + 'px';
+      el.style.overflowY = el.scrollHeight > maxH ? 'auto' : 'hidden';
+    }
+    function refreshHeaderTextareas() {
+      document.querySelectorAll('.header-autogrow').forEach(autoResizeHeaderTextarea);
+    }
+
+    document.getElementById('inp-year').addEventListener('input', (e) => { state.header.year = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
+    document.getElementById('inp-school').addEventListener('input', (e) => { state.header.school = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
+    document.getElementById('inp-lesson').addEventListener('input', (e) => { state.header.lesson = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
+    document.getElementById('inp-title').addEventListener('input', (e) => { state.header.title = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
+    document.getElementById('inp-teacher').addEventListener('input', (e) => { state.header.teacher = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
+    document.getElementById('inp-date').addEventListener('input', (e) => { state.header.date = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
+    document.getElementById('inp-duration').addEventListener('input', (e) => { state.header.duration = e.target.value; autoResizeHeaderTextarea(e.target); renderPreview(); });
     document.getElementById('chk-student-box').addEventListener('change', (e) => {
       state.header.showStudentBox = e.target.checked;
       document.getElementById('chk-stubox-enabled').checked = e.target.checked;
@@ -4701,6 +4822,42 @@
         if (item.type.startsWith('image/')) files.push(item.getAsFile());
       }
       if (files.length) handleFiles(files);
+    });
+
+    document.getElementById('q-sort-select').addEventListener('change', (e) => {
+      const mode = e.target.value;
+      e.target.value = '';
+      if (!mode || state.questions.length < 2) return;
+      ensureQuestionOrders();
+      const labels = {
+        'added-asc': 'Eklenme sırasına (ilk → son) göre sıralandı.',
+        'added-desc': 'Eklenme sırasına (son → ilk) göre sıralandı.',
+        'col-asc': 'Sütun sayısına göre (artan) sıralandı.',
+        'col-desc': 'Sütun sayısına göre (azalan) sıralandı.',
+        'points-asc': 'Puana göre (artan) sıralandı.',
+        'points-desc': 'Puana göre (azalan) sıralandı.',
+        'height-asc': 'Boyuta göre (kısa → uzun) sıralandı.',
+        'height-desc': 'Boyuta göre (uzun → kısa) sıralandı.',
+        'reverse': 'Mevcut soru sırası ters çevrildi.',
+        'shuffle': 'Sorular rastgele karıştırıldı.'
+      };
+      if (mode === 'added-asc') state.questions.sort((a, b) => (a.addedOrder || 0) - (b.addedOrder || 0));
+      else if (mode === 'added-desc') state.questions.sort((a, b) => (b.addedOrder || 0) - (a.addedOrder || 0));
+      else if (mode === 'col-asc') state.questions.sort((a, b) => Math.min(a.colSpan || 1, state.columns || 2) - Math.min(b.colSpan || 1, state.columns || 2) || (a.addedOrder || 0) - (b.addedOrder || 0));
+      else if (mode === 'col-desc') state.questions.sort((a, b) => Math.min(b.colSpan || 1, state.columns || 2) - Math.min(a.colSpan || 1, state.columns || 2) || (a.addedOrder || 0) - (b.addedOrder || 0));
+      else if (mode === 'points-asc') state.questions.sort((a, b) => (a.points || 0) - (b.points || 0) || (a.addedOrder || 0) - (b.addedOrder || 0));
+      else if (mode === 'points-desc') state.questions.sort((a, b) => (b.points || 0) - (a.points || 0) || (a.addedOrder || 0) - (b.addedOrder || 0));
+      else if (mode === 'height-asc') state.questions.sort((a, b) => ((a.height || 100) / Math.max(1, a.width || 100)) - ((b.height || 100) / Math.max(1, b.width || 100)));
+      else if (mode === 'height-desc') state.questions.sort((a, b) => ((b.height || 100) / Math.max(1, b.width || 100)) - ((a.height || 100) / Math.max(1, a.width || 100)));
+      else if (mode === 'reverse') state.questions.reverse();
+      else if (mode === 'shuffle') {
+        for (let i = state.questions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.questions[i], state.questions[j]] = [state.questions[j], state.questions[i]];
+        }
+      }
+      renderAll();
+      showToast(labels[mode] || 'Sorular sıralandı.', 'success');
     });
 
     document.getElementById('btn-clear-questions').addEventListener('click', () => {
@@ -4980,9 +5137,12 @@
     const AUTOSAVE_DB_NAME = 's_sinav_autosave_db_v1';
     const AUTOSAVE_STORE = 'projects';
     const AUTOSAVE_KEY = 'active_project';
+    const AUTOSAVE_CATALOG_KEY = 'project_catalog_v1';
     const AUTOSAVE_LS_KEY = 's_sinav_autosave_fallback_v1';
     let autoSaveReady = false;
     let autoSaveTimer = null;
+    let INITIAL_DEFAULT_SNAPSHOT = null;
+    let projectCatalog = { activeId: 'proj_1', items: [] };
 
     function openAutoSaveDb() {
       return new Promise((resolve, reject) => {
@@ -5088,17 +5248,62 @@
       return true;
     }
 
+    async function dbGetKey(key) {
+      const db = await openAutoSaveDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(AUTOSAVE_STORE, 'readonly');
+        const req = tx.objectStore(AUTOSAVE_STORE).get(key);
+        req.onsuccess = () => { db.close(); resolve(req.result || null); };
+        req.onerror = () => { db.close(); reject(req.error); };
+      });
+    }
+
+    async function dbPutEntries(entries) {
+      const db = await openAutoSaveDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(AUTOSAVE_STORE, 'readwrite');
+        const store = tx.objectStore(AUTOSAVE_STORE);
+        entries.forEach(([k, v]) => store.put(v, k));
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+
+    async function dbDeleteKey(key) {
+      const db = await openAutoSaveDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(AUTOSAVE_STORE, 'readwrite');
+        tx.objectStore(AUTOSAVE_STORE).delete(key);
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+
+    function getDefaultProjectTitle() {
+      const parts = [state.header.lesson, state.header.title].map(s => (s || '').trim()).filter(Boolean);
+      return parts.length ? parts.join(' - ').replace(/\s+/g, ' ').slice(0, 50) : 'Sınav Projesi 1';
+    }
+
+    function updateActiveProjectMeta() {
+      const cur = projectCatalog.items.find(p => p.id === projectCatalog.activeId);
+      if (!cur) return;
+      cur.updatedAt = Date.now();
+      cur.questionCount = state.questions.length;
+      cur.totalPoints = state.questions.reduce((s, q) => s + (parseInt(q.points, 10) || 0), 0);
+      const badge = document.getElementById('proj-count-badge');
+      if (badge) badge.textContent = String(projectCatalog.items.length);
+    }
+
     async function saveAutoSaveNow() {
       if (!autoSaveReady) return;
       const snap = buildAutoSaveSnapshot();
+      updateActiveProjectMeta();
       try {
-        const db = await openAutoSaveDb();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(AUTOSAVE_STORE, 'readwrite');
-          tx.objectStore(AUTOSAVE_STORE).put(snap, AUTOSAVE_KEY);
-          tx.oncomplete = () => { db.close(); resolve(); };
-          tx.onerror = () => { db.close(); reject(tx.error); };
-        });
+        await dbPutEntries([
+          [AUTOSAVE_KEY, snap],
+          ['proj_' + projectCatalog.activeId, snap],
+          [AUTOSAVE_CATALOG_KEY, projectCatalog]
+        ]);
       } catch {
         try { localStorage.setItem(AUTOSAVE_LS_KEY, JSON.stringify(snap)); } catch {}
       }
@@ -5111,15 +5316,35 @@
     }
 
     async function loadAutoSavedProject() {
+      if (!INITIAL_DEFAULT_SNAPSHOT) INITIAL_DEFAULT_SNAPSHOT = buildAutoSaveSnapshot();
       try {
-        const db = await openAutoSaveDb();
-        const data = await new Promise((resolve, reject) => {
-          const tx = db.transaction(AUTOSAVE_STORE, 'readonly');
-          const req = tx.objectStore(AUTOSAVE_STORE).get(AUTOSAVE_KEY);
-          req.onsuccess = () => { db.close(); resolve(req.result || null); };
-          req.onerror = () => { db.close(); reject(req.error); };
-        });
-        if (data) return applyAutoSaveSnapshot(data);
+        const cat = await dbGetKey(AUTOSAVE_CATALOG_KEY);
+        if (cat && Array.isArray(cat.items) && cat.items.length > 0) {
+          projectCatalog = cat;
+          const activeSnap = await dbGetKey('proj_' + projectCatalog.activeId) || await dbGetKey(AUTOSAVE_KEY);
+          const badge = document.getElementById('proj-count-badge');
+          if (badge) badge.textContent = String(projectCatalog.items.length);
+          if (activeSnap) return applyAutoSaveSnapshot(activeSnap);
+          return false;
+        }
+        const legacy = await dbGetKey(AUTOSAVE_KEY);
+        if (legacy) applyAutoSaveSnapshot(legacy);
+        const initId = 'proj_1';
+        projectCatalog = {
+          activeId: initId,
+          items: [{
+            id: initId,
+            name: legacy ? getDefaultProjectTitle() : 'Sınav Projesi 1',
+            updatedAt: Date.now(),
+            questionCount: state.questions.length,
+            totalPoints: state.questions.reduce((s, q) => s + (parseInt(q.points, 10) || 0), 0)
+          }]
+        };
+        const snap = buildAutoSaveSnapshot();
+        await dbPutEntries([[AUTOSAVE_CATALOG_KEY, projectCatalog], ['proj_' + initId, snap]]);
+        const badge = document.getElementById('proj-count-badge');
+        if (badge) badge.textContent = String(projectCatalog.items.length);
+        return !!legacy;
       } catch {}
       try {
         const raw = localStorage.getItem(AUTOSAVE_LS_KEY);
@@ -5127,6 +5352,173 @@
       } catch {}
       return false;
     }
+
+    function formatProjectTime(ts) {
+      if (!ts) return '';
+      try {
+        return new Date(ts).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      } catch { return ''; }
+    }
+
+    function renderProjectsModal() {
+      updateActiveProjectMeta();
+      const list = document.getElementById('projects-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const sorted = [...projectCatalog.items].sort((a, b) => {
+        if (a.id === projectCatalog.activeId) return -1;
+        if (b.id === projectCatalog.activeId) return 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+      sorted.forEach((p) => {
+        const isActive = p.id === projectCatalog.activeId;
+        const card = document.createElement('div');
+        card.className = `rounded-xl border p-3 transition ${isActive ? 'border-emerald-400 dark:border-emerald-600 bg-emerald-50/60 dark:bg-emerald-950/30' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70'}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="proj-name-text text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(p.name)}</span>
+                ${isActive ? '<span class="px-1.5 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">Aktif</span>' : ''}
+              </div>
+              <div class="proj-rename-wrap hidden mt-1.5 flex items-center gap-1.5">
+                <input type="text" value="${escapeHtml(p.name)}" class="proj-rename-input flex-1 min-w-0 px-2 py-1 text-xs border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-lg outline-none" />
+                <button type="button" class="proj-rename-save px-2 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white">Kaydet</button>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${p.questionCount || 0} Soru • ${p.totalPoints || 0} Puan • ${formatProjectTime(p.updatedAt)}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${!isActive ? `<button type="button" data-proj-open="${p.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">Aç</button>` : ''}
+              <button type="button" data-proj-rename="${p.id}" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition" title="Yeniden Adlandır"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" data-proj-dup="${p.id}" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition" title="Projeyi Kopyala"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+              ${projectCatalog.items.length > 1 ? `<button type="button" data-proj-del="${p.id}" class="p-1.5 rounded-lg bg-red-50 dark:bg-red-900/40 hover:bg-red-100 text-red-600 dark:text-red-400 transition" title="Projeyi Sil"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+
+        const renameBtn = card.querySelector('[data-proj-rename]');
+        const renameWrap = card.querySelector('.proj-rename-wrap');
+        const renameInp = card.querySelector('.proj-rename-input');
+        const renameSave = card.querySelector('.proj-rename-save');
+        if (renameBtn) {
+          renameBtn.addEventListener('click', () => {
+            renameWrap.classList.toggle('hidden');
+            if (!renameWrap.classList.contains('hidden')) { renameInp.focus(); renameInp.select(); }
+          });
+        }
+        if (renameSave) {
+          renameSave.addEventListener('click', async () => {
+            const nextName = (renameInp.value || '').trim();
+            if (!nextName) return;
+            p.name = nextName;
+            await dbPutEntries([[AUTOSAVE_CATALOG_KEY, projectCatalog]]);
+            renderProjectsModal();
+            showToast('Proje adı güncellendi.', 'success');
+          });
+        }
+      });
+
+      list.querySelectorAll('[data-proj-open]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const targetId = btn.dataset.projOpen;
+          await saveAutoSaveNow();
+          const snap = await dbGetKey('proj_' + targetId);
+          if (!snap) { showToast('Proje verisi bulunamadı.', 'error'); return; }
+          projectCatalog.activeId = targetId;
+          applyAutoSaveSnapshot(snap);
+          syncInputsFromState();
+          renderAll();
+          await saveAutoSaveNow();
+          document.getElementById('projects-modal').classList.add('hidden');
+          const p = projectCatalog.items.find(x => x.id === targetId);
+          showToast(`"${p ? p.name : 'Proje'}" açıldı.`, 'success');
+        });
+      });
+
+      list.querySelectorAll('[data-proj-dup]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const srcId = btn.dataset.projDup;
+          await saveAutoSaveNow();
+          const snap = srcId === projectCatalog.activeId ? buildAutoSaveSnapshot() : await dbGetKey('proj_' + srcId);
+          if (!snap) return;
+          const srcMeta = projectCatalog.items.find(x => x.id === srcId);
+          const newId = 'proj_' + Date.now();
+          const copyName = (srcMeta ? srcMeta.name : 'Proje') + ' (Kopya)';
+          projectCatalog.items.push({
+            id: newId,
+            name: copyName,
+            updatedAt: Date.now(),
+            questionCount: (snap.questions || []).length,
+            totalPoints: (snap.questions || []).reduce((s, q) => s + (parseInt(q.points, 10) || 0), 0)
+          });
+          await dbPutEntries([['proj_' + newId, snap], [AUTOSAVE_CATALOG_KEY, projectCatalog]]);
+          renderProjectsModal();
+          showToast(`"${copyName}" oluşturuldu.`, 'success');
+        });
+      });
+
+      list.querySelectorAll('[data-proj-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const delId = btn.dataset.projDel;
+          const target = projectCatalog.items.find(x => x.id === delId);
+          if (!target || projectCatalog.items.length <= 1) return;
+          showConfirm('Projeyi Sil', `"${target.name}" projesini kalıcı olarak silmek istediğinize emin misiniz?`, async () => {
+            projectCatalog.items = projectCatalog.items.filter(x => x.id !== delId);
+            await dbDeleteKey('proj_' + delId);
+            if (projectCatalog.activeId === delId) {
+              const fallback = projectCatalog.items[0];
+              projectCatalog.activeId = fallback.id;
+              const snap = await dbGetKey('proj_' + fallback.id);
+              if (snap) {
+                applyAutoSaveSnapshot(snap);
+                syncInputsFromState();
+                renderAll();
+              }
+            }
+            await saveAutoSaveNow();
+            renderProjectsModal();
+            showToast('Proje silindi.', 'info');
+          });
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('btn-open-projects').addEventListener('click', async () => {
+      await saveAutoSaveNow();
+      renderProjectsModal();
+      document.getElementById('projects-modal').classList.remove('hidden');
+    });
+    document.getElementById('projects-close').addEventListener('click', () => {
+      document.getElementById('projects-modal').classList.add('hidden');
+    });
+    document.getElementById('btn-create-project').addEventListener('click', async () => {
+      const inp = document.getElementById('new-project-name');
+      const customName = (inp.value || '').trim();
+      await saveAutoSaveNow();
+      const newId = 'proj_' + Date.now();
+      const name = customName || `Sınav Projesi ${projectCatalog.items.length + 1}`;
+      const freshSnap = INITIAL_DEFAULT_SNAPSHOT ? JSON.parse(JSON.stringify(INITIAL_DEFAULT_SNAPSHOT)) : buildAutoSaveSnapshot();
+      freshSnap.questions = [];
+      freshSnap.savedAt = Date.now();
+      projectCatalog.items.push({
+        id: newId,
+        name,
+        updatedAt: Date.now(),
+        questionCount: 0,
+        totalPoints: 0
+      });
+      projectCatalog.activeId = newId;
+      applyAutoSaveSnapshot(freshSnap);
+      syncInputsFromState();
+      renderAll();
+      await saveAutoSaveNow();
+      inp.value = '';
+      document.getElementById('projects-modal').classList.add('hidden');
+      showToast(`"${name}" oluşturuldu ve açıldı.`, 'success');
+    });
 
     window.addEventListener('pagehide', () => { saveAutoSaveNow(); });
     document.addEventListener('visibilitychange', () => {
