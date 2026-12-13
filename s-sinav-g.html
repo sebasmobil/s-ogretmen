@@ -253,11 +253,13 @@
       input[type="url"],
       input[type="tel"],
       textarea,
-      select,
-      #tq-editor,
-      #tq-editor *,
-      [contenteditable="true"] {
+      select {
         font-size: 16px !important;
+      }
+      #tq-editor,
+      #tq-editor td,
+      #tq-editor th {
+        font-size: max(16px, 1em);
       }
     }
     @media (max-width: 768px), (pointer: coarse) {
@@ -268,10 +270,13 @@
       input[type="url"],
       input[type="tel"],
       textarea,
-      select,
-      #tq-editor,
-      [contenteditable="true"] {
+      select {
         font-size: 16px !important;
+      }
+      #tq-editor,
+      #tq-editor td,
+      #tq-editor th {
+        font-size: max(16px, 1em);
       }
     }
     #tq-editor:empty:before {
@@ -283,12 +288,29 @@
       border-collapse: collapse;
       width: 100%;
       margin: 6px 0;
+      table-layout: fixed;
     }
+    #tq-editor table[data-talign="center"] { margin-left: auto; margin-right: auto; }
+    #tq-editor table[data-talign="right"] { margin-left: auto; margin-right: 0; }
     #tq-editor td, #tq-editor th {
       border: 1px solid #475569;
-      padding: 5px 8px;
-      min-width: 40px;
+      padding: 6px 8px;
+      min-width: 36px;
+      word-break: break-word;
+      vertical-align: top;
     }
+    #tq-editor table[data-border="0"] td,
+    #tq-editor table[data-border="0"] th {
+      border: 1px dashed #cbd5e1;
+    }
+    #tq-editor table[data-border="2"] td,
+    #tq-editor table[data-border="2"] th {
+      border: 2px solid #1e293b;
+    }
+    #tq-editor table[data-cellpad="3"] td,
+    #tq-editor table[data-cellpad="3"] th { padding: 3px 5px; }
+    #tq-editor table[data-cellpad="10"] td,
+    #tq-editor table[data-cellpad="10"] th { padding: 10px 12px; }
     #tq-editor ul { list-style-type: disc; padding-left: 20px; margin: 4px 0; }
     #tq-editor ol { list-style-type: decimal; padding-left: 20px; margin: 4px 0; }
 
@@ -338,7 +360,7 @@
       <div class="min-w-0 flex-1 sm:flex-initial">
         <div class="flex items-center gap-1.5 w-full sm:w-auto">
           <h1 class="text-base font-bold text-slate-900 dark:text-white leading-tight">S-Sınav</h1>
-          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.57</span>
+          <span id="app-version-badge" class="accent-badge px-1.5 py-0.5 rounded-md text-[10px] font-bold border shrink-0">v2.61</span>
           <div class="ml-auto sm:ml-1.5 flex items-center gap-1.5 shrink-0">
             <button id="btn-open-projects" class="p-1.5 md:px-2.5 md:py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center gap-1.5 transition shrink-0" title="Sınav Projeleri (Çoklu Proje Geçişi)" aria-label="Sınav Projeleri">
               <i data-lucide="folder-kanban" class="w-4 h-4"></i>
@@ -1254,6 +1276,7 @@
           <option value="18">18px</option>
           <option value="20">20px</option>
           <option value="24">24px</option>
+          <option value="28">28px</option>
         </select>
 
         <div class="flex items-center gap-0.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg p-0.5">
@@ -1295,6 +1318,45 @@
           <button type="button" data-tq-insert="table2" class="tq-ins px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-semibold hover:bg-slate-100">+ Tablo 2×2</button>
           <button type="button" data-tq-insert="table3" class="tq-ins px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-semibold hover:bg-slate-100">+ Tablo 3×3</button>
           <button type="button" data-tq-cmd="removeFormat" class="tq-btn px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-rose-600 dark:text-rose-400 text-[11px] font-semibold hover:bg-rose-50" title="Biçimlendirmeyi Temizle">Biçim Sil</button>
+        </div>
+
+        <div id="tq-table-bar" class="hidden w-full flex items-center gap-1 flex-wrap pt-1 border-t border-slate-200/80 dark:border-slate-800">
+          <span class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mr-0.5">Tablo:</span>
+          <button type="button" data-tq-tbl="addRow" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50">+ Satır</button>
+          <button type="button" data-tq-tbl="delRow" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50">- Satır</button>
+          <button type="button" data-tq-tbl="addCol" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50">+ Sütun</button>
+          <button type="button" data-tq-tbl="delCol" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-rose-50">- Sütun</button>
+          <select id="tq-tbl-width" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Tablo Genişliği">
+            <option value="100">Genişlik %100</option>
+            <option value="85">Genişlik %85</option>
+            <option value="70">Genişlik %70</option>
+            <option value="50">Genişlik %50</option>
+          </select>
+          <button type="button" data-tq-tbl="alignLeft" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Sola Hizala">T-Sol</button>
+          <button type="button" data-tq-tbl="alignCenter" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Ortala">T-Orta</button>
+          <button type="button" data-tq-tbl="alignRight" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Tabloyu Sağa Hizala">T-Sağ</button>
+          <button type="button" data-tq-tbl="colNarrow" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Aktif Sütunu Daralt">Sütun -</button>
+          <button type="button" data-tq-tbl="colWiden" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Aktif Sütunu Genişlet">Sütun +</button>
+          <button type="button" data-tq-tbl="colEqual" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Sütunları Eşitle">Eşitle</button>
+          <select id="tq-tbl-border" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Tablo Kenarlığı">
+            <option value="1">Kenarlık: İnce</option>
+            <option value="2">Kenarlık: Kalın</option>
+            <option value="0">Kenarlık: Yok</option>
+          </select>
+          <select id="tq-tbl-pad" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 outline-none" title="Hücre İç Boşluğu">
+            <option value="6">Boşluk: Normal</option>
+            <option value="3">Boşluk: Sıkı</option>
+            <option value="10">Boşluk: Geniş</option>
+          </select>
+          <button type="button" data-tq-tbl="toggleHeader" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="İlk Satırı Başlık Yap">Başlık</button>
+          <button type="button" data-tq-tbl="toggleZebra" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Satırları Alacalı Renklendir">Zebra</button>
+          <button type="button" data-tq-tbl="valign" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50" title="Hücre Dikey Hiza (Üst/Orta/Alt)">Dikey</button>
+          <label class="flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 cursor-pointer" title="Hücre Arka Plan Rengi">
+            <span>Dolgu</span>
+            <input id="tq-cell-bg" type="color" value="#eff6ff" class="w-4 h-4 rounded cursor-pointer border-0 bg-transparent p-0" />
+          </label>
+          <button type="button" data-tq-tbl="clearCellBg" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100" title="Hücre Rengini Temizle">Dolgu Sil</button>
+          <button type="button" id="tq-delete-table" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-[11px] font-semibold hover:bg-rose-50" title="İmlecin bulunduğu veya son eklenen tabloyu sil">Tablo Sil</button>
         </div>
 
         <div class="w-full flex items-center gap-1 flex-wrap pt-1 border-t border-slate-200/80 dark:border-slate-800">
@@ -1789,7 +1851,7 @@
     // =========================================================================
     // VERSION & STATE MANAGEMENT
     // =========================================================================
-    const APP_VERSION = 'v2.57';
+    const APP_VERSION = 'v2.61';
     const STORAGE_KEY = 'sinav_kagidi_pro_archive_v1';
     const THEME_KEY = 'sinav_kagidi_theme_pref';
     const APPEARANCE_KEY = 'sinav_kagidi_appearance_v1';
@@ -3099,22 +3161,39 @@
             nextSt.bgColor = cs.backgroundColor;
           }
           if (cs.fontFamily) nextSt.font = cs.fontFamily;
-          if (cs.fontSize) nextSt.size = parseSizePx(cs.fontSize, nextSt.size);
+          const dataFs = node.getAttribute && node.getAttribute('data-fs');
+          if (dataFs) nextSt.size = parseFloat(dataFs) || nextSt.size;
+          else if (cs.fontSize) nextSt.size = parseSizePx(cs.fontSize, nextSt.size);
           if (cs.textAlign) nextAlign = cs.textAlign;
           if (node.getAttribute('align')) nextAlign = node.getAttribute('align');
 
           if (tag === 'table') {
             flushInlineBlock(curAlign);
+            const tWidthPct = Math.max(25, Math.min(100, parseInt(node.getAttribute('data-twidth') || '100', 10) || 100));
+            const tAlign = node.getAttribute('data-talign') || 'left';
+            const tBorder = node.getAttribute('data-border') !== null ? parseInt(node.getAttribute('data-border'), 10) : 1;
+            const tPad = parseInt(node.getAttribute('data-cellpad') || '6', 10) || 6;
             const rows = [];
             node.querySelectorAll('tr').forEach(tr => {
+              const trBg = tr.style && tr.style.backgroundColor && tr.style.backgroundColor !== 'transparent' ? tr.style.backgroundColor : null;
               const cells = [];
               tr.querySelectorAll('td, th').forEach(cell => {
                 const cellBlocks = extractBlocks(cell);
-                cells.push({ blocks: cellBlocks, isHeader: cell.tagName.toLowerCase() === 'th' });
+                const cellBg = (cell.style && cell.style.backgroundColor && cell.style.backgroundColor !== 'transparent') ? cell.style.backgroundColor : trBg;
+                const vAlign = (cell.style && cell.style.verticalAlign) ? cell.style.verticalAlign : 'top';
+                const colWAttr = cell.getAttribute('data-colw') || (cell.style && cell.style.width && cell.style.width.endsWith('%') ? cell.style.width : '');
+                const colWPct = colWAttr ? parseFloat(colWAttr) : 0;
+                cells.push({
+                  blocks: cellBlocks,
+                  isHeader: cell.tagName.toLowerCase() === 'th',
+                  bgColor: cellBg,
+                  vAlign,
+                  colWPct
+                });
               });
               if (cells.length) rows.push(cells);
             });
-            if (rows.length) blocks.push({ type: 'table', rows });
+            if (rows.length) blocks.push({ type: 'table', rows, tWidthPct, tAlign, tBorder, tPad });
             return;
           }
 
@@ -3171,22 +3250,40 @@
         blocks.forEach(blk => {
           if (blk.type === 'table') {
             const colCount = Math.max(...blk.rows.map(r => r.length));
-            const cellW = Math.max(36, Math.floor(maxW / colCount));
-            const cellPad = 6;
+            const tableTotalW = Math.max(80, Math.floor(maxW * (blk.tWidthPct || 100) / 100));
+            const firstRow = blk.rows[0] || [];
+            const rawPcts = Array.from({ length: colCount }, (_, ci) => (firstRow[ci] && firstRow[ci].colWPct > 0 ? firstRow[ci].colWPct : 0));
+            const sumSet = rawPcts.reduce((a, b) => a + b, 0);
+            const colWidths = rawPcts.map(p => {
+              if (sumSet > 0 && p > 0) return Math.max(28, Math.floor(tableTotalW * (p / sumSet)));
+              return Math.max(28, Math.floor(tableTotalW / colCount));
+            });
+            const actualW = colWidths.reduce((a, b) => a + b, 0);
+            const cellPad = blk.tPad || 6;
             const tableRows = [];
             let tableH = 0;
             blk.rows.forEach(row => {
               let rowH = 22;
-              const laidCells = row.map(cell => {
-                const sub = layoutBlocks(cell.blocks, Math.max(20, cellW - cellPad * 2));
+              const laidCells = row.map((cell, ci) => {
+                const cw = colWidths[ci] || Math.floor(tableTotalW / colCount);
+                const sub = layoutBlocks(cell.blocks, Math.max(20, cw - cellPad * 2));
                 const ch = Math.max(22, sub.totalH + cellPad * 2);
                 if (ch > rowH) rowH = ch;
-                return { sub, cellW };
+                return { sub, cellW: cw, bgColor: cell.bgColor, vAlign: cell.vAlign || 'top', isHeader: cell.isHeader };
               });
               tableRows.push({ cells: laidCells, height: rowH });
               tableH += rowH;
             });
-            laidOut.push({ type: 'table', rows: tableRows, width: cellW * colCount, height: tableH });
+            laidOut.push({
+              type: 'table',
+              rows: tableRows,
+              width: actualW,
+              availW: maxW,
+              tAlign: blk.tAlign || 'left',
+              tBorder: blk.tBorder !== undefined ? blk.tBorder : 1,
+              tPad: cellPad,
+              height: tableH
+            });
             totalH += tableH + 6;
             return;
           }
@@ -3277,14 +3374,30 @@
         let y = startY;
         items.forEach(blk => {
           if (blk.type === 'table') {
+            let tableStartX = startX;
+            if (blk.tAlign === 'center') tableStartX = startX + Math.max(0, Math.floor((blk.availW - blk.width) / 2));
+            else if (blk.tAlign === 'right') tableStartX = startX + Math.max(0, blk.availW - blk.width);
             let ty = y;
             blk.rows.forEach(row => {
-              let tx = startX;
+              let tx = tableStartX;
               row.cells.forEach(cell => {
-                ctx.strokeStyle = '#475569';
-                ctx.lineWidth = 1;
-                ctx.strokeRect(tx, ty, cell.cellW, row.height);
-                drawLaidOut(cell.sub.items, tx + 6, ty + 6);
+                if (cell.bgColor) {
+                  ctx.fillStyle = cell.bgColor;
+                  ctx.fillRect(tx, ty, cell.cellW, row.height);
+                } else if (cell.isHeader) {
+                  ctx.fillStyle = '#f1f5f9';
+                  ctx.fillRect(tx, ty, cell.cellW, row.height);
+                }
+                if (blk.tBorder > 0) {
+                  ctx.strokeStyle = blk.tBorder >= 2 ? '#1e293b' : '#475569';
+                  ctx.lineWidth = blk.tBorder;
+                  ctx.strokeRect(tx, ty, cell.cellW, row.height);
+                }
+                const pad = blk.tPad || 6;
+                let cellContentY = ty + pad;
+                if (cell.vAlign === 'middle') cellContentY = ty + Math.max(pad, Math.floor((row.height - cell.sub.totalH) / 2));
+                else if (cell.vAlign === 'bottom') cellContentY = ty + Math.max(pad, row.height - cell.sub.totalH - pad);
+                drawLaidOut(cell.sub.items, tx + pad, cellContentY);
                 tx += cell.cellW;
               });
               ty += row.height;
@@ -3402,6 +3515,7 @@
 
       modal.classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
+      document.getElementById('tq-table-bar').classList.add('hidden');
       setTimeout(() => ed.focus(), 40);
     }
 
@@ -3440,20 +3554,276 @@
       document.execCommand('fontName', false, e.target.value.split(',')[0]);
     });
 
+    let lastTqRange = null;
+    function saveTqSelection() {
+      const ed = document.getElementById('tq-editor');
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0 && ed && ed.contains(sel.anchorNode)) {
+        lastTqRange = sel.getRangeAt(0).cloneRange();
+      }
+    }
+    function updateTqTableBarVisibility(forceTable = null) {
+      const ed = document.getElementById('tq-editor');
+      const bar = document.getElementById('tq-table-bar');
+      if (!ed || !bar) return;
+      let tbl = forceTable;
+      if (!tbl) {
+        const sel = window.getSelection();
+        const anchor = (sel && sel.rangeCount > 0 && ed.contains(sel.anchorNode))
+          ? sel.anchorNode
+          : null;
+        if (anchor) {
+          const el = anchor.nodeType === 1 ? anchor : anchor.parentElement;
+          if (el) tbl = el.closest('table');
+        }
+      }
+      if (tbl && ed.contains(tbl)) {
+        bar.classList.remove('hidden');
+        const wSel = document.getElementById('tq-tbl-width');
+        const bSel = document.getElementById('tq-tbl-border');
+        const pSel = document.getElementById('tq-tbl-pad');
+        if (wSel) wSel.value = tbl.getAttribute('data-twidth') || '100';
+        if (bSel) bSel.value = tbl.getAttribute('data-border') !== null ? tbl.getAttribute('data-border') : '1';
+        if (pSel) pSel.value = tbl.getAttribute('data-cellpad') || '6';
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+    ['click', 'keyup', 'mouseup', 'touchend', 'input', 'focus'].forEach(evt => {
+      document.getElementById('tq-editor').addEventListener(evt, () => {
+        saveTqSelection();
+        updateTqTableBarVisibility();
+      });
+    });
+    document.addEventListener('selectionchange', () => {
+      const modal = document.getElementById('text-question-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        saveTqSelection();
+        updateTqTableBarVisibility();
+      }
+    });
+
     document.getElementById('tq-size').addEventListener('change', (e) => {
       const ed = document.getElementById('tq-editor');
       const isTouchMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
-      ed.style.fontSize = `${isTouchMobile ? Math.max(16, parseInt(e.target.value, 10) || 14) : e.target.value}px`;
-      const sel = window.getSelection();
-      if (sel && !sel.isCollapsed && ed.contains(sel.anchorNode)) {
+      const rawVal = parseInt(e.target.value, 10) || 14;
+      const visualPx = `${isTouchMobile ? Math.max(16, rawVal) : rawVal}px`;
+      if (lastTqRange && !lastTqRange.collapsed && ed.contains(lastTqRange.commonAncestorContainer)) {
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(lastTqRange);
         const span = document.createElement('span');
-        span.style.fontSize = `${e.target.value}px`;
+        span.setAttribute('data-fs', String(rawVal));
+        span.style.fontSize = visualPx;
         try {
           const range = sel.getRangeAt(0);
-          span.appendChild(range.extractContents());
+          const frag = range.extractContents();
+          frag.querySelectorAll('[style*="font-size"], [data-fs]').forEach(el => {
+            el.style.fontSize = '';
+            el.removeAttribute('data-fs');
+          });
+          span.appendChild(frag);
           range.insertNode(span);
-        } catch (_) {}
+          const newRange = document.createRange();
+          newRange.selectNodeContents(span);
+          ed.focus({ preventScroll: true });
+          sel.removeAllRanges();
+          sel.addRange(newRange);
+          lastTqRange = newRange.cloneRange();
+          return;
+        } catch (_) {
+          ed.style.fontSize = visualPx;
+        }
+      } else {
+        ed.style.fontSize = visualPx;
+        ed.querySelectorAll('[style*="font-size"], [data-fs]').forEach(el => {
+          el.style.fontSize = '';
+          el.removeAttribute('data-fs');
+        });
       }
+      ed.focus({ preventScroll: true });
+    });
+
+    function getActiveTqTableContext() {
+      const ed = document.getElementById('tq-editor');
+      const sel = window.getSelection();
+      const anchor = (sel && sel.rangeCount > 0 && ed.contains(sel.anchorNode))
+        ? sel.anchorNode
+        : (lastTqRange && ed.contains(lastTqRange.commonAncestorContainer) ? lastTqRange.commonAncestorContainer : null);
+      let cell = null;
+      let table = null;
+      if (anchor) {
+        const el = anchor.nodeType === 1 ? anchor : anchor.parentElement;
+        if (el) {
+          cell = el.closest('td, th');
+          table = el.closest('table');
+        }
+      }
+      if (!table) {
+        const tables = ed.querySelectorAll('table');
+        if (tables.length > 0) table = tables[tables.length - 1];
+      }
+      if (table && !cell) cell = table.querySelector('td, th');
+      const row = cell ? cell.closest('tr') : null;
+      const colIdx = (cell && row) ? Array.from(row.children).indexOf(cell) : 0;
+      return { ed, table, row, cell, colIdx };
+    }
+
+    document.querySelectorAll('[data-tq-tbl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.tqTbl;
+        const { ed, table, row, cell, colIdx } = getActiveTqTableContext();
+        if (!table) {
+          showToast('Önce bir tablo ekleyin.', 'info');
+          return;
+        }
+        const rows = Array.from(table.querySelectorAll('tr'));
+        const colCount = rows[0] ? rows[0].children.length : 1;
+
+        if (act === 'addRow') {
+          const newTr = document.createElement('tr');
+          for (let i = 0; i < colCount; i++) {
+            const td = document.createElement('td');
+            td.innerHTML = '...';
+            newTr.appendChild(td);
+          }
+          if (row && row.parentNode) row.parentNode.insertBefore(newTr, row.nextSibling);
+          else (table.querySelector('tbody') || table).appendChild(newTr);
+        } else if (act === 'delRow') {
+          if (rows.length <= 1) {
+            table.remove();
+            showToast('Son satır silindiği için tablo kaldırıldı.', 'info');
+          } else {
+            (row || rows[rows.length - 1]).remove();
+          }
+        } else if (act === 'addCol') {
+          rows.forEach((r, rIdx) => {
+            const tagName = (rIdx === 0 && r.querySelector('th')) ? 'th' : 'td';
+            const nc = document.createElement(tagName);
+            nc.innerHTML = rIdx === 0 ? `Sütun ${colCount + 1}` : '...';
+            const ref = r.children[colIdx + 1] || null;
+            r.insertBefore(nc, ref);
+          });
+        } else if (act === 'delCol') {
+          if (colCount <= 1) {
+            table.remove();
+            showToast('Son sütun silindiği için tablo kaldırıldı.', 'info');
+          } else {
+            rows.forEach(r => {
+              if (r.children[colIdx]) r.children[colIdx].remove();
+            });
+          }
+        } else if (act === 'alignLeft') {
+          table.setAttribute('data-talign', 'left');
+        } else if (act === 'alignCenter') {
+          table.setAttribute('data-talign', 'center');
+        } else if (act === 'alignRight') {
+          table.setAttribute('data-talign', 'right');
+        } else if (act === 'colNarrow' || act === 'colWiden' || act === 'colEqual') {
+          const firstRowCells = rows[0] ? Array.from(rows[0].children) : [];
+          if (firstRowCells.length > 0) {
+            if (act === 'colEqual') {
+              const eq = (100 / firstRowCells.length).toFixed(1);
+              firstRowCells.forEach(c => {
+                c.style.width = `${eq}%`;
+                c.setAttribute('data-colw', eq);
+              });
+            } else {
+              const cur = firstRowCells.map(c => parseFloat(c.getAttribute('data-colw') || c.style.width || (100 / firstRowCells.length)));
+              const delta = act === 'colWiden' ? 8 : -8;
+              const nextTarget = Math.max(15, Math.min(80, cur[colIdx] + delta));
+              const diff = nextTarget - cur[colIdx];
+              const others = firstRowCells.length - 1;
+              if (others > 0) {
+                cur.forEach((v, i) => {
+                  const nv = i === colIdx ? nextTarget : Math.max(12, v - diff / others);
+                  firstRowCells[i].style.width = `${nv.toFixed(1)}%`;
+                  firstRowCells[i].setAttribute('data-colw', nv.toFixed(1));
+                });
+              }
+            }
+          }
+        } else if (act === 'toggleHeader') {
+          if (rows[0]) {
+            const isAlready = table.getAttribute('data-header') === '1';
+            table.setAttribute('data-header', isAlready ? '0' : '1');
+            Array.from(rows[0].children).forEach(c => {
+              c.style.backgroundColor = isAlready ? '' : '#e2e8f0';
+              c.style.fontWeight = isAlready ? '' : 'bold';
+            });
+          }
+        } else if (act === 'toggleZebra') {
+          const isZebra = table.getAttribute('data-zebra') === '1';
+          table.setAttribute('data-zebra', isZebra ? '0' : '1');
+          rows.forEach((r, i) => {
+            if (i === 0 && table.getAttribute('data-header') === '1') return;
+            r.style.backgroundColor = (!isZebra && i % 2 === 1) ? '#f8fafc' : '';
+          });
+        } else if (act === 'valign') {
+          if (cell) {
+            const order = ['top', 'middle', 'bottom'];
+            const cur = cell.style.verticalAlign || 'top';
+            const next = order[(order.indexOf(cur) + 1) % order.length];
+            cell.style.verticalAlign = next;
+            showToast(`Hücre dikey hiza: ${next === 'top' ? 'Üst' : next === 'middle' ? 'Orta' : 'Alt'}`, 'info');
+          }
+        } else if (act === 'clearCellBg') {
+          if (cell) cell.style.backgroundColor = '';
+        }
+        updateTqTableBarVisibility(document.body.contains(table) ? table : null);
+        ed.focus({ preventScroll: true });
+      });
+    });
+
+    document.getElementById('tq-tbl-width').addEventListener('change', (e) => {
+      const { ed, table } = getActiveTqTableContext();
+      if (!table) return showToast('Önce bir tablo ekleyin.', 'info');
+      table.setAttribute('data-twidth', e.target.value);
+      table.style.width = `${e.target.value}%`;
+      ed.focus({ preventScroll: true });
+    });
+
+    document.getElementById('tq-tbl-border').addEventListener('change', (e) => {
+      const { ed, table } = getActiveTqTableContext();
+      if (!table) return showToast('Önce bir tablo ekleyin.', 'info');
+      table.setAttribute('data-border', e.target.value);
+      ed.focus({ preventScroll: true });
+    });
+
+    document.getElementById('tq-tbl-pad').addEventListener('change', (e) => {
+      const { ed, table } = getActiveTqTableContext();
+      if (!table) return showToast('Önce bir tablo ekleyin.', 'info');
+      table.setAttribute('data-cellpad', e.target.value);
+      ed.focus({ preventScroll: true });
+    });
+
+    document.getElementById('tq-cell-bg').addEventListener('input', (e) => {
+      const { table, cell } = getActiveTqTableContext();
+      if (!table || !cell) return showToast('Önce bir tablo hücresine dokunun.', 'info');
+      cell.style.backgroundColor = e.target.value;
+    });
+
+    document.getElementById('tq-delete-table').addEventListener('click', () => {
+      const ed = document.getElementById('tq-editor');
+      let targetTable = null;
+      const sel = window.getSelection();
+      const anchor = (sel && sel.rangeCount > 0 && ed.contains(sel.anchorNode)) ? sel.anchorNode : (lastTqRange ? lastTqRange.commonAncestorContainer : null);
+      if (anchor) {
+        const el = anchor.nodeType === 1 ? anchor : anchor.parentElement;
+        if (el) targetTable = el.closest('table');
+      }
+      if (!targetTable) {
+        const tables = ed.querySelectorAll('table');
+        if (tables.length > 0) targetTable = tables[tables.length - 1];
+      }
+      if (targetTable && ed.contains(targetTable)) {
+        targetTable.remove();
+        lastTqRange = null;
+        showToast('Tablo silindi.', 'info');
+      } else {
+        showToast('Silinecek tablo bulunamadı.', 'info');
+      }
+      updateTqTableBarVisibility();
       ed.focus();
     });
 
@@ -3498,7 +3868,14 @@
         } else if (kind === 'table3') {
           snippet = '<table><tr><td>Sütun 1</td><td>Sütun 2</td><td>Sütun 3</td></tr><tr><td>...</td><td>...</td><td>...</td></tr><tr><td>...</td><td>...</td><td>...</td></tr></table><div><br></div>';
         }
-        if (snippet) document.execCommand('insertHTML', false, snippet);
+        if (snippet) {
+          document.execCommand('insertHTML', false, snippet);
+          if (kind === 'table2' || kind === 'table3') {
+            const tables = ed.querySelectorAll('table');
+            const lastTbl = tables[tables.length - 1];
+            if (lastTbl) updateTqTableBarVisibility(lastTbl);
+          }
+        }
       });
     });
 
