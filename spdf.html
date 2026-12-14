@@ -147,9 +147,13 @@
     html[data-theme="dark"] #blockEditorHeader,
     html[data-theme="dark"] #blockEditorToolbar,
     html[data-theme="dark"] #blockEditorPropBar,
+    html[data-theme="dark"] #beToolsDropdown,
+    html[data-theme="dark"] #beSelectedActionPill,
     html[data-hue="on"] #blockEditorHeader,
     html[data-hue="on"] #blockEditorToolbar,
-    html[data-hue="on"] #blockEditorPropBar {
+    html[data-hue="on"] #blockEditorPropBar,
+    html[data-hue="on"] #beToolsDropdown,
+    html[data-hue="on"] #beSelectedActionPill {
       background-color: var(--bg-muted) !important;
       border-color: var(--border-col) !important;
       color: var(--text-main) !important;
@@ -582,7 +586,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
             <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">PDF Düzenleyici</h1>
-            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v5.4</span>
+            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v5.6</span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block">Boşlukları temizle, hedef sayfa sayısına sığdır</p>
         </div>
@@ -2660,15 +2664,38 @@
       let entry = beImageCache.get(dataUrl);
       if (!entry) {
         const img = new Image();
-        entry = { img, loaded: false };
+        entry = { img, loaded: false, failed: false };
         beImageCache.set(dataUrl, entry);
         img.onload = () => {
           entry.loaded = true;
           if (onLoaded) onLoaded();
         };
+        img.onerror = () => {
+          entry.failed = true;
+        };
         img.src = dataUrl;
       }
       return entry.loaded ? entry.img : null;
+    }
+
+    async function preloadAllAnnotationImages(blocks) {
+      const urls = new Set();
+      (blocks || []).forEach(b => {
+        (b.annotations || []).forEach(a => {
+          if (a.type === 'image' && a.dataUrl) urls.add(a.dataUrl);
+        });
+      });
+      const tasks = Array.from(urls).map(url => new Promise(resolve => {
+        const existing = beImageCache.get(url);
+        if (existing && (existing.loaded || existing.failed)) { resolve(); return; }
+        const img = new Image();
+        const entry = { img, loaded: false, failed: false };
+        beImageCache.set(url, entry);
+        img.onload = () => { entry.loaded = true; resolve(); };
+        img.onerror = () => { entry.failed = true; resolve(); };
+        img.src = url;
+      }));
+      if (tasks.length > 0) await Promise.all(tasks);
     }
 
     function parseRichHtmlRuns(htmlStr) {
@@ -3482,7 +3509,7 @@
             if (frame.enabled) {
               const pad = Math.max(4, Math.ceil(frame.width) + 2);
               const innerScale = Math.max(0.5, Math.min((item.drawW - pad * 2) / item.drawW, (item.drawH - pad * 2) / item.drawH));
-              frameBox.style.border = `${Math.max(0.5, frame.width * zoom)}px ${frame.style || 'solid'} ${frame.color}`;
+              frameBox.style.border = `${Math.max(1, frame.width * zoom)}px ${frame.style || 'solid'} ${frame.color}`;
               frameBox.style.borderRadius = `${frame.radius * zoom}px`;
               blockCanvas.style.width = `${item.drawW * innerScale * zoom}px`;
               blockCanvas.style.height = `${item.drawH * innerScale * zoom}px`;
@@ -3602,7 +3629,7 @@
           footerBar.style.cursor = 'pointer';
           footerBar.title = 'Alt Bilgiyi Düzenlemek İçin Tıklayın (Tüm Sayfalara Uygulanır)';
           if (fFrame.enabled) {
-            footerBar.style.border = `${Math.max(0.5, fFrame.width * zoom)}px ${fFrame.style || 'solid'} ${fFrame.color}`;
+            footerBar.style.border = `${Math.max(1, fFrame.width * zoom)}px ${fFrame.style || 'solid'} ${fFrame.color}`;
             footerBar.style.borderRadius = `${fFrame.radius * zoom}px`;
             footerBar.style.padding = `${2 * zoom}px ${4 * zoom}px`;
             footerBar.style.boxSizing = 'border-box';
@@ -3768,6 +3795,7 @@
       }
       setLoading(true, 'PDF dosyası oluşturuluyor...');
       try {
+        await preloadAllAnnotationImages(state.blocks);
         const { PDFDocument, StandardFonts, rgb } = PDFLib;
         const pdfDoc = await PDFDocument.create();
         const helveticaFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
@@ -4748,6 +4776,7 @@
         }
         updateInspectorBar();
         renderPreviewPages();
+        scheduleProjectAutoSave();
       });
     });
 
@@ -4759,6 +4788,7 @@
         blk.frameStyleOverride = btn.getAttribute('data-blk-style');
         updateInspectorBar();
         renderPreviewPages();
+        scheduleProjectAutoSave();
       });
     });
 
@@ -4770,6 +4800,7 @@
         blk.frameColorOverride = sw.getAttribute('data-blk-color');
         updateInspectorBar();
         renderPreviewPages();
+        scheduleProjectAutoSave();
       });
     });
 
@@ -4781,6 +4812,7 @@
         blk.frameColorOverride = e.target.value;
         updateInspectorBar();
         renderPreviewPages();
+        scheduleProjectAutoSave();
       };
       els.blkFrameColorInput.addEventListener('input', onBlkColor);
       els.blkFrameColorInput.addEventListener('change', onBlkColor);
@@ -4794,6 +4826,7 @@
         blk.frameRadiusOverride = parseInt(btn.getAttribute('data-blk-radius'), 10);
         updateInspectorBar();
         renderPreviewPages();
+        scheduleProjectAutoSave();
       });
     });
 
@@ -4806,6 +4839,7 @@
         blk.frameWidthOverride = Math.max(0.5, +(cur - 0.5).toFixed(1));
         updateInspectorBar();
         renderPreviewPages();
+        scheduleProjectAutoSave();
       });
     }
     if (els.blkFrameWidthPlusBtn) {
@@ -4817,6 +4851,7 @@
         blk.frameWidthOverride = Math.min(8, +(cur + 0.5).toFixed(1));
         updateInspectorBar();
         renderPreviewPages();
+        scheduleProjectAutoSave();
       });
     }
 
@@ -5581,6 +5616,7 @@
       clearTimeout(autoSaveTimer);
       autoSaveTimer = setTimeout(() => { saveCurrentProjectToDB(true); }, 1000);
     }
+    function scheduleAutoSave() { return scheduleProjectAutoSave(); }
 
     function applySettingsToInputs() {
       if (els.keepHeaderToggle) els.keepHeaderToggle.checked = !!state.settings.keepHeader;
@@ -5690,8 +5726,9 @@
         updatedAt: Date.now(),
         pdfBytes: proj.pdfBytes ? new Uint8Array(proj.pdfBytes).slice() : null,
         settings: proj.settings ? { ...proj.settings } : { ...INITIAL_DEFAULT_SETTINGS },
-        footerMeta: proj.footerMeta ? { ...proj.footerMeta } : null,
-        blocksData: (proj.blocksData || []).map(b => ({ ...b }))
+        footerMeta: proj.footerMeta ? JSON.parse(JSON.stringify(proj.footerMeta)) : null,
+        footerSourceRect: proj.footerSourceRect ? JSON.parse(JSON.stringify(proj.footerSourceRect)) : null,
+        blocksData: JSON.parse(JSON.stringify(proj.blocksData || []))
       };
       await dbPutProject(copy);
       await renderProjectsModalList();
@@ -5752,12 +5789,23 @@
 
         const info = document.createElement('div');
         info.className = 'min-w-0';
-        info.innerHTML = `
-          <div class="flex items-center gap-1.5">
-            <span class="text-xs font-bold text-slate-800 truncate">${proj.name}</span>
-            ${isActive ? '<span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-semibold shrink-0">Aktif</span>' : ''}
-          </div>
-          <p class="text-[11px] text-slate-500 truncate mt-0.5">${metaTxt}</p>`;
+        const titleRow = document.createElement('div');
+        titleRow.className = 'flex items-center gap-1.5';
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'text-xs font-bold text-slate-800 truncate';
+        titleSpan.textContent = proj.name || 'Adsız Proje';
+        titleRow.appendChild(titleSpan);
+        if (isActive) {
+          const activeBadge = document.createElement('span');
+          activeBadge.className = 'px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-semibold shrink-0';
+          activeBadge.textContent = 'Aktif';
+          titleRow.appendChild(activeBadge);
+        }
+        const metaP = document.createElement('p');
+        metaP.className = 'text-[11px] text-slate-500 truncate mt-0.5';
+        metaP.textContent = metaTxt;
+        info.appendChild(titleRow);
+        info.appendChild(metaP);
 
         const actions = document.createElement('div');
         actions.className = 'flex items-center gap-1.5 shrink-0 flex-wrap';
@@ -6416,7 +6464,7 @@
       beModal.classList.add('hidden');
       beState.block = null;
       recomputeLayoutAndRender();
-      scheduleAutoSave();
+      scheduleProjectAutoSave();
     }
 
     document.getElementById('openBlockEditorBtn').addEventListener('click', () => {
@@ -6426,10 +6474,14 @@
     document.getElementById('beSaveCloseBtn').addEventListener('click', closeBlockEditor);
 
     document.getElementById('beZoomOutBtn').addEventListener('click', () => {
+      beCommitInlineText();
+      beCommitInlineTable();
       beState.zoom = Math.max(0.75, Math.round((beState.zoom - 0.25) * 100) / 100);
       beRenderCanvas();
     });
     document.getElementById('beZoomInBtn').addEventListener('click', () => {
+      beCommitInlineText();
+      beCommitInlineTable();
       beState.zoom = Math.min(3.0, Math.round((beState.zoom + 0.25) * 100) / 100);
       beRenderCanvas();
     });
@@ -6459,6 +6511,8 @@
     document.getElementById('beLockBtn').addEventListener('click', () => {
       const sel = beGetSelectedAnn();
       if (!sel) return;
+      beCommitInlineText();
+      beCommitInlineTable();
       beSnapshotUndo();
       sel.locked = !sel.locked;
       showToast(sel.locked ? 'Öğe kilitlendi.' : 'Öğe kilidi açıldı.', 'info');
