@@ -104,6 +104,10 @@
     html[data-theme="dark"] #boundaryEditorHeader,
     html[data-theme="dark"] #resetConfirmModal > div,
     html[data-hue="on"] #resetConfirmModal > div,
+    html[data-theme="dark"] #projectsModal > div,
+    html[data-hue="on"] #projectsModal > div,
+    html[data-theme="dark"] #renameProjectModal > div,
+    html[data-hue="on"] #renameProjectModal > div,
     html[data-theme="dark"] #themePopover,
     html[data-theme="dark"] main > div > div.bg-white,
     html[data-hue="on"] header,
@@ -323,6 +327,24 @@
       border-color: #d97706;
       background: rgba(217, 119, 6, 0.12);
     }
+    .boundary-box.is-footer {
+      border-color: #0d9488;
+      background: rgba(13, 148, 136, 0.14);
+    }
+    .boundary-box.is-footer .boundary-handle {
+      background: #0d9488;
+    }
+    .footer-item {
+      transition: outline 0.12s ease;
+    }
+    .footer-item:hover {
+      outline: 2px dashed rgba(13, 148, 136, 0.55);
+      outline-offset: 3px;
+    }
+    .footer-item.selected {
+      outline: 2px dashed #0d9488 !important;
+      outline-offset: 4px;
+    }
     .boundary-box.selected {
       border-color: #059669;
       background: rgba(16, 185, 129, 0.14);
@@ -491,7 +513,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
             <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">PDF Düzenleyici</h1>
-            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v2.8</span>
+            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v3.3</span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block">Boşlukları temizle, hedef sayfa sayısına sığdır</p>
         </div>
@@ -499,6 +521,10 @@
     </div>
 
     <div class="relative flex items-center gap-2 justify-end shrink-0">
+      <button id="openProjectsModalBtn" type="button" class="relative inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition shrink-0" title="Projeler / Kayıtlı Yazılılar">
+        <i data-lucide="folders" class="w-4 h-4"></i>
+        <span id="projectCountBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center leading-none">0</span>
+      </button>
       <button id="themeBtn" type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition shrink-0" title="Tema ve Yazı Boyutu">
         <i id="themeBtnIcon" data-lucide="palette" class="w-4 h-4"></i>
       </button>
@@ -1072,7 +1098,7 @@
   </div>
 
   <!-- Reset Confirmation Modal -->
-  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-[70] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-start gap-3">
         <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
@@ -1092,6 +1118,45 @@
     </div>
   </div>
 
+  <!-- Projects / Saved Exams Modal -->
+  <div id="projectsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 no-print" style="touch-action:none;">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden" style="touch-action:pan-y;">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="folders" class="w-4 h-4 text-blue-600"></i>
+          <h3 class="text-sm font-bold text-slate-800">Kayıtlı Yazılılar / Projeler</h3>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="modalNewProjectBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Yeni Proje</span>
+          </button>
+          <button id="closeProjectsModalBtn" type="button" aria-label="Kapat" class="w-8 h-8 inline-flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 transition">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
+      </div>
+      <div id="projectsListContainer" class="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4 space-y-2.5" style="-webkit-overflow-scrolling:touch;"></div>
+    </div>
+  </div>
+
+  <!-- Rename Project Modal -->
+  <div id="renameProjectModal" class="hidden fixed inset-0 z-[60] bg-slate-900/65 backdrop-blur-md flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-slate-800">Projeyi Yeniden Adlandır</h3>
+        <button id="closeRenameModalBtn" type="button" class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <input id="renameProjectInput" type="text" placeholder="Yazılı adı (ör. 7. Sınıf Fen 1. Yazılı)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <div class="flex items-center justify-end gap-2">
+        <button id="cancelRenameBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">Vazgeç</button>
+        <button id="confirmRenameBtn" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
 
@@ -1107,6 +1172,24 @@
       sourceName: 'Örnek MEB 7. Sınıf Fen Sınavı (4 Sayfa)',
       rawPages: [],
       footerCanvas: null,
+      footerMeta: {
+        id: '__footer__',
+        isVirtualFooter: true,
+        label: 'Alt Bilgi (Tüm Sayfalar)',
+        scale: 100,
+        extraSpace: 0,
+        pageBreakAfter: false,
+        alignOverride: null,
+        frameMode: null,
+        frameColorOverride: null,
+        frameStyleOverride: null,
+        frameRadiusOverride: null,
+        frameWidthOverride: null
+      },
+      sourceName: '',
+      pdfBytes: null,
+      activeProjectId: null,
+      activeProjectName: 'Yeni Yazılı',
       blocks: [],
       selectedBlockId: null,
       selectedBoundaryId: null,
@@ -1250,6 +1333,7 @@
       try {
         localStorage.setItem('meb_pdf_settings', JSON.stringify(state.settings));
       } catch (e) {}
+      if (typeof scheduleProjectAutoSave === 'function') scheduleProjectAutoSave();
     }
 
     function loadAppSettings() {
@@ -1366,13 +1450,44 @@
     }
 
     function getEffectiveFooterFrame() {
+      const fm = state.footerMeta || {};
+      let enabled = !!state.settings.frameEnabled;
+      if (fm.frameMode === 'on') enabled = true;
+      else if (fm.frameMode === 'off') enabled = false;
       return {
-        enabled: !!state.settings.frameEnabled,
-        color: state.settings.frameColor || '#1e293b',
-        style: state.settings.frameStyle || 'solid',
-        radius: Number(state.settings.frameRadius ?? 6),
-        width: Number(state.settings.frameWidth || 1)
+        enabled,
+        color: fm.frameColorOverride || state.settings.frameColor || '#1e293b',
+        style: fm.frameStyleOverride || state.settings.frameStyle || 'solid',
+        radius: typeof fm.frameRadiusOverride === 'number' ? fm.frameRadiusOverride : Number(state.settings.frameRadius ?? 6),
+        width: typeof fm.frameWidthOverride === 'number' ? fm.frameWidthOverride : Number(state.settings.frameWidth || 1)
       };
+    }
+
+    function getFooterLayoutMetrics(margin) {
+      if (!state.settings.keepFooterNotice || !state.footerCanvas) return null;
+      const maxFW = A4_WIDTH - margin * 2;
+      const srcW = (state.footerSource && state.footerSource.srcCanvas) ? state.footerSource.srcCanvas.width : state.footerCanvas.width;
+      const naturalRatioW = srcW > 0 ? Math.min(maxFW, (state.footerCanvas.width / srcW) * A4_WIDTH) : maxFW;
+      const fScale = ((state.footerMeta && state.footerMeta.scale) || 100) / 100;
+      const fW = Math.min(maxFW, naturalRatioW * fScale);
+      const fH = fW * (state.footerCanvas.height / Math.max(1, state.footerCanvas.width));
+      const fBottom = Math.max(8, margin * 0.45);
+      const align = (state.footerMeta && state.footerMeta.alignOverride) ? state.footerMeta.alignOverride : 'center';
+      let fLeft = margin;
+      if (align === 'center') fLeft = margin + (maxFW - fW) / 2;
+      else if (align === 'right') fLeft = margin + (maxFW - fW);
+      const fFrame = getEffectiveFooterFrame();
+      return { fW, fH, fLeft, fBottom, fFrame, align, maxFW };
+    }
+
+    function syncFooterFromBlock(blk) {
+      if (!blk) return;
+      const top = Math.min(blk.origYEnd - 12, Math.max(0, blk.origYStart + blk.trimTop));
+      const bot = Math.max(top + 12, Math.min(blk.srcCanvas.height, blk.origYEnd - blk.trimBottom));
+      const pObj = state.rawPages.find(p => p.pageIndex === blk.sourcePage) || null;
+      const x0 = typeof blk.origXStart === 'number' ? blk.origXStart : null;
+      const x1 = typeof blk.origXEnd === 'number' ? blk.origXEnd : null;
+      state.footerCanvas = buildCleanedFooterCanvas(blk.srcCanvas, top, bot, pObj, x0, x1);
     }
 
     function getPdfDashArray(style, width) {
@@ -1638,6 +1753,53 @@
       return pages;
     }
 
+    async function renderPdfPagesFromBytes(rawBytes, fileName) {
+      const pdf = await pdfjsLib.getDocument({ data: rawBytes.slice() }).promise;
+      state.sourceName = fileName || 'sinav.pdf';
+      els.fileNameLabel.textContent = `${state.sourceName} (${pdf.numPages} sayfa)`;
+      state.rawPages = [];
+
+      const renderScale = 2.0;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        setLoading(true, `Sayfa ${i} / ${pdf.numPages} işleniyor...`);
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: renderScale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        let footerTextItems = [];
+        try {
+          const textContent = await page.getTextContent();
+          for (const item of (textContent.items || [])) {
+            const s = (item.str || '').trim();
+            if (!s) continue;
+            const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
+            const x = tx[4];
+            const y = tx[5];
+            const w = Math.abs((item.width || 0) * renderScale);
+            const yRatio = y / viewport.height;
+            if (yRatio >= 0.85) {
+              footerTextItems.push({
+                str: s,
+                xStartRatio: Math.max(0, Math.min(1, x / viewport.width)),
+                xEndRatio: Math.max(0, Math.min(1, (x + w) / viewport.width)),
+                yRatio
+              });
+            }
+          }
+        } catch (e) {}
+        state.rawPages.push({
+          pageIndex: i,
+          canvas,
+          width: canvas.width,
+          height: canvas.height,
+          footerTextItems
+        });
+      }
+    }
+
     async function loadPDFFile(file) {
       if (!file || file.type !== 'application/pdf') {
         showToast('Lütfen geçerli bir PDF dosyası seçin.', 'error');
@@ -1646,53 +1808,15 @@
       setLoading(true, 'PDF sayfaları okunuyor...');
       try {
         const arrayBuffer = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-        state.sourceName = file.name;
-        els.fileNameLabel.textContent = `${file.name} (${pdf.numPages} sayfa)`;
-        state.rawPages = [];
-
-        const renderScale = 2.0;
-        for (let i = 1; i <= pdf.numPages; i++) {
-          setLoading(true, `Sayfa ${i} / ${pdf.numPages} işleniyor...`);
-          const page = await pdf.getPage(i);
-          const viewport = page.getViewport({ scale: renderScale });
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.floor(viewport.width);
-          canvas.height = Math.floor(viewport.height);
-          const ctx = canvas.getContext('2d', { willReadFrequently: true });
-          await page.render({ canvasContext: ctx, viewport }).promise;
-          let footerTextItems = [];
-          try {
-            const textContent = await page.getTextContent();
-            for (const item of (textContent.items || [])) {
-              const s = (item.str || '').trim();
-              if (!s) continue;
-              const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
-              const x = tx[4];
-              const y = tx[5];
-              const w = Math.abs((item.width || 0) * renderScale);
-              const yRatio = y / viewport.height;
-              if (yRatio >= 0.85) {
-                footerTextItems.push({
-                  str: s,
-                  xStartRatio: Math.max(0, Math.min(1, x / viewport.width)),
-                  xEndRatio: Math.max(0, Math.min(1, (x + w) / viewport.width)),
-                  yRatio
-                });
-              }
-            }
-          } catch (e) {}
-          state.rawPages.push({
-            pageIndex: i,
-            canvas,
-            width: canvas.width,
-            height: canvas.height,
-            footerTextItems
-          });
-        }
-
+        const rawBytes = new Uint8Array(arrayBuffer).slice();
+        state.pdfBytes = rawBytes;
+        await renderPdfPagesFromBytes(rawBytes, file.name);
         extractQuestionBlocks();
-        showToast(`${pdf.numPages} sayfa analiz edildi. Görmek için Önizleme butonuna basın.`, 'success');
+        if (!state.activeProjectId) {
+          state.activeProjectName = file.name.replace(/\.pdf$/i, '') || 'Yeni Yazılı';
+        }
+        await saveCurrentProjectToDB(true);
+        showToast(`${state.rawPages.length} sayfa analiz edildi ve projeye kaydedildi.`, 'success');
       } catch (err) {
         console.error(err);
         showToast('PDF okunurken hata oluştu: ' + (err.message || 'Bilinmeyen hata'), 'error');
@@ -1752,11 +1876,12 @@
       return null;
     }
 
-    function buildCleanedFooterCanvas(srcCanvas, yStart, yEnd, pageObj = null) {
-      state.footerSource = { pageObj, srcCanvas, yStart, yEnd };
+    function buildCleanedFooterCanvas(srcCanvas, yStart, yEnd, pageObj = null, xStart = null, xEnd = null) {
+      state.footerSource = { pageObj, srcCanvas, yStart, yEnd, xStart, xEnd };
       const w = srcCanvas.width;
-      const cropX = Math.floor(w * 0.035);
-      const cropW = Math.floor(w * 0.93);
+      const cropX = typeof xStart === 'number' ? Math.max(0, Math.floor(xStart)) : Math.floor(w * 0.035);
+      const cropRight = typeof xEnd === 'number' ? Math.min(w, Math.ceil(xEnd)) : Math.floor(w * 0.965);
+      const cropW = Math.max(20, cropRight - cropX);
       const h = Math.max(12, yEnd - yStart);
       const out = document.createElement('canvas');
       out.width = cropW;
@@ -1991,13 +2116,11 @@
       const usableW = A4_WIDTH - margin * 2 - colGap * (columns - 1);
       const colW = usableW / columns;
       let footerReserve = 0;
-      if (state.settings.keepFooterNotice && state.footerCanvas) {
-        const fW = A4_WIDTH - margin * 2;
-        const fH = fW * (state.footerCanvas.height / state.footerCanvas.width);
-        const fBottom = Math.max(8, margin * 0.45);
-        const fFrameExtra = getEffectiveFooterFrame().enabled ? 6 : 2;
+      const fMet = getFooterLayoutMetrics(margin);
+      if (fMet) {
+        const fFrameExtra = fMet.fFrame.enabled ? 6 : 2;
         const minGap = Math.max(12, blockGap);
-        footerReserve = Math.max(0, (fBottom + fH + fFrameExtra + minGap) - margin);
+        footerReserve = Math.max(0, (fMet.fBottom + fMet.fH + fFrameExtra + minGap) - margin);
       }
       const usableH = A4_HEIGHT - margin * 2 - footerReserve;
 
@@ -2050,7 +2173,7 @@
     }
 
     function recomputeLayoutAndRender() {
-      const visibleBlocks = state.blocks.filter(b => !b.hidden);
+      const visibleBlocks = state.blocks.filter(b => !b.hidden && !b.isFooter);
       renderExcludedChips();
 
       if (state.rawPages.length === 0) {
@@ -2105,10 +2228,11 @@
       if (!els.previewModal.classList.contains('hidden')) {
         renderPreviewPages();
       }
+      if (typeof scheduleProjectAutoSave === 'function') scheduleProjectAutoSave();
     }
 
     function renderExcludedChips() {
-      const hidden = state.blocks.filter(b => b.hidden);
+      const hidden = state.blocks.filter(b => b.hidden && !b.isFooter);
       els.excludedSection.classList.toggle('hidden', hidden.length === 0);
       els.excludedList.innerHTML = '';
       hidden.forEach(blk => {
@@ -2240,29 +2364,36 @@
           a4El.appendChild(wmLayer);
         }
 
-        if (state.settings.keepFooterNotice && state.footerCanvas) {
+        const fMet = getFooterLayoutMetrics(margin);
+        if (fMet) {
+          const { fW, fH, fLeft, fBottom, fFrame } = fMet;
           const footerBar = document.createElement('div');
+          footerBar.className = 'footer-item' + (state.selectedBlockId === '__footer__' ? ' selected' : '');
           footerBar.style.position = 'absolute';
-          footerBar.style.left = `${margin * zoom}px`;
-          footerBar.style.right = `${margin * zoom}px`;
-          footerBar.style.bottom = `${Math.max(8, margin * 0.45) * zoom}px`;
+          footerBar.style.left = `${fLeft * zoom}px`;
+          footerBar.style.width = `${fW * zoom}px`;
+          footerBar.style.bottom = `${fBottom * zoom}px`;
           footerBar.style.display = 'flex';
           footerBar.style.alignItems = 'center';
           footerBar.style.justifyContent = 'space-between';
-          footerBar.style.pointerEvents = 'none';
-          const fFrame = getEffectiveFooterFrame();
+          footerBar.style.cursor = 'pointer';
+          footerBar.title = 'Alt Bilgiyi Düzenlemek İçin Tıklayın (Tüm Sayfalara Uygulanır)';
           if (fFrame.enabled) {
             footerBar.style.border = `${Math.max(0.5, fFrame.width * zoom)}px ${fFrame.style || 'solid'} ${fFrame.color}`;
             footerBar.style.borderRadius = `${fFrame.radius * zoom}px`;
             footerBar.style.padding = `${2 * zoom}px ${4 * zoom}px`;
             footerBar.style.boxSizing = 'border-box';
           }
+          footerBar.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.selectedBlockId = state.selectedBlockId === '__footer__' ? null : '__footer__';
+            renderPreviewPages();
+            updateInspectorBar();
+          });
 
           const fImg = document.createElement('img');
           fImg.src = state.footerCanvas.toDataURL('image/png');
-          const fW = (A4_WIDTH - margin * 2);
-          const fH = fW * (state.footerCanvas.height / state.footerCanvas.width);
-          fImg.style.width = `${fW * zoom}px`;
+          fImg.style.width = '100%';
           fImg.style.height = `${fH * zoom}px`;
           fImg.style.display = 'block';
           footerBar.appendChild(fImg);
@@ -2323,19 +2454,26 @@
     }
 
     function updateInspectorBar() {
-      const blk = state.blocks.find(b => b.id === state.selectedBlockId && !b.hidden);
-      if (!blk) {
+      const blk = getSelectedBlock();
+      if (!blk || (!blk.isVirtualFooter && blk.hidden)) {
         els.blockInspectorBar.classList.add('hidden');
         return;
       }
+      const isFoot = !!blk.isVirtualFooter;
       els.blockInspectorBar.classList.remove('hidden');
       els.selectedBlockTitle.textContent = blk.label;
-      els.selectedBlockDims.textContent = `Kaynak: Sayfa ${blk.sourcePage}`;
+      els.selectedBlockDims.textContent = isFoot ? 'Tüm sayfalara uygulanır' : `Kaynak: Sayfa ${blk.sourcePage}`;
+      els.moveUpBtn.classList.toggle('hidden', isFoot);
+      els.moveDownBtn.classList.toggle('hidden', isFoot);
+      els.toggleBreakBtn.classList.toggle('hidden', isFoot);
+      if (els.extraSpaceMinusBtn && els.extraSpaceMinusBtn.parentElement) {
+        els.extraSpaceMinusBtn.parentElement.classList.toggle('hidden', isFoot);
+      }
       els.blockScaleInput.value = blk.scale;
       els.blockScaleVal.textContent = `${blk.scale}%`;
-      els.extraSpaceVal.textContent = `${blk.extraSpace}px`;
-      els.toggleBreakBtn.classList.toggle('bg-blue-600', blk.pageBreakAfter);
-      els.toggleBreakBtn.classList.toggle('text-white', blk.pageBreakAfter);
+      els.extraSpaceVal.textContent = `${blk.extraSpace || 0}px`;
+      els.toggleBreakBtn.classList.toggle('bg-blue-600', !!blk.pageBreakAfter);
+      els.toggleBreakBtn.classList.toggle('text-white', !!blk.pageBreakAfter);
 
       const curAlign = blk.alignOverride || 'default';
       document.querySelectorAll('.blk-align-btn').forEach(btn => {
@@ -2364,7 +2502,7 @@
         sw.classList.toggle('ring-offset-1', active);
         sw.classList.toggle('ring-blue-600', active);
       });
-      const effFrame = getEffectiveBlockFrame(blk);
+      const effFrame = isFoot ? getEffectiveFooterFrame() : getEffectiveBlockFrame(blk);
       document.querySelectorAll('.blk-radius-btn').forEach(btn => {
         const active = parseInt(btn.getAttribute('data-blk-radius'), 10) === (effFrame.radius > 0 ? 10 : 0);
         btn.classList.toggle('bg-blue-600', active);
@@ -2381,11 +2519,12 @@
     }
 
     function getSelectedBlock() {
+      if (state.selectedBlockId === '__footer__') return state.footerMeta;
       return state.blocks.find(b => b.id === state.selectedBlockId);
     }
 
     function moveSelectedBlock(dir) {
-      const visible = state.blocks.filter(b => !b.hidden);
+      const visible = state.blocks.filter(b => !b.hidden && !b.isFooter);
       const visIdx = visible.findIndex(b => b.id === state.selectedBlockId);
       if (visIdx === -1) return;
       const swapVisIdx = visIdx + dir;
@@ -2514,11 +2653,13 @@
             });
           }
           if (embeddedFooterImg) {
-            const fW = A4_WIDTH - margin * 2;
-            const fH = fW * (state.footerCanvas.height / state.footerCanvas.width);
-            const fY = Math.max(8, margin * 0.45);
+            const fMet = getFooterLayoutMetrics(margin);
+            const fW = fMet ? fMet.fW : (A4_WIDTH - margin * 2);
+            const fH = fMet ? fMet.fH : (fW * (state.footerCanvas.height / state.footerCanvas.width));
+            const fX = fMet ? fMet.fLeft : margin;
+            const fY = fMet ? fMet.fBottom : Math.max(8, margin * 0.45);
             pdfPage.drawImage(embeddedFooterImg, {
-              x: margin,
+              x: fX,
               y: fY,
               width: fW,
               height: fH
@@ -2529,7 +2670,7 @@
               const fDash = getPdfDashArray(fFrame.style, fFrame.width);
               if (fFrame.radius <= 0) {
                 const fRectOpts = {
-                  x: margin - 2,
+                  x: fX - 2,
                   y: fY - 2,
                   width: fW + 4,
                   height: fH + 4,
@@ -2543,7 +2684,7 @@
                 const r = Math.min(fFrame.radius, fw / 2, fh / 2);
                 const svgD = `M ${r} 0 H ${fw - r} Q ${fw} 0 ${fw} ${r} V ${fh - r} Q ${fw} ${fh} ${fw - r} ${fh} H ${r} Q 0 ${fh} 0 ${fh - r} V ${r} Q 0 0 ${r} 0 Z`;
                 const fSvgOpts = {
-                  x: margin - 2,
+                  x: fX - 2,
                   y: fY - 2 + fh,
                   borderColor: fbColor,
                   borderWidth: fFrame.width
@@ -2853,14 +2994,14 @@
           const heightPct = ((curBot - curTop) / pageObj.height) * 100;
 
           const box = document.createElement('div');
-          box.className = 'boundary-box' + (blk.isHeader ? ' is-header' : '') + (state.selectedBoundaryId === blk.id ? ' selected' : '');
+          box.className = 'boundary-box' + (blk.isHeader ? ' is-header' : '') + (blk.isFooter ? ' is-footer' : '') + (state.selectedBoundaryId === blk.id ? ' selected' : '');
           box.style.left = `${leftPct}%`;
           box.style.width = `${widthPct}%`;
           box.style.top = `${topPct}%`;
           box.style.height = `${heightPct}%`;
 
           const pill = document.createElement('div');
-          pill.className = 'absolute top-1 left-1 px-2 py-0.5 rounded text-[10px] font-bold text-white shadow-sm pointer-events-none ' + (state.selectedBoundaryId === blk.id ? 'bg-emerald-600' : (blk.isHeader ? 'bg-amber-600' : 'bg-blue-600'));
+          pill.className = 'absolute top-1 left-1 px-2 py-0.5 rounded text-[10px] font-bold text-white shadow-sm pointer-events-none ' + (state.selectedBoundaryId === blk.id ? 'bg-emerald-600' : (blk.isFooter ? 'bg-teal-600' : (blk.isHeader ? 'bg-amber-600' : 'bg-blue-600')));
           pill.textContent = blk.label;
           box.appendChild(pill);
 
@@ -2916,6 +3057,7 @@
               if (dragging) {
                 dragging = false;
                 if (preDragSnap) { pushBoundaryUndo(preDragSnap); preDragSnap = null; }
+                if (blk.isFooter) syncFooterFromBlock(blk);
                 renderBoundaryEditor();
                 recomputeLayoutAndRender();
               }
@@ -2970,6 +3112,7 @@
               if (dragging) {
                 dragging = false;
                 if (preDragSnap) { pushBoundaryUndo(preDragSnap); preDragSnap = null; }
+                if (blk.isFooter) syncFooterFromBlock(blk);
                 renderBoundaryEditor();
                 recomputeLayoutAndRender();
               }
@@ -3165,6 +3308,13 @@
         confirmText: 'Evet, Sil',
         onConfirm: () => {
           pushBoundaryUndo();
+          if (blk.isFooter) {
+            blk.isFooter = false;
+            state.settings.keepFooterNotice = false;
+            els.keepFooterNoticeToggle.checked = false;
+            if (els.footerNoticeOptionsRow) els.footerNoticeOptionsRow.classList.add('hidden');
+            saveAppSettings();
+          }
           blk.hidden = true;
           state.selectedBoundaryId = null;
           renderBoundaryEditor();
@@ -3427,8 +3577,8 @@
         saveAppSettings();
         syncLayoutPillButtons();
         if (state.footerSource && state.footerSource.srcCanvas) {
-          const { srcCanvas, yStart, yEnd, pageObj } = state.footerSource;
-          state.footerCanvas = buildCleanedFooterCanvas(srcCanvas, yStart, yEnd, pageObj);
+          const { srcCanvas, yStart, yEnd, pageObj, xStart, xEnd } = state.footerSource;
+          state.footerCanvas = buildCleanedFooterCanvas(srcCanvas, yStart, yEnd, pageObj, xStart ?? null, xEnd ?? null);
         }
         if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
       });
@@ -3446,20 +3596,32 @@
     document.getElementById('setAsFooterBtn').addEventListener('click', () => {
       const blk = state.blocks.find(b => b.id === state.selectedBoundaryId);
       if (!blk) return;
-      const top = Math.min(blk.origYEnd - 12, Math.max(0, blk.origYStart + blk.trimTop));
-      const bot = Math.max(top + 12, Math.min(blk.srcCanvas.height, blk.origYEnd - blk.trimBottom));
       pushBoundaryUndo();
-      const pObj = state.rawPages.find(p => p.pageIndex === blk.sourcePage) || null;
-      state.footerCanvas = buildCleanedFooterCanvas(blk.srcCanvas, top, bot, pObj);
-      blk.hidden = true;
-      state.selectedBoundaryId = null;
+      if (blk.isFooter) {
+        blk.isFooter = false;
+        blk.label = 'Soru';
+        renderBoundaryEditor();
+        recomputeLayoutAndRender();
+        showToast('Alt Bilgi normal soru alanına dönüştürüldü.', 'info');
+        return;
+      }
+      state.blocks.forEach(b => {
+        if (b.isFooter) {
+          b.isFooter = false;
+          if (b.label === 'Alt Bilgi') b.label = 'Soru';
+        }
+      });
+      blk.isFooter = true;
+      blk.hidden = false;
+      blk.label = 'Alt Bilgi';
+      syncFooterFromBlock(blk);
       state.settings.keepFooterNotice = true;
       els.keepFooterNoticeToggle.checked = true;
       if (els.footerNoticeOptionsRow) els.footerNoticeOptionsRow.classList.remove('hidden');
       saveAppSettings();
       renderBoundaryEditor();
       recomputeLayoutAndRender();
-      showToast('Bu alan Alt Bilgi olarak ayarlandı ve sayfa numarası güncellendi.', 'success');
+      showToast('Bu alan Alt Bilgi yapıldı. Dilersen sağ/sol/üst/alt kenarlarından kırpabilirsin.', 'success');
     });
 
     els.cleanWatermarkToggle.addEventListener('change', (e) => {
@@ -3608,26 +3770,31 @@
     els.moveUpBtn.addEventListener('click', () => moveSelectedBlock(-1));
     els.moveDownBtn.addEventListener('click', () => moveSelectedBlock(1));
 
-    els.trimTopPlusBtn.addEventListener('click', () => {
+    function adjustSelectedTrim(dTop, dBot) {
       const b = getSelectedBlock(); if (!b) return;
-      b.trimTop += 14;
+      if (b.isVirtualFooter) {
+        const linked = state.blocks.find(x => x.isFooter && !x.hidden);
+        if (linked) {
+          linked.trimTop = Math.max(-60, linked.trimTop + dTop);
+          linked.trimBottom = Math.max(-60, linked.trimBottom + dBot);
+          syncFooterFromBlock(linked);
+        } else if (state.footerSource && state.footerSource.srcCanvas) {
+          const fs = state.footerSource;
+          const newY0 = Math.max(0, Math.min(fs.yEnd - 12, fs.yStart + dTop));
+          const newY1 = Math.min(fs.srcCanvas.height, Math.max(newY0 + 12, fs.yEnd - dBot));
+          state.footerCanvas = buildCleanedFooterCanvas(fs.srcCanvas, newY0, newY1, fs.pageObj, fs.xStart ?? null, fs.xEnd ?? null);
+        }
+        recomputeLayoutAndRender();
+        return;
+      }
+      b.trimTop = Math.max(-60, b.trimTop + dTop);
+      b.trimBottom = Math.max(-60, b.trimBottom + dBot);
       recomputeLayoutAndRender();
-    });
-    els.trimTopMinusBtn.addEventListener('click', () => {
-      const b = getSelectedBlock(); if (!b) return;
-      b.trimTop = Math.max(-60, b.trimTop - 14);
-      recomputeLayoutAndRender();
-    });
-    els.trimBotPlusBtn.addEventListener('click', () => {
-      const b = getSelectedBlock(); if (!b) return;
-      b.trimBottom += 14;
-      recomputeLayoutAndRender();
-    });
-    els.trimBotMinusBtn.addEventListener('click', () => {
-      const b = getSelectedBlock(); if (!b) return;
-      b.trimBottom = Math.max(-60, b.trimBottom - 14);
-      recomputeLayoutAndRender();
-    });
+    }
+    els.trimTopPlusBtn.addEventListener('click', () => adjustSelectedTrim(14, 0));
+    els.trimTopMinusBtn.addEventListener('click', () => adjustSelectedTrim(-14, 0));
+    els.trimBotPlusBtn.addEventListener('click', () => adjustSelectedTrim(0, 14));
+    els.trimBotMinusBtn.addEventListener('click', () => adjustSelectedTrim(0, -14));
 
     els.blockScaleInput.addEventListener('input', (e) => {
       const b = getSelectedBlock(); if (!b) return;
@@ -3659,6 +3826,24 @@
 
     els.hideBlockBtn.addEventListener('click', () => {
       const b = getSelectedBlock(); if (!b) return;
+      if (b.isVirtualFooter) {
+        openConfirmModal({
+          title: 'Alt Bilgiyi Kaldır',
+          message: 'Alt bilgiyi tüm sayfalardan kaldırmak istediğinize emin misiniz?',
+          confirmText: 'Evet, Kaldır',
+          onConfirm: () => {
+            state.settings.keepFooterNotice = false;
+            els.keepFooterNoticeToggle.checked = false;
+            if (els.footerNoticeOptionsRow) els.footerNoticeOptionsRow.classList.add('hidden');
+            saveAppSettings();
+            state.selectedBlockId = null;
+            updateInspectorBar();
+            recomputeLayoutAndRender();
+            showToast('Alt bilgi tüm sayfalardan kaldırıldı.', 'info');
+          }
+        });
+        return;
+      }
       openConfirmModal({
         title: 'Bloğu Sil / Çıkar',
         message: `"${b.label}" bloğunu önizlemeden çıkarmak istediğinize emin misiniz?`,
@@ -3816,7 +4001,9 @@
       els.themeModalOverlay,
       els.previewModal,
       els.boundaryEditorModal,
-      document.getElementById('resetConfirmModal')
+      document.getElementById('resetConfirmModal'),
+      document.getElementById('projectsModal'),
+      document.getElementById('renameProjectModal')
     ].filter(Boolean);
 
     function syncBodyScrollLock() {
@@ -3935,6 +4122,407 @@
         img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
       } catch (e) {}
     }
+
+    // --- Multi-Project / Saved Exams Manager (IndexedDB) ---
+    const INITIAL_DEFAULT_SETTINGS = { ...state.settings };
+    const PROJECTS_DB_NAME = 'sPdfProjectsDB';
+    const PROJECTS_STORE = 'projects';
+    let projectsDbPromise = null;
+    let autoSaveTimer = null;
+
+    function openProjectsDB() {
+      if (projectsDbPromise) return projectsDbPromise;
+      projectsDbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(PROJECTS_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(PROJECTS_STORE)) {
+            db.createObjectStore(PROJECTS_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return projectsDbPromise;
+    }
+
+    async function dbGetAllProjects() {
+      const db = await openProjectsDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PROJECTS_STORE, 'readonly');
+        const req = tx.objectStore(PROJECTS_STORE).getAll();
+        req.onsuccess = () => {
+          const list = (req.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          resolve(list);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPutProject(proj) {
+      const db = await openProjectsDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PROJECTS_STORE, 'readwrite');
+        const req = tx.objectStore(PROJECTS_STORE).put(proj);
+        req.onsuccess = () => resolve(proj);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbDeleteProject(id) {
+      const db = await openProjectsDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(PROJECTS_STORE, 'readwrite');
+        const req = tx.objectStore(PROJECTS_STORE).delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function serializeBlocksForDB() {
+      return state.blocks.map(b => ({
+        id: b.id,
+        label: b.label,
+        sourcePage: b.sourcePage,
+        origXStart: b.origXStart,
+        origXEnd: b.origXEnd,
+        origYStart: b.origYStart,
+        origYEnd: b.origYEnd,
+        yStart: b.yStart,
+        yEnd: b.yEnd,
+        trimTop: b.trimTop || 0,
+        trimBottom: b.trimBottom || 0,
+        scale: b.scale || 100,
+        extraSpace: b.extraSpace || 0,
+        pageBreakAfter: !!b.pageBreakAfter,
+        hidden: !!b.hidden,
+        isHeader: !!b.isHeader,
+        isFooter: !!b.isFooter,
+        alignOverride: b.alignOverride || null,
+        frameMode: b.frameMode || null,
+        frameColorOverride: b.frameColorOverride || null,
+        frameStyleOverride: b.frameStyleOverride || null,
+        frameRadiusOverride: typeof b.frameRadiusOverride === 'number' ? b.frameRadiusOverride : null,
+        frameWidthOverride: typeof b.frameWidthOverride === 'number' ? b.frameWidthOverride : null
+      }));
+    }
+
+    async function refreshProjectBarUI() {
+      const countBadge = document.getElementById('projectCountBadge');
+      try {
+        const list = await dbGetAllProjects();
+        if (countBadge) {
+          countBadge.textContent = String(list.length);
+          countBadge.classList.toggle('hidden', list.length === 0);
+        }
+      } catch (e) {}
+    }
+
+    async function saveCurrentProjectToDB(silent = false) {
+      try {
+        const id = state.activeProjectId || ('proj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+        state.activeProjectId = id;
+        const visCount = state.blocks.filter(b => !b.hidden && !b.isFooter).length;
+        const proj = {
+          id,
+          name: state.activeProjectName || (state.sourceName ? state.sourceName.replace(/\.pdf$/i, '') : 'Yeni Yazılı'),
+          updatedAt: Date.now(),
+          pdfFileName: state.sourceName || '',
+          pdfBytes: state.pdfBytes ? new Uint8Array(state.pdfBytes) : null,
+          pageCount: state.rawPages.length,
+          blockCount: visCount,
+          settings: { ...state.settings },
+          footerMeta: { ...state.footerMeta },
+          footerSourceRect: state.footerSource ? {
+            pageIndex: state.footerSource.pageObj ? state.footerSource.pageObj.pageIndex : 1,
+            yStart: state.footerSource.yStart,
+            yEnd: state.footerSource.yEnd,
+            xStart: state.footerSource.xStart ?? null,
+            xEnd: state.footerSource.xEnd ?? null
+          } : null,
+          blocksData: serializeBlocksForDB()
+        };
+        await dbPutProject(proj);
+        localStorage.setItem('spdf_last_project_id', id);
+        await refreshProjectBarUI();
+        if (!silent) showToast(`"${proj.name}" projesi kaydedildi.`, 'success');
+      } catch (err) {
+        console.error(err);
+        if (!silent) showToast('Proje kaydedilemedi.', 'error');
+      }
+    }
+
+    function scheduleProjectAutoSave() {
+      if (!state.activeProjectId || state.rawPages.length === 0) return;
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => { saveCurrentProjectToDB(true); }, 1000);
+    }
+
+    function applySettingsToInputs() {
+      if (els.keepHeaderToggle) els.keepHeaderToggle.checked = !!state.settings.keepHeader;
+      if (els.cropFooterToggle) els.cropFooterToggle.checked = !!state.settings.cropFooter;
+      if (els.keepFooterNoticeToggle) els.keepFooterNoticeToggle.checked = !!state.settings.keepFooterNotice;
+      if (els.footerNoticeOptionsRow) els.footerNoticeOptionsRow.classList.toggle('hidden', !state.settings.keepFooterNotice);
+      if (els.cleanWatermarkToggle) els.cleanWatermarkToggle.checked = !!state.settings.cleanWatermark;
+      if (els.addWatermarkToggle) els.addWatermarkToggle.checked = !!state.settings.addWatermark;
+      if (els.watermarkTextRow) els.watermarkTextRow.classList.toggle('hidden', !state.settings.addWatermark);
+      if (els.watermarkTextInput) els.watermarkTextInput.value = state.settings.watermarkText || '';
+      if (els.gapThresholdRange) els.gapThresholdRange.value = state.settings.gapThreshold;
+      if (els.gapThresholdVal) els.gapThresholdVal.textContent = `${state.settings.gapThreshold} px`;
+      if (els.blockGapRange) els.blockGapRange.value = state.settings.blockGap;
+      if (els.blockGapVal) els.blockGapVal.textContent = `${state.settings.blockGap} px`;
+      if (els.marginRange) els.marginRange.value = state.settings.margin;
+      if (els.marginVal) els.marginVal.textContent = `${state.settings.margin} px`;
+      if (els.customPagesRow) els.customPagesRow.classList.toggle('hidden', state.settings.targetPages !== 'custom');
+      if (els.customPagesInput) els.customPagesInput.value = state.settings.customPages || 1;
+      syncLayoutPillButtons();
+    }
+
+    async function loadProjectFromDB(proj) {
+      if (!proj) return;
+      state.activeProjectId = proj.id;
+      state.activeProjectName = proj.name || 'Yeni Yazılı';
+      state.selectedBlockId = null;
+      state.selectedBoundaryId = null;
+      state.boundaryUndoStack = [];
+      state.boundaryRedoStack = [];
+      updateBoundaryUndoButtons();
+
+      if (proj.settings) {
+        state.settings = { ...INITIAL_DEFAULT_SETTINGS, ...proj.settings };
+        saveAppSettings();
+      }
+      if (proj.footerMeta) {
+        state.footerMeta = { ...state.footerMeta, ...proj.footerMeta };
+      }
+      applySettingsToInputs();
+
+      if (proj.pdfBytes && proj.pdfBytes.byteLength > 0) {
+        setLoading(true, `"${proj.name}" yükleniyor...`);
+        try {
+          state.pdfBytes = new Uint8Array(proj.pdfBytes);
+          await renderPdfPagesFromBytes(state.pdfBytes, proj.pdfFileName || 'sinav.pdf');
+          state.blocks = (proj.blocksData || []).map(b => {
+            const pObj = state.rawPages.find(p => p.pageIndex === b.sourcePage) || state.rawPages[0];
+            return { ...b, srcCanvas: pObj ? pObj.canvas : null };
+          }).filter(b => b.srcCanvas);
+
+          const footerBlk = state.blocks.find(b => b.isFooter && !b.hidden);
+          if (footerBlk) {
+            syncFooterFromBlock(footerBlk);
+          } else if (proj.footerSourceRect) {
+            const r = proj.footerSourceRect;
+            const pObj = state.rawPages.find(p => p.pageIndex === r.pageIndex) || state.rawPages[0];
+            if (pObj) {
+              state.footerCanvas = buildCleanedFooterCanvas(pObj.canvas, r.yStart, r.yEnd, pObj, r.xStart ?? null, r.xEnd ?? null);
+            }
+          } else if (state.rawPages.length > 0) {
+            state.footerCanvas = extractFooterFromPage(state.rawPages[0]);
+          }
+          recomputeLayoutAndRender();
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        state.pdfBytes = null;
+        state.sourceName = '';
+        state.rawPages = [];
+        state.blocks = [];
+        state.packedPages = [];
+        state.footerCanvas = null;
+        state.footerSource = null;
+        els.fileNameLabel.textContent = 'PDF dosyasını buraya sürükleyin veya tıklayıp seçin';
+        recomputeLayoutAndRender();
+      }
+      localStorage.setItem('spdf_last_project_id', proj.id);
+      await refreshProjectBarUI();
+    }
+
+    async function startNewBlankProject() {
+      const list = await dbGetAllProjects().catch(() => []);
+      const newProj = {
+        id: 'proj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: `Yeni Yazılı ${list.length + 1}`,
+        updatedAt: Date.now(),
+        pdfFileName: '',
+        pdfBytes: null,
+        pageCount: 0,
+        blockCount: 0,
+        settings: { ...INITIAL_DEFAULT_SETTINGS },
+        footerMeta: { ...state.footerMeta, alignOverride: null, frameMode: null, frameColorOverride: null, frameStyleOverride: null, frameRadiusOverride: null, frameWidthOverride: null, scale: 100 },
+        footerSourceRect: null,
+        blocksData: []
+      };
+      await dbPutProject(newProj);
+      await loadProjectFromDB(newProj);
+      showToast(`"${newProj.name}" oluşturuldu. Yukarıdan PDF yükleyebilirsin.`, 'info');
+    }
+
+    async function duplicateProjectInDB(proj) {
+      const copy = {
+        ...proj,
+        id: 'proj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: `${proj.name} (Kopya)`,
+        updatedAt: Date.now(),
+        pdfBytes: proj.pdfBytes ? new Uint8Array(proj.pdfBytes).slice() : null,
+        settings: proj.settings ? { ...proj.settings } : { ...INITIAL_DEFAULT_SETTINGS },
+        footerMeta: proj.footerMeta ? { ...proj.footerMeta } : null,
+        blocksData: (proj.blocksData || []).map(b => ({ ...b }))
+      };
+      await dbPutProject(copy);
+      await renderProjectsModalList();
+      await refreshProjectBarUI();
+      showToast(`"${copy.name}" olarak çoğaltıldı.`, 'success');
+    }
+
+    let renameTargetProjectId = null;
+    const renameProjectModal = document.getElementById('renameProjectModal');
+    const renameProjectInput = document.getElementById('renameProjectInput');
+
+    function openRenameProjectModal(proj) {
+      renameTargetProjectId = proj.id;
+      renameProjectInput.value = proj.name || '';
+      renameProjectModal.classList.remove('hidden');
+      setTimeout(() => renameProjectInput.focus(), 50);
+    }
+
+    document.getElementById('closeRenameModalBtn').addEventListener('click', () => renameProjectModal.classList.add('hidden'));
+    document.getElementById('cancelRenameBtn').addEventListener('click', () => renameProjectModal.classList.add('hidden'));
+    renameProjectModal.addEventListener('click', (e) => { if (e.target === renameProjectModal) renameProjectModal.classList.add('hidden'); });
+    document.getElementById('confirmRenameBtn').addEventListener('click', async () => {
+      const newName = renameProjectInput.value.trim();
+      if (!newName || !renameTargetProjectId) return;
+      const list = await dbGetAllProjects();
+      const target = list.find(p => p.id === renameTargetProjectId);
+      if (target) {
+        target.name = newName;
+        target.updatedAt = Date.now();
+        await dbPutProject(target);
+        if (state.activeProjectId === target.id) {
+          state.activeProjectName = newName;
+          await refreshProjectBarUI();
+        }
+        await renderProjectsModalList();
+        showToast('Proje adı güncellendi.', 'success');
+      }
+      renameProjectModal.classList.add('hidden');
+    });
+
+    async function renderProjectsModalList() {
+      const container = document.getElementById('projectsListContainer');
+      if (!container) return;
+      const list = await dbGetAllProjects();
+      container.innerHTML = '';
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Henüz kayıtlı proje yok. PDF yüklediğinizde otomatik olarak kaydedilir veya yukarıdan <b>Yeni Proje</b> oluşturabilirsiniz.</div>`;
+        return;
+      }
+      list.forEach(proj => {
+        const isActive = proj.id === state.activeProjectId;
+        const card = document.createElement('div');
+        card.className = `rounded-xl border p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${isActive ? 'border-blue-500 bg-blue-50/40' : 'border-slate-200 bg-slate-50/60'}`;
+        const dateStr = proj.updatedAt ? new Date(proj.updatedAt).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+        const metaTxt = `${proj.pdfFileName || 'PDF yok'} • ${proj.pageCount || 0} sayfa • ${proj.blockCount || 0} soru • ${dateStr}`;
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+        info.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-800 truncate">${proj.name}</span>
+            ${isActive ? '<span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-semibold shrink-0">Aktif</span>' : ''}
+          </div>
+          <p class="text-[11px] text-slate-500 truncate mt-0.5">${metaTxt}</p>`;
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1.5 shrink-0 flex-wrap';
+
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = `px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${isActive ? 'bg-blue-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-blue-50'}`;
+        openBtn.textContent = isActive ? 'Açık' : 'Aç';
+        openBtn.addEventListener('click', async () => {
+          document.getElementById('projectsModal').classList.add('hidden');
+          if (!isActive) {
+            await loadProjectFromDB(proj);
+            showToast(`"${proj.name}" açıldı.`, 'success');
+          }
+        });
+
+        const dupBtn = document.createElement('button');
+        dupBtn.type = 'button';
+        dupBtn.className = 'px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 text-[11px] font-semibold transition';
+        dupBtn.textContent = 'Çoğalt';
+        dupBtn.addEventListener('click', () => duplicateProjectInDB(proj));
+
+        const renBtn = document.createElement('button');
+        renBtn.type = 'button';
+        renBtn.className = 'px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-[11px] font-semibold transition';
+        renBtn.textContent = 'Ad';
+        renBtn.title = 'Yeniden Adlandır';
+        renBtn.addEventListener('click', () => openRenameProjectModal(proj));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 hover:bg-red-100 text-[11px] font-semibold transition';
+        delBtn.textContent = 'Sil';
+        delBtn.addEventListener('click', () => {
+          openConfirmModal({
+            title: 'Projeyi Sil',
+            message: `"${proj.name}" projesini kalıcı olarak silmek istediğinize emin misiniz?`,
+            confirmText: 'Evet, Sil',
+            onConfirm: async () => {
+              await dbDeleteProject(proj.id);
+              if (state.activeProjectId === proj.id) {
+                state.activeProjectId = null;
+                state.activeProjectName = 'Yeni Yazılı';
+              }
+              await renderProjectsModalList();
+              await refreshProjectBarUI();
+              showToast('Proje silindi.', 'info');
+            }
+          });
+        });
+
+        actions.appendChild(openBtn);
+        actions.appendChild(dupBtn);
+        actions.appendChild(renBtn);
+        actions.appendChild(delBtn);
+        card.appendChild(info);
+        card.appendChild(actions);
+        container.appendChild(card);
+      });
+    }
+
+    const projectsModal = document.getElementById('projectsModal');
+    document.getElementById('openProjectsModalBtn').addEventListener('click', async () => {
+      if (state.activeProjectId) await saveCurrentProjectToDB(true);
+      await renderProjectsModalList();
+      projectsModal.classList.remove('hidden');
+    });
+    document.getElementById('closeProjectsModalBtn').addEventListener('click', () => projectsModal.classList.add('hidden'));
+    projectsModal.addEventListener('click', (e) => { if (e.target === projectsModal) projectsModal.classList.add('hidden'); });
+
+    document.getElementById('modalNewProjectBtn').addEventListener('click', async () => {
+      projectsModal.classList.add('hidden');
+      await startNewBlankProject();
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const lastId = localStorage.getItem('spdf_last_project_id');
+        const list = await dbGetAllProjects();
+        if (lastId) {
+          const found = list.find(p => p.id === lastId);
+          if (found) {
+            await loadProjectFromDB(found);
+            return;
+          }
+        }
+        await refreshProjectBarUI();
+      } catch (e) {
+        await refreshProjectBarUI();
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       initPWAIconAndManifest();
