@@ -586,7 +586,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
             <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">PDF Düzenleyici</h1>
-            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v5.8</span>
+            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v5.9</span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block">Boşlukları temizle, hedef sayfa sayısına sığdır</p>
         </div>
@@ -754,16 +754,26 @@
             </div>
 
             <div>
-              <span class="block text-xs font-medium text-slate-700 mb-1.5">Sütun Düzeni</span>
+              <span class="block text-xs font-medium text-slate-700 mb-1.5">Sayfa Yönü</span>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-col-count="1" class="col-count-btn py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="align-justify" class="w-3.5 h-3.5"></i>
-                  <span>Tek Sütun</span>
+                <button type="button" data-orientation="portrait" class="orientation-btn py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="file" class="w-3.5 h-3.5"></i>
+                  <span>Dikey A4</span>
                 </button>
-                <button type="button" data-col-count="2" class="col-count-btn py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
-                  <i data-lucide="columns-2" class="w-3.5 h-3.5"></i>
-                  <span>Çift Sütun</span>
+                <button type="button" data-orientation="landscape" class="orientation-btn py-2 px-3 rounded-xl border border-slate-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                  <i data-lucide="rectangle-horizontal" class="w-3.5 h-3.5"></i>
+                  <span>Yatay A4</span>
                 </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-slate-700 mb-1.5">Sütun Düzeni</span>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button type="button" data-col-count="1" class="col-count-btn py-2 px-1.5 rounded-xl border border-slate-200 text-xs font-semibold transition text-center whitespace-nowrap">1 Sütun</button>
+                <button type="button" data-col-count="2" class="col-count-btn py-2 px-1.5 rounded-xl border border-slate-200 text-xs font-semibold transition text-center whitespace-nowrap">2 Sütun</button>
+                <button type="button" data-col-count="3" class="col-count-btn py-2 px-1.5 rounded-xl border border-slate-200 text-xs font-semibold transition text-center whitespace-nowrap">3 Sütun</button>
+                <button type="button" data-col-count="4" class="col-count-btn py-2 px-1.5 rounded-xl border border-slate-200 text-xs font-semibold transition text-center whitespace-nowrap">4 Sütun</button>
               </div>
             </div>
           </div>
@@ -1628,6 +1638,18 @@
 
     const A4_WIDTH = 595;
     const A4_HEIGHT = 842;
+    function getPageWidth() {
+      return state.settings.pageOrientation === 'landscape' ? A4_HEIGHT : A4_WIDTH;
+    }
+    function getPageHeight() {
+      return state.settings.pageOrientation === 'landscape' ? A4_WIDTH : A4_HEIGHT;
+    }
+    function getColGap(columns) {
+      if (columns <= 1) return 0;
+      if (columns === 2) return 16;
+      if (columns === 3) return 12;
+      return 10;
+    }
 
     const state = {
       sourceName: 'Örnek MEB 7. Sınıf Fen Sınavı (4 Sayfa)',
@@ -1662,6 +1684,7 @@
       settings: {
         targetPages: 'auto',
         customPages: 2,
+        pageOrientation: 'portrait',
         columns: 1,
         keepHeader: true,
         cropFooter: false,
@@ -1846,6 +1869,12 @@
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('border-blue-600', active);
       });
+      document.querySelectorAll('.orientation-btn').forEach(btn => {
+        const active = btn.getAttribute('data-orientation') === (state.settings.pageOrientation || 'portrait');
+        btn.classList.toggle('bg-blue-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-blue-600', active);
+      });
       document.querySelectorAll('.col-count-btn').forEach(btn => {
         const active = parseInt(btn.getAttribute('data-col-count'), 10) === state.settings.columns;
         btn.classList.toggle('bg-blue-600', active);
@@ -1995,9 +2024,10 @@
 
     function getFooterLayoutMetrics(margin) {
       if (!state.settings.keepFooterNotice || !state.footerCanvas) return null;
-      const maxFW = A4_WIDTH - margin * 2;
+      const pageW = getPageWidth();
+      const maxFW = pageW - margin * 2;
       const srcW = (state.footerSource && state.footerSource.srcCanvas) ? state.footerSource.srcCanvas.width : state.footerCanvas.width;
-      const naturalRatioW = srcW > 0 ? Math.min(maxFW, (state.footerCanvas.width / srcW) * A4_WIDTH) : maxFW;
+      const naturalRatioW = srcW > 0 ? Math.min(maxFW, (state.footerCanvas.width / srcW) * pageW) : maxFW;
       const fScale = ((state.footerMeta && state.footerMeta.scale) || 100) / 100;
       const fW = Math.min(maxFW, naturalRatioW * fScale);
       const fH = fW * (state.footerCanvas.height / Math.max(1, state.footerCanvas.width));
@@ -3292,8 +3322,10 @@
 
     function packBlocks(visibleBlocks, globalScale) {
       const { columns, blockGap, margin } = state.settings;
-      const colGap = columns === 2 ? 16 : 0;
-      const usableW = A4_WIDTH - margin * 2 - colGap * (columns - 1);
+      const pageW = getPageWidth();
+      const pageH = getPageHeight();
+      const colGap = getColGap(columns);
+      const usableW = pageW - margin * 2 - colGap * (columns - 1);
       const colW = usableW / columns;
       let footerReserve = 0;
       const fMet = getFooterLayoutMetrics(margin);
@@ -3302,7 +3334,7 @@
         const minGap = Math.max(12, blockGap);
         footerReserve = Math.max(0, (fMet.fBottom + fMet.fH + fFrameExtra + minGap) - margin);
       }
-      const usableH = A4_HEIGHT - margin * 2 - footerReserve;
+      const usableH = pageH - margin * 2 - footerReserve;
 
       const pages = [];
       let currentPage = { columns: Array.from({ length: columns }, () => []), colHeights: new Array(columns).fill(0) };
@@ -3435,7 +3467,9 @@
       const prevLeft = pScrollEl ? pScrollEl.scrollLeft : 0;
       els.previewPagesContainer.innerHTML = '';
       const { columns, blockGap, margin } = state.settings;
-      const colGap = columns === 2 ? 16 : 0;
+      const pageW = getPageWidth();
+      const pageH = getPageHeight();
+      const colGap = getColGap(columns);
       const zoom = state.previewZoom;
 
       let autoQNum = 1;
@@ -3450,8 +3484,8 @@
 
         const a4El = document.createElement('div');
         a4El.className = 'a4-page';
-        a4El.style.width = `${A4_WIDTH * zoom}px`;
-        a4El.style.height = `${A4_HEIGHT * zoom}px`;
+        a4El.style.width = `${pageW * zoom}px`;
+        a4El.style.height = `${pageH * zoom}px`;
         a4El.style.padding = `${margin * zoom}px`;
         const hdrH = (pIdx === 0) ? getExamHeaderHeight() : 0;
         a4El.style.display = 'grid';
@@ -3461,14 +3495,14 @@
         a4El.style.paddingTop = `${(margin + hdrH) * zoom}px`;
 
         if (pIdx === 0 && hdrH > 0) {
-          const hdrCanv = buildExamHeaderCanvas(A4_WIDTH - margin * 2, 2);
+          const hdrCanv = buildExamHeaderCanvas(pageW - margin * 2, 2);
           if (hdrCanv) {
             const hdrImg = document.createElement('img');
             hdrImg.src = hdrCanv.toDataURL('image/png');
             hdrImg.style.position = 'absolute';
             hdrImg.style.left = `${margin * zoom}px`;
             hdrImg.style.top = `${margin * zoom}px`;
-            hdrImg.style.width = `${(A4_WIDTH - margin * 2) * zoom}px`;
+            hdrImg.style.width = `${(pageW - margin * 2) * zoom}px`;
             hdrImg.style.height = `${hdrH * zoom}px`;
             hdrImg.style.pointerEvents = 'none';
             a4El.appendChild(hdrImg);
@@ -3696,7 +3730,7 @@
     function getFitZoom() {
       const scrollEl = document.getElementById('previewScrollArea');
       const availW = (scrollEl ? scrollEl.clientWidth : window.innerWidth) - 32;
-      return Math.min(1.0, Math.max(0.35, +(availW / A4_WIDTH).toFixed(2)));
+      return Math.min(1.0, Math.max(0.35, +(availW / getPageWidth()).toFixed(2)));
     }
 
     function openPreviewWindow() {
@@ -3823,30 +3857,32 @@
           embeddedFooterImg = await pdfDoc.embedPng(fBytes);
         }
         const { columns, blockGap, margin } = state.settings;
-        const colGap = columns === 2 ? 16 : 0;
-        const colW = (A4_WIDTH - margin * 2 - colGap * (columns - 1)) / columns;
+        const pageW = getPageWidth();
+        const pageH = getPageHeight();
+        const colGap = getColGap(columns);
+        const colW = (pageW - margin * 2 - colGap * (columns - 1)) / columns;
 
         for (let pIdx = 0; pIdx < state.packedPages.length; pIdx++) {
           const page = state.packedPages[pIdx];
-          const pdfPage = pdfDoc.addPage([A4_WIDTH, A4_HEIGHT]);
+          const pdfPage = pdfDoc.addPage([pageW, pageH]);
 
           const pdfHdrH = (pIdx === 0) ? getExamHeaderHeight() : 0;
           if (pIdx === 0 && pdfHdrH > 0) {
-            const hdrCanv = buildExamHeaderCanvas(A4_WIDTH - margin * 2, 2);
+            const hdrCanv = buildExamHeaderCanvas(pageW - margin * 2, 2);
             if (hdrCanv) {
               const hdrPngBytes = await (await fetch(hdrCanv.toDataURL('image/png'))).arrayBuffer();
               const embeddedHdr = await pdfDoc.embedPng(hdrPngBytes);
               pdfPage.drawImage(embeddedHdr, {
                 x: margin,
-                y: A4_HEIGHT - margin - pdfHdrH,
-                width: A4_WIDTH - margin * 2,
+                y: pageH - margin - pdfHdrH,
+                width: pageW - margin * 2,
                 height: pdfHdrH
               });
             }
           }
           for (let cIdx = 0; cIdx < page.columns.length; cIdx++) {
             const xOffset = margin + cIdx * (colW + colGap);
-            let yCursor = A4_HEIGHT - margin - pdfHdrH;
+            let yCursor = pageH - margin - pdfHdrH;
 
             for (const item of page.columns[cIdx]) {
               const blockCanvas = renderBlockToCanvas(item.block);
@@ -3949,8 +3985,8 @@
             const wmTxt = state.settings.watermarkText.trim();
             const wmScale = 2;
             const wmCanv = document.createElement('canvas');
-            wmCanv.width = Math.round(A4_WIDTH * wmScale);
-            wmCanv.height = Math.round(A4_HEIGHT * wmScale);
+            wmCanv.width = Math.round(pageW * wmScale);
+            wmCanv.height = Math.round(pageH * wmScale);
             const wctx = wmCanv.getContext('2d');
             const wmLayout = state.settings.watermarkLayout || 'tiled';
             const wmWeight = (state.settings.watermarkWeight || 'bold') === 'bold' ? '700' : '400';
@@ -3982,11 +4018,11 @@
             });
             const wmPngBytes = await (await fetch(wmCanv.toDataURL('image/png'))).arrayBuffer();
             const embeddedWm = await pdfDoc.embedPng(wmPngBytes);
-            pdfPage.drawImage(embeddedWm, { x: 0, y: 0, width: A4_WIDTH, height: A4_HEIGHT });
+            pdfPage.drawImage(embeddedWm, { x: 0, y: 0, width: pageW, height: pageH });
           }
           if (embeddedFooterImg) {
             const fMet = getFooterLayoutMetrics(margin);
-            const fW = fMet ? fMet.fW : (A4_WIDTH - margin * 2);
+            const fW = fMet ? fMet.fW : (pageW - margin * 2);
             const fH = fMet ? fMet.fH : (fW * (state.footerCanvas.height / state.footerCanvas.width));
             const fX = fMet ? fMet.fLeft : margin;
             const fY = fMet ? fMet.fBottom : Math.max(8, margin * 0.45);
@@ -4029,9 +4065,9 @@
             if (fPos !== 'none') {
               const pageStr = `Sayfa ${pIdx + 1} / ${state.packedPages.length}`;
               const textW = helveticaFont.widthOfTextAtSize(pageStr, 8.5);
-              let textX = A4_WIDTH - margin - textW;
+              let textX = pageW - margin - textW;
               if (fPos === 'left') textX = margin;
-              else if (fPos === 'center') textX = (A4_WIDTH - textW) / 2;
+              else if (fPos === 'center') textX = (pageW - textW) / 2;
               pdfPage.drawText(pageStr, {
                 x: textX,
                 y: fY + Math.max(1, (fH - 8.5) / 2),
@@ -4661,6 +4697,19 @@
       els.customPagesInput.value = state.settings.customPages;
       saveAppSettings();
       recomputeLayoutAndRender();
+    });
+
+    document.querySelectorAll('.orientation-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.settings.pageOrientation = btn.getAttribute('data-orientation') || 'portrait';
+        saveAppSettings();
+        syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) {
+          state.previewZoom = getFitZoom();
+          els.zoomLabel.textContent = `${Math.round(state.previewZoom * 100)}%`;
+        }
+        recomputeLayoutAndRender();
+      });
     });
 
     document.querySelectorAll('.col-count-btn').forEach(btn => {
