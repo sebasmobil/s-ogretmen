@@ -491,7 +491,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
             <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">PDF Düzenleyici</h1>
-            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v2.6</span>
+            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v2.8</span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block">Boşlukları temizle, hedef sayfa sayısına sığdır</p>
         </div>
@@ -504,11 +504,12 @@
       </button>
 
       <!-- Theme & Font Popover -->
-      <div id="themePopover" class="hidden fixed left-3 right-3 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-12 sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-xl p-4 z-50 space-y-4">
+      <div id="themeModalOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-4 pt-16 sm:pt-4 no-print" style="touch-action:none;">
+      <div id="themePopover" class="w-full max-w-sm bg-white border border-slate-200 rounded-2xl shadow-2xl p-4 space-y-4 max-h-[82vh] overflow-y-auto overscroll-contain" style="-webkit-overflow-scrolling:touch; touch-action:pan-y;">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tema</span>
-          <button id="closeThemePopoverBtn" type="button" class="p-1 rounded hover:bg-slate-100 text-slate-500">
-            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          <button id="closeThemePopoverBtn" type="button" aria-label="Kapat" class="w-8 h-8 inline-flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 transition">
+            <i data-lucide="x" class="w-4 h-4 stroke-[2.5]"></i>
           </button>
         </div>
 
@@ -560,6 +561,7 @@
             </div>
           </div>
         </div>
+      </div>
       </div>
 
     </div>
@@ -1233,6 +1235,7 @@
       deselectBlockBtn: document.getElementById('deselectBlockBtn'),
       toastContainer: document.getElementById('toastContainer'),
       themeBtn: document.getElementById('themeBtn'),
+      themeModalOverlay: document.getElementById('themeModalOverlay'),
       themePopover: document.getElementById('themePopover'),
       closeThemePopoverBtn: document.getElementById('closeThemePopoverBtn'),
       huePickerBox: document.getElementById('huePickerBox'),
@@ -3806,18 +3809,59 @@
       });
     }
 
+    // Global Background Scroll Lock when any modal is active (locks body on iOS & desktop)
+    let lockedScrollY = 0;
+    let isBodyScrollLocked = false;
+    const modalLockTargets = [
+      els.themeModalOverlay,
+      els.previewModal,
+      els.boundaryEditorModal,
+      document.getElementById('resetConfirmModal')
+    ].filter(Boolean);
+
+    function syncBodyScrollLock() {
+      const anyOpen = modalLockTargets.some(el => !el.classList.contains('hidden'));
+      if (anyOpen && !isBodyScrollLocked) {
+        lockedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${lockedScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        isBodyScrollLocked = true;
+      } else if (!anyOpen && isBodyScrollLocked) {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        window.scrollTo(0, lockedScrollY);
+        isBodyScrollLocked = false;
+      }
+    }
+
+    const modalLockObserver = new MutationObserver(syncBodyScrollLock);
+    modalLockTargets.forEach(el => modalLockObserver.observe(el, { attributes: true, attributeFilter: ['class'] }));
+
     els.themeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      els.themePopover.classList.toggle('hidden');
+      els.themeModalOverlay.classList.toggle('hidden');
+      syncBodyScrollLock();
     });
 
     els.closeThemePopoverBtn.addEventListener('click', () => {
-      els.themePopover.classList.add('hidden');
+      els.themeModalOverlay.classList.add('hidden');
+      syncBodyScrollLock();
     });
 
-    document.addEventListener('click', (e) => {
-      if (!els.themePopover.contains(e.target) && !els.themeBtn.contains(e.target)) {
-        els.themePopover.classList.add('hidden');
+    els.themeModalOverlay.addEventListener('click', (e) => {
+      if (e.target === els.themeModalOverlay) {
+        els.themeModalOverlay.classList.add('hidden');
+        syncBodyScrollLock();
       }
     });
 
