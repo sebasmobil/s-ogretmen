@@ -586,7 +586,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
             <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">PDF Düzenleyici</h1>
-            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v5.6</span>
+            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v5.8</span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block">Boşlukları temizle, hedef sayfa sayısına sığdır</p>
         </div>
@@ -889,12 +889,12 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[11px] font-medium text-slate-600 mr-1">Renk:</span>
-            <button type="button" data-wm-color="#94a3b8" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#94a3b8" title="Açık Gri"></button>
-            <button type="button" data-wm-color="#334155" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#334155" title="Koyu Gri"></button>
-            <button type="button" data-wm-color="#2563eb" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#2563eb" title="Mavi"></button>
-            <button type="button" data-wm-color="#dc2626" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#dc2626" title="Kırmızı"></button>
-            <button type="button" data-wm-color="#059669" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#059669" title="Yeşil"></button>
-            <button type="button" data-wm-color="#7c3aed" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#7c3aed" title="Mor"></button>
+            <button type="button" data-wm-color="#94a3b8" class="wm-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#94a3b8" title="Açık Gri"></button>
+            <button type="button" data-wm-color="#334155" class="wm-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#334155" title="Koyu Gri"></button>
+            <button type="button" data-wm-color="#2563eb" class="wm-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#2563eb" title="Mavi"></button>
+            <button type="button" data-wm-color="#dc2626" class="wm-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#dc2626" title="Kırmızı"></button>
+            <button type="button" data-wm-color="#059669" class="wm-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#059669" title="Yeşil"></button>
+            <button type="button" data-wm-color="#7c3aed" class="wm-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#7c3aed" title="Mor"></button>
             <input id="watermarkColorInput" type="color" value="#94a3b8" class="w-7 h-7 p-0 border border-slate-300 rounded cursor-pointer bg-transparent" title="Özel Renk" />
           </div>
 
@@ -3509,7 +3509,10 @@
             if (frame.enabled) {
               const pad = Math.max(4, Math.ceil(frame.width) + 2);
               const innerScale = Math.max(0.5, Math.min((item.drawW - pad * 2) / item.drawW, (item.drawH - pad * 2) / item.drawH));
-              frameBox.style.border = `${Math.max(1, frame.width * zoom)}px ${frame.style || 'solid'} ${frame.color}`;
+              const bPx = Math.max(1.25, +(frame.width * zoom).toFixed(2));
+              frameBox.style.borderWidth = `${bPx}px`;
+              frameBox.style.borderStyle = frame.style || 'solid';
+              frameBox.style.borderColor = frame.color || '#1e293b';
               frameBox.style.borderRadius = `${frame.radius * zoom}px`;
               blockCanvas.style.width = `${item.drawW * innerScale * zoom}px`;
               blockCanvas.style.height = `${item.drawH * innerScale * zoom}px`;
@@ -3680,6 +3683,14 @@
         pScrollEl.scrollTop = prevTop;
         pScrollEl.scrollLeft = prevLeft;
       }
+      // Force WebKit/iOS Safari layer repaint so newly toggled frames/outlines appear immediately without zooming
+      void els.previewPagesContainer.offsetHeight;
+      els.previewPagesContainer.style.transform = 'translateZ(0)';
+      requestAnimationFrame(() => {
+        if (els.previewPagesContainer) {
+          els.previewPagesContainer.style.transform = '';
+        }
+      });
     }
 
     function getFitZoom() {
@@ -3748,8 +3759,9 @@
       if (els.blkFrameColorInput) {
         els.blkFrameColorInput.value = activeBlkColor;
       }
-      document.querySelectorAll('.blk-color-swatch').forEach(sw => {
-        const active = sw.getAttribute('data-blk-color').toLowerCase() === activeBlkColor;
+      document.querySelectorAll('#blkFrameCustomRow .blk-color-swatch').forEach(sw => {
+        const c = (sw.getAttribute('data-blk-color') || '').toLowerCase();
+        const active = !!c && c === activeBlkColor;
         sw.classList.toggle('ring-2', active);
         sw.classList.toggle('ring-offset-1', active);
         sw.classList.toggle('ring-blue-600', active);
@@ -4776,6 +4788,9 @@
         }
         updateInspectorBar();
         renderPreviewPages();
+        requestAnimationFrame(() => {
+          if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+        });
         scheduleProjectAutoSave();
       });
     });
@@ -4792,12 +4807,13 @@
       });
     });
 
-    document.querySelectorAll('.blk-color-swatch').forEach(sw => {
+    document.querySelectorAll('#blkFrameCustomRow .blk-color-swatch').forEach(sw => {
       sw.addEventListener('click', () => {
         const blk = getSelectedBlock();
-        if (!blk) return;
+        const col = sw.getAttribute('data-blk-color');
+        if (!blk || !col) return;
         blk.frameMode = 'on';
-        blk.frameColorOverride = sw.getAttribute('data-blk-color');
+        blk.frameColorOverride = col;
         updateInspectorBar();
         renderPreviewPages();
         scheduleProjectAutoSave();
