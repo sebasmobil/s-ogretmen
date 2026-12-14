@@ -102,6 +102,75 @@
     html[data-theme="dark"] #dropZone,
     html[data-theme="dark"] #previewModalHeader,
     html[data-theme="dark"] #boundaryEditorHeader,
+    /* Mini Editör Explicit Light/Dark/Hue Theme Rules */
+    #blockEditorModal button.be-tool-btn,
+    #blockEditorModal button.be-prop-btn {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+    #blockEditorModal button.be-tool-btn:hover,
+    #blockEditorModal button.be-prop-btn:hover {
+      background-color: #f1f5f9;
+    }
+    #blockEditorModal button.be-active,
+    html[data-theme="dark"] #blockEditorModal button.be-active,
+    html[data-hue="on"] #blockEditorModal button.be-active {
+      background-color: #4f46e5 !important;
+      border-color: #4f46e5 !important;
+      color: #ffffff !important;
+    }
+    #blockEditorModal #beSaveCloseBtn,
+    #blockEditorModal #beEditTextInlineBtn,
+    #blockEditorModal #beEditTableCellsBtn,
+    #blockEditorModal #beDoneTableBtn {
+      background-color: #4f46e5 !important;
+      border-color: #4f46e5 !important;
+      color: #ffffff !important;
+    }
+    #blockEditorModal #beDeleteBtn {
+      background-color: #fef2f2 !important;
+      border-color: #fecaca !important;
+      color: #b91c1c !important;
+    }
+    html[data-theme="dark"] #blockEditorModal #beDeleteBtn {
+      background-color: rgba(239, 68, 68, 0.22) !important;
+      border-color: rgba(248, 113, 113, 0.5) !important;
+      color: #fecaca !important;
+    }
+    html[data-theme="dark"] #blockEditorModal > div,
+    html[data-hue="on"] #blockEditorModal > div {
+      background-color: var(--bg-card) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-col) !important;
+    }
+    html[data-theme="dark"] #blockEditorHeader,
+    html[data-theme="dark"] #blockEditorToolbar,
+    html[data-theme="dark"] #blockEditorPropBar,
+    html[data-hue="on"] #blockEditorHeader,
+    html[data-hue="on"] #blockEditorToolbar,
+    html[data-hue="on"] #blockEditorPropBar {
+      background-color: var(--bg-muted) !important;
+      border-color: var(--border-col) !important;
+      color: var(--text-main) !important;
+    }
+    html[data-theme="dark"] #blockEditorModal button.be-tool-btn:not(.be-active),
+    html[data-theme="dark"] #blockEditorModal button.be-prop-btn:not(.be-active) {
+      background-color: var(--bg-card) !important;
+      border-color: var(--border-col) !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] #blockEditorStageWrap {
+      background-color: #0b1120 !important;
+    }
+    #beCanvasContainer {
+      background-color: #ffffff !important;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      input[type="text"], input[type="number"], textarea, select, [contenteditable="true"] {
+        font-size: 16px !important;
+      }
+    }
     html[data-theme="dark"] #resetConfirmModal > div,
     html[data-hue="on"] #resetConfirmModal > div,
     html[data-theme="dark"] #projectsModal > div,
@@ -177,7 +246,7 @@
       border-color: var(--border-col) !important;
       color: var(--text-main) !important;
     }
-    html[data-theme="dark"] #blockInspectorBar button:not(.bg-blue-600):not(.bg-red-50):not(.blk-color-swatch),
+    html[data-theme="dark"] #blockInspectorBar button:not(.bg-blue-600):not(.bg-indigo-600):not(.bg-red-50):not(.blk-color-swatch),
     html[data-theme="dark"] #boundaryActionBar button:not(.bg-emerald-600):not(.bg-red-50),
     html[data-theme="dark"] #previewModalHeader button:not(.bg-blue-600),
     html[data-theme="dark"] #boundaryEditorHeader button:not(.bg-emerald-600),
@@ -187,7 +256,7 @@
       border-color: rgba(255, 255, 255, 0.24) !important;
       color: #f8fafc !important;
     }
-    html[data-theme="dark"] #blockInspectorBar button:not(.bg-blue-600):not(.bg-red-50):not(.blk-color-swatch):hover,
+    html[data-theme="dark"] #blockInspectorBar button:not(.bg-blue-600):not(.bg-indigo-600):not(.bg-red-50):not(.blk-color-swatch):hover,
     html[data-theme="dark"] #boundaryActionBar button:not(.bg-emerald-600):not(.bg-red-50):hover,
     html[data-theme="dark"] #previewModalHeader button:not(.bg-blue-600):hover,
     html[data-theme="dark"] #boundaryEditorHeader button:not(.bg-emerald-600):hover,
@@ -513,7 +582,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
             <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">PDF Düzenleyici</h1>
-            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v4.0</span>
+            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v5.4</span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block">Boşlukları temizle, hedef sayfa sayısına sığdır</p>
         </div>
@@ -1031,6 +1100,10 @@
           <button id="moveDownBtn" type="button" class="p-1.5 rounded-lg bg-white border border-slate-300 shadow-sm hover:bg-blue-100 text-slate-700" title="Aşağı Taşı">
             <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
           </button>
+          <button id="openBlockEditorBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm inline-flex items-center gap-1 transition" title="Metin, şekil, fırça ve tablo ekle">
+            <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+            <span>Mini Editör</span>
+          </button>
           <button id="toggleInspectorExpandBtn" type="button" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold shadow-sm inline-flex items-center gap-1 transition">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
             <span>Düzenle</span>
@@ -1207,6 +1280,271 @@
           <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
         </button>
         <button id="bZoomFitBtn" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded-full border border-slate-200 text-emerald-600 hover:bg-emerald-50" title="Sığdır">Sığdır</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Block Editor Modal (Compact Mobile-First Word-like Editor v5.2) -->
+  <div id="blockEditorModal" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-1 sm:p-3 no-print">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-6xl h-[96vh] flex flex-col overflow-hidden relative">
+      <!-- Row 1: Compact Header (Title, Zoom, Undo/Redo, Tamam) -->
+      <div id="blockEditorHeader" class="px-2.5 sm:px-4 py-1.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-1.5 shrink-0">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <div class="w-6 h-6 rounded-md bg-indigo-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+          </div>
+          <h3 id="beTitle" class="text-xs sm:text-sm font-bold text-slate-900 truncate">Mini Editör</h3>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <div class="inline-flex items-center gap-0.5 border border-slate-300 rounded-lg px-0.5 py-0.5 bg-white/80">
+            <button id="beZoomOutBtn" type="button" class="be-prop-btn w-6 h-6 rounded text-xs font-bold" title="Uzaklaştır">-</button>
+            <span id="beZoomLabel" class="text-[10px] font-semibold px-1 w-9 text-center">100%</span>
+            <button id="beZoomInBtn" type="button" class="be-prop-btn w-6 h-6 rounded text-xs font-bold" title="Yakınlaştır">+</button>
+          </div>
+          <button id="beUndoBtn" type="button" class="be-prop-btn w-7 h-7 rounded-lg border inline-flex items-center justify-center disabled:opacity-40" title="Geri Al">
+            <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="beRedoBtn" type="button" class="be-prop-btn w-7 h-7 rounded-lg border inline-flex items-center justify-center disabled:opacity-40" title="İleri Al">
+            <i data-lucide="redo-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="beSaveCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold shadow-sm inline-flex items-center gap-1">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span>Tamam</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Clean Single-Line 3-Column Strip (Seç | Araçlar | Özellikler) -->
+      <div id="blockEditorToolbar" class="px-2.5 py-1.5 border-b border-slate-200 bg-white grid grid-cols-3 gap-1.5 shrink-0">
+        <button type="button" data-be-tool="select" class="be-tool-btn be-active px-2 py-1.5 rounded-lg border text-xs font-semibold inline-flex items-center justify-center gap-1 transition">
+          <i data-lucide="mouse-pointer" class="w-3.5 h-3.5 shrink-0"></i><span>Seç</span>
+        </button>
+        <button id="beToolsMenuBtn" type="button" class="be-prop-btn px-2 py-1.5 rounded-lg border text-xs font-semibold inline-flex items-center justify-center gap-1 transition min-w-0">
+          <i data-lucide="shapes" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
+          <span id="beActiveToolLabel" class="truncate">Araçlar</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70 shrink-0"></i>
+        </button>
+        <button id="bePropsMenuBtn" type="button" class="be-prop-btn px-2 py-1.5 rounded-lg border text-xs font-semibold inline-flex items-center justify-center gap-1 transition">
+          <span id="beQuickColorDot" class="w-3 h-3 rounded-full border border-slate-400 shrink-0" style="background:#0f172a"></span>
+          <span>Özellikler</span>
+          <i data-lucide="sliders-horizontal" class="w-3 h-3 opacity-75 shrink-0"></i>
+        </button>
+      </div>
+
+      <!-- Collapsible Floating Tools Drawer -->
+      <div id="beToolsDropdown" class="hidden px-3 py-2.5 border-b border-slate-200 bg-slate-50 shadow-md z-30 shrink-0 max-h-[44vh] overflow-y-auto space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Araç Seç</span>
+          <button id="beCloseToolsDropdownBtn" type="button" class="text-xs font-semibold text-indigo-600 px-2 py-0.5 rounded hover:bg-indigo-50">Kapat</button>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+          <button type="button" data-be-tool="text" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="type" class="w-3.5 h-3.5"></i><span>Metin Kutusu</span>
+          </button>
+          <button type="button" data-be-tool="brush" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i><span>Fırça</span>
+          </button>
+          <button type="button" data-be-tool="eraser" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="eraser" class="w-3.5 h-3.5"></i><span>Silgi</span>
+          </button>
+          <button type="button" data-be-tool="highlight" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="highlighter" class="w-3.5 h-3.5"></i><span>Fosforlu</span>
+          </button>
+          <button type="button" data-be-tool="whiteout" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="square" class="w-3.5 h-3.5"></i><span>Kapatıcı</span>
+          </button>
+          <button type="button" data-be-tool="cropcopy" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="scissors" class="w-3.5 h-3.5"></i><span>Parça Kopyala</span>
+          </button>
+          <button type="button" data-be-tool="rect" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="square" class="w-3.5 h-3.5"></i><span>Kutu</span>
+          </button>
+          <button type="button" data-be-tool="circle" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="circle" class="w-3.5 h-3.5"></i><span>Daire</span>
+          </button>
+          <button type="button" data-be-tool="triangle" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="triangle" class="w-3.5 h-3.5"></i><span>Üçgen</span>
+          </button>
+          <button type="button" data-be-tool="line" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="minus" class="w-3.5 h-3.5"></i><span>Çizgi</span>
+          </button>
+          <button type="button" data-be-tool="arrow" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i><span>Ok</span>
+          </button>
+          <button type="button" data-be-tool="table" class="be-tool-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="table" class="w-3.5 h-3.5"></i><span>Tablo</span>
+          </button>
+          <button id="beAddImageBtn" type="button" class="be-prop-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i><span>Resim</span>
+          </button>
+          <input id="beImageFileInput" type="file" accept="image/*" class="hidden" />
+          <button id="beToggleTemplatesBtn" type="button" class="be-prop-btn px-2 py-2 rounded-xl border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition col-span-2 sm:col-span-1">
+            <i data-lucide="layout-template" class="w-3.5 h-3.5"></i><span>Şablonlar</span>
+          </button>
+        </div>
+        <!-- Ready Exam Templates Strip -->
+        <div id="beTemplatesBar" class="hidden pt-2 border-t border-slate-200 flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[11px] font-semibold text-indigo-700 mr-1">Hazır Ekle:</span>
+          <button type="button" data-be-tpl="opts4" class="be-prop-btn px-2 py-1 rounded-lg border text-[11px] font-semibold">A–D Şıkları</button>
+          <button type="button" data-be-tpl="opts5" class="be-prop-btn px-2 py-1 rounded-lg border text-[11px] font-semibold">A–E Şıkları</button>
+          <button type="button" data-be-tpl="puan10" class="be-prop-btn px-2 py-1 rounded-lg border text-[11px] font-semibold">(10 Puan)</button>
+          <button type="button" data-be-tpl="dy" class="be-prop-btn px-2 py-1 rounded-lg border text-[11px] font-semibold">(  ) D / Y</button>
+          <button type="button" data-be-tpl="blank" class="be-prop-btn px-2 py-1 rounded-lg border text-[11px] font-semibold">Boşluk ______</button>
+          <button type="button" data-be-tpl="numberline" class="be-prop-btn px-2 py-1 rounded-lg border text-[11px] font-semibold">Sayı Doğrusu</button>
+          <button type="button" data-be-tpl="coordgrid" class="be-prop-btn px-2 py-1 rounded-lg border text-[11px] font-semibold">Koordinat Düzlemi</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Contextual Properties Drawer (Hidden by default -> Canvas gets ~84% screen height!) -->
+      <div id="blockEditorPropBar" class="hidden px-3 py-2 border-b border-slate-200 bg-slate-50 shadow-md z-30 shrink-0 max-h-[42vh] overflow-y-auto space-y-2 text-xs">
+        <div class="flex items-center justify-between pb-1 border-b border-slate-200/70">
+          <span id="bePropsHeaderLabel" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Özellikler</span>
+          <button id="beClosePropsDropdownBtn" type="button" class="text-xs font-semibold text-indigo-600 px-2 py-0.5 rounded hover:bg-indigo-50">Kapat</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Main Color -->
+          <div id="beMainColorGroup" class="flex items-center gap-1">
+            <span class="text-[11px] text-slate-500 mr-0.5">Renk:</span>
+            <button type="button" data-be-color="#ffffff" class="be-color-swatch w-5 h-5 rounded-full border border-slate-400" style="background:#ffffff" title="Beyaz"></button>
+            <button type="button" data-be-color="#0f172a" class="be-color-swatch w-5 h-5 rounded-full border border-slate-300 ring-2 ring-offset-1 ring-indigo-600" style="background:#0f172a" title="Siyah"></button>
+            <button type="button" data-be-color="#dc2626" class="be-color-swatch w-5 h-5 rounded-full border border-slate-300" style="background:#dc2626" title="Kırmızı"></button>
+            <button type="button" data-be-color="#2563eb" class="be-color-swatch w-5 h-5 rounded-full border border-slate-300" style="background:#2563eb" title="Mavi"></button>
+            <button type="button" data-be-color="#059669" class="be-color-swatch w-5 h-5 rounded-full border border-slate-300" style="background:#059669" title="Yeşil"></button>
+            <button type="button" data-be-color="#eab308" class="be-color-swatch w-5 h-5 rounded-full border border-slate-300" style="background:#eab308" title="Sarı"></button>
+            <input id="beColorInput" type="color" value="#0f172a" class="w-6 h-6 p-0 border border-slate-300 rounded cursor-pointer bg-transparent" title="Özel Renk" />
+            <button id="beEyedropperBtn" type="button" class="be-prop-btn px-2 h-6 rounded border text-[11px] font-semibold inline-flex items-center gap-1" title="Resimden renk al (Damlalık)">
+              <i data-lucide="pipette" class="w-3 h-3"></i><span>Renk Al</span>
+            </button>
+          </div>
+
+          <!-- Size / Thickness -->
+          <div id="beSizeGroup" class="flex items-center gap-1 border-l border-slate-200 pl-2">
+            <span id="beSizeLabel" class="text-[11px] text-slate-500">Boyut:</span>
+            <button id="beSizeMinusBtn" type="button" class="be-prop-btn w-6 h-6 rounded border font-bold">-</button>
+            <input id="beSizeRange" type="range" min="2" max="60" value="18" class="w-16 sm:w-20 accent-indigo-600" />
+            <span id="beSizeVal" class="w-9 text-center font-semibold text-[11px]">18px</span>
+            <button id="beSizePlusBtn" type="button" class="be-prop-btn w-6 h-6 rounded border font-bold">+</button>
+          </div>
+
+          <!-- Universal Opacity -->
+          <div id="beGlobalOpacityGroup" class="flex items-center gap-1 border-l border-slate-200 pl-2">
+            <span class="text-[11px] text-slate-500">Şeffaflık:</span>
+            <input id="beGlobalOpacityInput" type="range" min="10" max="100" step="5" value="100" class="w-16 accent-indigo-600" title="Genel Öğe Şeffaflığı" />
+            <span id="beGlobalOpacityVal" class="text-[10px] font-semibold w-8">100%</span>
+          </div>
+        </div>
+
+        <!-- Text formatting controls -->
+        <div id="beTextControls" class="hidden flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/70">
+          <button id="beBoldBtn" type="button" class="be-prop-btn w-7 h-7 rounded border font-bold" title="Kalın">K</button>
+          <button id="beItalicBtn" type="button" class="be-prop-btn w-7 h-7 rounded border italic font-serif" title="İtalik">İ</button>
+          <button id="beUnderlineBtn" type="button" class="be-prop-btn w-7 h-7 rounded border underline font-semibold" title="Altı Çizili">A</button>
+          <button id="beSupBtn" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold" title="Üst Simge">x²</button>
+          <button id="beSubBtn" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold" title="Alt Simge">x₂</button>
+          <button id="beMarkBtn" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold" style="background:#fef08a;color:#0f172a;" title="Kelime Vurgula">Vurgu</button>
+          <button id="beFontFamilyBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Font: Sans</button>
+          <button id="beLineHeightBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Satır: 1.3</button>
+          <button id="beAlignBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Hiza: Sol</button>
+          <button id="beEditTextInlineBtn" type="button" class="px-2.5 h-7 rounded text-[11px] font-semibold inline-flex items-center gap-1">
+            <i data-lucide="edit-3" class="w-3 h-3"></i><span>Metni Yaz</span>
+          </button>
+          <div id="beSymbolStrip" class="flex flex-wrap items-center gap-0.5 pt-1 w-full">
+            <button type="button" data-be-sym="°" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">°</button>
+            <button type="button" data-be-sym="√" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">√</button>
+            <button type="button" data-be-sym="π" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">π</button>
+            <button type="button" data-be-sym="±" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">±</button>
+            <button type="button" data-be-sym="≤" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">≤</button>
+            <button type="button" data-be-sym="≥" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">≥</button>
+            <button type="button" data-be-sym="≠" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">≠</button>
+            <button type="button" data-be-sym="×" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">×</button>
+            <button type="button" data-be-sym="÷" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">÷</button>
+            <button type="button" data-be-sym="Δ" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">Δ</button>
+            <button type="button" data-be-sym="→" class="be-prop-btn w-7 h-7 rounded border text-xs font-semibold">→</button>
+          </div>
+        </div>
+
+        <!-- Box / Shape Appearance Controls -->
+        <div id="beBoxStyleControls" class="hidden flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70">
+          <button id="beFillToggleBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Dolgu: Yok</button>
+          <div id="beFillDetailGroup" class="flex items-center gap-1">
+            <input id="beFillColorInput" type="color" value="#fef08a" class="w-6 h-6 p-0 border border-slate-300 rounded cursor-pointer bg-transparent" title="Dolgu Rengi" />
+            <span class="text-[10px] text-slate-500">Dolgu %:</span>
+            <input id="beFillOpacityInput" type="range" min="0" max="100" step="5" value="0" class="w-16 accent-indigo-600" />
+            <span id="beFillOpacityVal" class="text-[10px] font-semibold w-8">0%</span>
+          </div>
+          <button id="beBorderStyleBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Çizgi: Düz</button>
+          <input id="beBorderColorInput" type="color" value="#0f172a" class="w-6 h-6 p-0 border border-slate-300 rounded cursor-pointer bg-transparent" title="Çizgi Rengi" />
+          <button id="beBorderThickBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">2px</button>
+          <button id="beRadiusBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Köşe: Dik</button>
+        </div>
+
+        <!-- Line dashed toggle -->
+        <div id="beLineStyleControls" class="hidden flex items-center gap-1 pt-1 border-t border-slate-200/70">
+          <button id="beLineDashBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Çizgi: Düz</button>
+        </div>
+
+        <!-- Table presets & edit -->
+        <div id="beTableControls" class="hidden flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/70">
+          <span class="text-[11px] text-slate-500">Tablo:</span>
+          <button type="button" data-be-table="2x2" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">2×2</button>
+          <button type="button" data-be-table="3x3" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">3×3</button>
+          <button type="button" data-be-table="4x3" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">4×3</button>
+          <button type="button" data-be-table="4x4" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">4×4</button>
+          <div id="beTableEditActions" class="hidden flex flex-wrap items-center gap-1 pt-1 w-full">
+            <button id="beTblRowPlus" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold">+Satır</button>
+            <button id="beTblRowMinus" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold">-Satır</button>
+            <button id="beTblColPlus" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold">+Sütun</button>
+            <button id="beTblColMinus" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold">-Sütun</button>
+            <input id="beTblHeaderColor" type="color" value="#f1f5f9" class="w-6 h-6 p-0 border border-slate-300 rounded cursor-pointer bg-transparent" title="Başlık Satırı Rengi" />
+            <button id="beEditTableCellsBtn" type="button" class="px-2.5 h-7 rounded text-[11px] font-semibold inline-flex items-center gap-1">
+              <i data-lucide="grid" class="w-3 h-3"></i><span>Hücreleri Düzenle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rotate & Layer Order -->
+        <div id="beLayerControls" class="hidden flex items-center gap-1 pt-1 border-t border-slate-200/70">
+          <button id="beRotateMinusBtn" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold">↺</button>
+          <span id="beRotateVal" class="text-[10px] font-semibold w-7 text-center">0°</span>
+          <button id="beRotatePlusBtn" type="button" class="be-prop-btn px-1.5 h-7 rounded border text-[11px] font-semibold">↻</button>
+          <button id="beBringFrontBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Öne</button>
+          <button id="beSendBackBtn" type="button" class="be-prop-btn px-2 h-7 rounded border text-[11px] font-semibold">Arkaya</button>
+        </div>
+      </div>
+
+      <!-- Canvas Stage -->
+      <div id="blockEditorStageWrap" class="flex-1 overflow-auto bg-slate-200/80 p-3 sm:p-6 flex items-start justify-center relative">
+        <div id="beCanvasContainer" class="relative shadow-xl bg-white select-none" style="touch-action:none;">
+          <canvas id="beCanvas" class="block max-w-full h-auto cursor-crosshair" style="touch-action:none;"></canvas>
+          <!-- Inline Rich Text Editor Overlay -->
+          <div id="beInlineTextEditor" contenteditable="true" class="hidden absolute z-20 outline-none border-2 border-indigo-500 rounded px-1.5 py-0.5 leading-snug overflow-auto break-words whitespace-pre-wrap" style="min-width:60px;min-height:28px;"></div>
+          <button id="beInlineDonePill" type="button" class="hidden absolute z-30 px-2.5 py-1 rounded-full bg-indigo-600 text-white text-[11px] font-bold shadow-lg border border-white">✓ Yazıyı Bitir (Taşı / Boyutlandır)</button>
+          <!-- Inline Table Cells Editor Overlay -->
+          <div id="beInlineTableEditor" class="hidden absolute z-20 bg-white/95 border-2 border-indigo-500 rounded shadow-lg p-1.5 overflow-auto"></div>
+        </div>
+      </div>
+      <!-- Floating Selected Item Quick Actions (Kilitle | Çoğalt | Sil) -->
+      <div id="beSelectedActionPill" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-200 shadow-xl backdrop-blur-md">
+        <button id="beLockBtn" type="button" class="be-prop-btn px-2.5 py-1 rounded-full border text-xs font-semibold inline-flex items-center gap-1" title="Öğeyi Kilitle / Kilidi Aç">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Kilitle</span>
+        </button>
+        <button id="beDuplicateBtn" type="button" class="be-prop-btn px-2.5 py-1 rounded-full border text-xs font-semibold inline-flex items-center gap-1" title="Seçili öğeyi çoğalt">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Çoğalt</span>
+        </button>
+        <button id="beDeleteBtn" type="button" class="px-2.5 py-1 rounded-full border text-xs font-semibold inline-flex items-center gap-1" title="Seçili öğeyi sil">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Sil</span>
+        </button>
+      </div>
+      <!-- Floating Circular Eyedropper Loupe -->
+      <div id="beEyedropperLoupe" class="hidden fixed z-[80] pointer-events-none flex flex-col items-center">
+        <div id="beLoupeRing" class="w-[76px] h-[76px] rounded-full border-4 border-white shadow-2xl ring-2 ring-slate-900/50 overflow-hidden relative bg-white">
+          <canvas id="beLoupeCanvas" width="76" height="76" class="w-full h-full block"></canvas>
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-3.5 h-3.5 rounded-full border-2 border-slate-900 shadow-sm bg-transparent ring-1 ring-white"></div>
+          </div>
+        </div>
+        <span id="beLoupeHex" class="mt-1 px-2 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold shadow">#FFFFFF</span>
       </div>
     </div>
   </div>
@@ -1988,6 +2326,45 @@
       }
     }
 
+    async function compressRawPagesToCompactPdfBytes(rawPages) {
+      if (!rawPages || rawPages.length === 0 || !window.PDFLib) return null;
+      const outDoc = await PDFLib.PDFDocument.create();
+      for (let i = 0; i < rawPages.length; i++) {
+        const pObj = rawPages[i];
+        const dataUrl = pObj.canvas.toDataURL('image/jpeg', 0.84);
+        const jpgBuf = await (await fetch(dataUrl)).arrayBuffer();
+        const jpgImg = await outDoc.embedJpg(jpgBuf);
+        const wPt = Math.max(100, pObj.width / 2);
+        const hPt = Math.max(100, pObj.height / 2);
+        const page = outDoc.addPage([wPt, hPt]);
+        page.drawImage(jpgImg, { x: 0, y: 0, width: wPt, height: hPt });
+      }
+      return await outDoc.save();
+    }
+
+    async function compressPdfBytesStandalone(rawBytes) {
+      if (!rawBytes || !window.PDFLib) return rawBytes;
+      const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(rawBytes).slice() }).promise;
+      const outDoc = await PDFLib.PDFDocument.create();
+      const renderScale = 2.0;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: renderScale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+        const jpgBuf = await (await fetch(dataUrl)).arrayBuffer();
+        const jpgImg = await outDoc.embedJpg(jpgBuf);
+        const wPt = Math.max(100, canvas.width / 2);
+        const hPt = Math.max(100, canvas.height / 2);
+        const outPage = outDoc.addPage([wPt, hPt]);
+        outPage.drawImage(jpgImg, { x: 0, y: 0, width: wPt, height: hPt });
+      }
+      return await outDoc.save();
+    }
+
     async function loadPDFFile(file) {
       if (!file || file.type !== 'application/pdf') {
         showToast('Lütfen geçerli bir PDF dosyası seçin.', 'error');
@@ -1999,6 +2376,18 @@
         const rawBytes = new Uint8Array(arrayBuffer).slice();
         state.pdfBytes = rawBytes;
         await renderPdfPagesFromBytes(rawBytes, file.name);
+        if (rawBytes.byteLength > 3 * 1024 * 1024) {
+          setLoading(true, 'Büyük PDF optimize ediliyor...');
+          try {
+            const compact = await compressRawPagesToCompactPdfBytes(state.rawPages);
+            if (compact && compact.byteLength < rawBytes.byteLength) {
+              const origMb = (rawBytes.byteLength / (1024 * 1024)).toFixed(1);
+              const newMb = (compact.byteLength / (1024 * 1024)).toFixed(1);
+              state.pdfBytes = compact;
+              showToast(`Büyük PDF (${origMb} MB) proje & yedek için ${newMb} MB'a küçültüldü!`, 'success');
+            }
+          } catch (ce) { console.warn('PDF compression skipped:', ce); }
+        }
         extractQuestionBlocks();
         if (!state.activeProjectId) {
           state.activeProjectName = file.name.replace(/\.pdf$/i, '') || 'Yeni Yazılı';
@@ -2265,7 +2654,479 @@
       recomputeLayoutAndRender();
     }
 
-    function renderBlockToCanvas(block) {
+    const beImageCache = new Map();
+    function getOrLoadAnnotationImage(dataUrl, onLoaded) {
+      if (!dataUrl) return null;
+      let entry = beImageCache.get(dataUrl);
+      if (!entry) {
+        const img = new Image();
+        entry = { img, loaded: false };
+        beImageCache.set(dataUrl, entry);
+        img.onload = () => {
+          entry.loaded = true;
+          if (onLoaded) onLoaded();
+        };
+        img.src = dataUrl;
+      }
+      return entry.loaded ? entry.img : null;
+    }
+
+    function parseRichHtmlRuns(htmlStr) {
+      const container = document.createElement('div');
+      container.innerHTML = htmlStr || '';
+      const lines = [[]];
+      function walk(node, style) {
+        if (node.nodeType === 3) {
+          const parts = node.nodeValue.split('\n');
+          parts.forEach((p, idx) => {
+            if (idx > 0) lines.push([]);
+            if (p.length > 0) lines[lines.length - 1].push({ text: p, ...style });
+          });
+          return;
+        }
+        if (node.nodeType !== 1) return;
+        const tag = node.tagName.toUpperCase();
+        if (tag === 'BR') {
+          lines.push([]);
+          return;
+        }
+        const isBlock = (tag === 'DIV' || tag === 'P');
+        if (isBlock && lines[lines.length - 1].length > 0) {
+          lines.push([]);
+        }
+        const nextStyle = { ...style };
+        if (tag === 'B' || tag === 'STRONG' || node.style.fontWeight === 'bold' || parseInt(node.style.fontWeight, 10) >= 600) nextStyle.bold = true;
+        if (tag === 'I' || tag === 'EM' || node.style.fontStyle === 'italic') nextStyle.italic = true;
+        if (tag === 'U' || (node.style.textDecoration || '').includes('underline') || (node.style.textDecorationLine || '').includes('underline')) nextStyle.underline = true;
+        if (tag === 'SUP' || node.style.verticalAlign === 'super') nextStyle.sup = true;
+        if (tag === 'SUB' || node.style.verticalAlign === 'sub') nextStyle.sub = true;
+        if (tag === 'MARK' || (node.style.backgroundColor && node.style.backgroundColor !== 'transparent')) {
+          nextStyle.mark = node.style.backgroundColor || '#fef08a';
+        }
+        Array.from(node.childNodes).forEach(ch => walk(ch, nextStyle));
+        if (isBlock && lines[lines.length - 1].length > 0) {
+          lines.push([]);
+        }
+      }
+      walk(container, { bold: false, italic: false, underline: false, sup: false, sub: false, mark: null });
+      while (lines.length > 1 && lines[lines.length - 1].length === 0) lines.pop();
+      return lines;
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function getCanvasFontFamily(ff) {
+      if (ff === 'serif') return 'Georgia, "Times New Roman", serif';
+      if (ff === 'mono') return '"Courier New", monospace';
+      return 'Inter, system-ui, sans-serif';
+    }
+
+    function drawRichTextAnnotation(ctx, ann, cw, ch) {
+      const x = ann.x * cw;
+      const y = ann.y * ch;
+      const w = Math.max(24, ann.w * cw);
+      let h = Math.max(20, ann.h * ch);
+      const scaleRef = cw / 700;
+      const fontSize = Math.max(10, Math.round((ann.fontSize || 18) * scaleRef));
+      const lhRatio = ann.lineHeight || 1.28;
+      const lineH = Math.round(fontSize * lhRatio);
+      const pad = Math.max(5, Math.round(8 * scaleRef));
+      const radius = (ann.borderRadius || 0) * scaleRef;
+      const fontFam = getCanvasFontFamily(ann.fontFamily || 'sans');
+
+      ctx.save();
+      const rawLines = parseRichHtmlRuns(ann.html || 'Metin');
+      const maxTextW = Math.max(16, w - pad * 2);
+      const wrappedLines = [];
+
+      rawLines.forEach(runs => {
+        if (runs.length === 0) {
+          wrappedLines.push([]);
+          return;
+        }
+        let curLine = [];
+        let curW = 0;
+        runs.forEach(run => {
+          const effFs = (run.sup || run.sub) ? Math.max(8, Math.round(fontSize * 0.68)) : fontSize;
+          const tokens = run.text.split(/(\s+)/);
+          tokens.forEach(tok => {
+            if (!tok) return;
+            ctx.font = `${run.italic ? 'italic ' : ''}${run.bold ? 'bold ' : ''}${effFs}px ${fontFam}`;
+            const tw = ctx.measureText(tok).width;
+            if (tok.trim().length > 0 && tw > maxTextW) {
+              for (const chChar of tok) {
+                const cwChar = ctx.measureText(chChar).width;
+                if (curLine.length > 0 && curW + cwChar > maxTextW) {
+                  wrappedLines.push(curLine);
+                  curLine = [];
+                  curW = 0;
+                }
+                curLine.push({ ...run, text: chChar, w: cwChar, effFs });
+                curW += cwChar;
+              }
+              return;
+            }
+            if (curLine.length > 0 && curW + tw > maxTextW && tok.trim().length > 0) {
+              wrappedLines.push(curLine);
+              curLine = [];
+              curW = 0;
+            }
+            if (!(curLine.length === 0 && tok.trim().length === 0)) {
+              curLine.push({ ...run, text: tok, w: tw, effFs });
+              curW += tw;
+            }
+          });
+        });
+        if (curLine.length > 0 || wrappedLines.length === 0) wrappedLines.push(curLine);
+      });
+
+      const neededH = Math.max(lineH + pad * 2, wrappedLines.length * lineH + pad * 2);
+      if (neededH > h) {
+        h = neededH;
+        if (ch > 0) ann.h = Math.min(0.96 - ann.y, neededH / ch);
+      }
+
+      const hasFill = ann.fillMode === 'solid' || (!ann.fillMode && ann.bgMode === 'white');
+      if (hasFill) {
+        const fillCol = ann.fillColor || '#ffffff';
+        const fillOp = typeof ann.fillOpacity === 'number' ? ann.fillOpacity / 100 : 1;
+        ctx.save();
+        ctx.globalAlpha *= Math.max(0.0, Math.min(1, fillOp));
+        ctx.fillStyle = fillCol;
+        drawRoundedRectPath(ctx, x, y, w, h, radius);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      const bStyle = ann.borderStyle || 'none';
+      if (bStyle === 'solid' || bStyle === 'dashed') {
+        ctx.save();
+        ctx.strokeStyle = ann.borderColor || ann.color || '#0f172a';
+        ctx.lineWidth = Math.max(1.5, (ann.borderWidth || 2) * scaleRef);
+        if (bStyle === 'dashed') ctx.setLineDash([6 * scaleRef, 4 * scaleRef]);
+        drawRoundedRectPath(ctx, x, y, w, h, radius);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawRoundedRectPath(ctx, x, y, w, h, radius);
+      ctx.clip();
+
+      ctx.textBaseline = 'top';
+      const align = ann.align || 'left';
+
+      wrappedLines.forEach((line, li) => {
+        const ly = y + pad + li * lineH;
+        const totalLineW = line.reduce((acc, s) => acc + s.w, 0);
+        let lx = x + pad;
+        if (align === 'center') lx = x + Math.max(pad, (w - totalLineW) / 2);
+        else if (align === 'right') lx = x + Math.max(pad, w - pad - totalLineW);
+
+        line.forEach(seg => {
+          if (seg.mark && seg.text.trim().length > 0) {
+            ctx.save();
+            ctx.fillStyle = '#fef08a';
+            ctx.fillRect(lx, ly, seg.w, fontSize * 1.12);
+            ctx.restore();
+          }
+          ctx.fillStyle = ann.color || '#0f172a';
+          ctx.strokeStyle = ann.color || '#0f172a';
+          const segY = seg.sup ? ly - fontSize * 0.14 : (seg.sub ? ly + fontSize * 0.32 : ly);
+          ctx.font = `${seg.italic ? 'italic ' : ''}${seg.bold ? 'bold ' : ''}${seg.effFs || fontSize}px ${fontFam}`;
+          ctx.fillText(seg.text, lx, segY);
+          if (seg.underline && seg.text.trim().length > 0) {
+            ctx.lineWidth = Math.max(1, fontSize * 0.08);
+            ctx.beginPath();
+            ctx.moveTo(lx, ly + fontSize * 1.05);
+            ctx.lineTo(lx + seg.w, ly + fontSize * 1.05);
+            ctx.stroke();
+          }
+          lx += seg.w;
+        });
+      });
+      ctx.restore();
+    }
+
+    function drawAnnotationsOnCanvas(ctx, block, cw, ch, isEditor = false, baseSnap = null) {
+      const anns = block.annotations;
+      if (!Array.isArray(anns) || anns.length === 0) return;
+      const scaleRef = cw / 700;
+
+      anns.forEach(ann => {
+        ctx.save();
+        if (typeof ann.opacity === 'number' && ann.opacity < 100) {
+          ctx.globalAlpha = Math.max(0.05, Math.min(1, ann.opacity / 100));
+        }
+        if (ann.rotation) {
+          const rb = (typeof ann.x === 'number' && typeof ann.w === 'number') ? ann : beGetAnnBounds(ann);
+          const cx = (rb.x + rb.w / 2) * cw;
+          const cy = (rb.y + rb.h / 2) * ch;
+          ctx.translate(cx, cy);
+          ctx.rotate((ann.rotation * Math.PI) / 180);
+          ctx.translate(-cx, -cy);
+        }
+
+        if (ann.type === 'whiteout') {
+          ctx.fillStyle = ann.color || '#ffffff';
+          ctx.fillRect(ann.x * cw, ann.y * ch, ann.w * cw, ann.h * ch);
+          if (isEditor) {
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(ann.x * cw, ann.y * ch, ann.w * cw, ann.h * ch);
+          }
+        } else if (ann.type === 'cropcopy') {
+          if (baseSnap) {
+            const sx = Math.max(0, Math.round(ann.srcX * baseSnap.width));
+            const sy = Math.max(0, Math.round(ann.srcY * baseSnap.height));
+            const sw = Math.max(4, Math.round(ann.srcW * baseSnap.width));
+            const sh = Math.max(4, Math.round(ann.srcH * baseSnap.height));
+            ctx.drawImage(baseSnap, sx, sy, sw, sh, ann.x * cw, ann.y * ch, ann.w * cw, ann.h * ch);
+          }
+        } else if (ann.type === 'image') {
+          const img = getOrLoadAnnotationImage(ann.dataUrl, () => {
+            if (!beModal.classList.contains('hidden')) beRenderCanvas();
+            else if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+          });
+          if (img) {
+            ctx.drawImage(img, ann.x * cw, ann.y * ch, ann.w * cw, ann.h * ch);
+          } else {
+            ctx.strokeStyle = '#94a3b8';
+            ctx.strokeRect(ann.x * cw, ann.y * ch, ann.w * cw, ann.h * ch);
+          }
+        } else if (ann.type === 'rect') {
+          const rx = ann.x * cw, ry = ann.y * ch, rw = ann.w * cw, rh = ann.h * ch;
+          const rad = (ann.borderRadius || 0) * scaleRef;
+          const hasFill = ann.fillMode === 'solid' || ann.fillMode === 'light';
+          if (hasFill) {
+            const fillOp = ann.fillMode === 'light' ? 0.16 : (typeof ann.fillOpacity === 'number' ? ann.fillOpacity / 100 : 1);
+            ctx.save();
+            ctx.globalAlpha *= Math.max(0.0, Math.min(1, fillOp));
+            ctx.fillStyle = ann.fillColor || ann.color || '#fef08a';
+            drawRoundedRectPath(ctx, rx, ry, rw, rh, rad);
+            ctx.fill();
+            ctx.restore();
+          }
+          const bStyle = ann.borderStyle || 'solid';
+          if (bStyle !== 'none') {
+            ctx.strokeStyle = ann.borderColor || ann.color || '#0f172a';
+            ctx.lineWidth = Math.max(1.5, (ann.borderWidth || ann.strokeWidth || 3) * scaleRef);
+            if (bStyle === 'dashed') ctx.setLineDash([6 * scaleRef, 4 * scaleRef]);
+            drawRoundedRectPath(ctx, rx, ry, rw, rh, rad);
+            ctx.stroke();
+          }
+        } else if (ann.type === 'circle') {
+          const rx = ann.x * cw, ry = ann.y * ch, rw = ann.w * cw, rh = ann.h * ch;
+          ctx.beginPath();
+          ctx.ellipse(rx + rw / 2, ry + rh / 2, Math.max(2, Math.abs(rw) / 2), Math.max(2, Math.abs(rh) / 2), 0, 0, Math.PI * 2);
+          const hasFill = ann.fillMode === 'solid' || ann.fillMode === 'light';
+          if (hasFill) {
+            const fillOp = ann.fillMode === 'light' ? 0.16 : (typeof ann.fillOpacity === 'number' ? ann.fillOpacity / 100 : 1);
+            ctx.save();
+            ctx.globalAlpha *= Math.max(0.0, Math.min(1, fillOp));
+            ctx.fillStyle = ann.fillColor || ann.color || '#fef08a';
+            ctx.fill();
+            ctx.restore();
+          }
+          const bStyle = ann.borderStyle || 'solid';
+          if (bStyle !== 'none') {
+            ctx.strokeStyle = ann.borderColor || ann.color || '#0f172a';
+            ctx.lineWidth = Math.max(1.5, (ann.borderWidth || ann.strokeWidth || 3) * scaleRef);
+            if (bStyle === 'dashed') ctx.setLineDash([6 * scaleRef, 4 * scaleRef]);
+            ctx.stroke();
+          }
+        } else if (ann.type === 'triangle') {
+          const rx = ann.x * cw, ry = ann.y * ch, rw = ann.w * cw, rh = ann.h * ch;
+          ctx.beginPath();
+          ctx.moveTo(rx + rw / 2, ry);
+          ctx.lineTo(rx + rw, ry + rh);
+          ctx.lineTo(rx, ry + rh);
+          ctx.closePath();
+          const hasFill = ann.fillMode === 'solid' || ann.fillMode === 'light';
+          if (hasFill) {
+            const fillOp = ann.fillMode === 'light' ? 0.16 : (typeof ann.fillOpacity === 'number' ? ann.fillOpacity / 100 : 1);
+            ctx.save();
+            ctx.globalAlpha *= Math.max(0.0, Math.min(1, fillOp));
+            ctx.fillStyle = ann.fillColor || ann.color || '#fef08a';
+            ctx.fill();
+            ctx.restore();
+          }
+          const bStyle = ann.borderStyle || 'solid';
+          if (bStyle !== 'none') {
+            ctx.strokeStyle = ann.borderColor || ann.color || '#0f172a';
+            ctx.lineWidth = Math.max(1.5, (ann.borderWidth || ann.strokeWidth || 3) * scaleRef);
+            if (bStyle === 'dashed') ctx.setLineDash([6 * scaleRef, 4 * scaleRef]);
+            ctx.stroke();
+          }
+        } else if (ann.type === 'line') {
+          const x1 = ann.x * cw, y1 = ann.y * ch;
+          const x2 = (ann.x + ann.w) * cw, y2 = (ann.y + ann.h) * ch;
+          ctx.strokeStyle = ann.color || '#0f172a';
+          ctx.lineWidth = Math.max(2, (ann.strokeWidth || 3) * scaleRef);
+          ctx.lineCap = 'round';
+          if (ann.borderStyle === 'dashed') ctx.setLineDash([7 * scaleRef, 5 * scaleRef]);
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        } else if (ann.type === 'arrow') {
+          const x1 = ann.x * cw, y1 = ann.y * ch;
+          const x2 = (ann.x + ann.w) * cw, y2 = (ann.y + ann.h) * ch;
+          const lw = Math.max(2, (ann.strokeWidth || 3) * scaleRef);
+          const headLen = Math.max(10, lw * 4.2);
+          const angle = Math.atan2(y2 - y1, x2 - x1);
+          ctx.strokeStyle = ann.color || '#dc2626';
+          ctx.fillStyle = ann.color || '#dc2626';
+          ctx.lineWidth = lw;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x2, y2);
+          ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
+          ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
+          ctx.closePath();
+          ctx.fill();
+        } else if (ann.type === 'numberline') {
+          const rx = ann.x * cw, ry = ann.y * ch, rw = Math.max(60, ann.w * cw), rh = Math.max(28, ann.h * ch);
+          const midY = ry + rh * 0.45;
+          const col = ann.color || '#0f172a';
+          const lw = Math.max(1.5, 2.2 * scaleRef);
+          ctx.strokeStyle = col;
+          ctx.fillStyle = col;
+          ctx.lineWidth = lw;
+          ctx.beginPath();
+          ctx.moveTo(rx + 6, midY);
+          ctx.lineTo(rx + rw - 6, midY);
+          ctx.stroke();
+          // Arrow heads
+          [[rx + 4, -1], [rx + rw - 4, 1]].forEach(([ax, dir]) => {
+            ctx.beginPath();
+            ctx.moveTo(ax, midY);
+            ctx.lineTo(ax - dir * 8 * scaleRef, midY - 4 * scaleRef);
+            ctx.lineTo(ax - dir * 8 * scaleRef, midY + 4 * scaleRef);
+            ctx.closePath();
+            ctx.fill();
+          });
+          const fs = Math.max(9, Math.round(11 * scaleRef));
+          ctx.font = `bold ${fs}px Inter, system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          const startNum = -5, endNum = 5, count = endNum - startNum;
+          for (let i = 0; i <= count; i++) {
+            const tx = rx + 18 * scaleRef + ((rw - 36 * scaleRef) * i) / count;
+            ctx.beginPath();
+            ctx.moveTo(tx, midY - 5 * scaleRef);
+            ctx.lineTo(tx, midY + 5 * scaleRef);
+            ctx.stroke();
+            ctx.fillText(String(startNum + i), tx, midY + 7 * scaleRef);
+          }
+        } else if (ann.type === 'coordgrid') {
+          const rx = ann.x * cw, ry = ann.y * ch, rw = Math.max(60, ann.w * cw), rh = Math.max(60, ann.h * ch);
+          const cx = rx + rw / 2, cy = ry + rh / 2;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          const step = Math.max(12, Math.min(rw, rh) / 8);
+          for (let gx = cx; gx <= rx + rw; gx += step) { ctx.beginPath(); ctx.moveTo(gx, ry); ctx.lineTo(gx, ry + rh); ctx.stroke(); }
+          for (let gx = cx - step; gx >= rx; gx -= step) { ctx.beginPath(); ctx.moveTo(gx, ry); ctx.lineTo(gx, ry + rh); ctx.stroke(); }
+          for (let gy = cy; gy <= ry + rh; gy += step) { ctx.beginPath(); ctx.moveTo(rx, gy); ctx.lineTo(rx + rw, gy); ctx.stroke(); }
+          for (let gy = cy - step; gy >= ry; gy -= step) { ctx.beginPath(); ctx.moveTo(rx, gy); ctx.lineTo(rx + rw, gy); ctx.stroke(); }
+          const col = ann.color || '#0f172a';
+          ctx.strokeStyle = col;
+          ctx.fillStyle = col;
+          ctx.lineWidth = Math.max(1.5, 2 * scaleRef);
+          ctx.beginPath(); ctx.moveTo(rx, cy); ctx.lineTo(rx + rw, cy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx, ry); ctx.lineTo(cx, ry + rh); ctx.stroke();
+          const fs = Math.max(9, Math.round(11 * scaleRef));
+          ctx.font = `italic bold ${fs}px Inter, system-ui, sans-serif`;
+          ctx.fillText('x', rx + rw - 10 * scaleRef, cy + 4 * scaleRef);
+          ctx.fillText('y', cx + 5 * scaleRef, ry + 4 * scaleRef);
+        } else if (ann.type === 'brush' || ann.type === 'highlight' || ann.type === 'eraser') {
+          const pts = ann.points || [];
+          if (pts.length > 0) {
+            ctx.strokeStyle = ann.type === 'eraser' ? (ann.color || '#ffffff') : (ann.color || (ann.type === 'highlight' ? '#eab308' : '#0f172a'));
+            ctx.lineWidth = Math.max(2, (ann.strokeWidth || (ann.type === 'highlight' ? 18 : ann.type === 'eraser' ? 18 : 4)) * scaleRef);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (ann.type === 'highlight') ctx.globalAlpha *= 0.36;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x * cw, pts[0].y * ch);
+            for (let i = 1; i < pts.length; i++) {
+              ctx.lineTo(pts[i].x * cw, pts[i].y * ch);
+            }
+            ctx.stroke();
+          }
+        } else if (ann.type === 'text') {
+          drawRichTextAnnotation(ctx, ann, cw, ch);
+        } else if (ann.type === 'table') {
+          const rx = ann.x * cw, ry = ann.y * ch, rw = Math.max(30, ann.w * cw), rh = Math.max(24, ann.h * ch);
+          const rows = Math.max(1, ann.rows || 2);
+          const cols = Math.max(1, ann.cols || 2);
+          const cellW = rw / cols;
+          const cellH = rh / rows;
+          const fontSize = Math.max(9, Math.round((ann.fontSize || 13) * scaleRef));
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.fillStyle = ann.headerColor || '#f1f5f9';
+          ctx.fillRect(rx, ry, rw, cellH);
+
+          ctx.strokeStyle = ann.color || '#1e293b';
+          ctx.lineWidth = Math.max(1, 1.5 * scaleRef);
+          ctx.strokeRect(rx, ry, rw, rh);
+
+          for (let r = 1; r < rows; r++) {
+            ctx.beginPath();
+            ctx.moveTo(rx, ry + r * cellH);
+            ctx.lineTo(rx + rw, ry + r * cellH);
+            ctx.stroke();
+          }
+          for (let c = 1; c < cols; c++) {
+            ctx.beginPath();
+            ctx.moveTo(rx + c * cellW, ry);
+            ctx.lineTo(rx + c * cellW, ry + rh);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = '#0f172a';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'center';
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const val = (ann.cells && ann.cells[r] && ann.cells[r][c]) ? String(ann.cells[r][c]) : '';
+              if (!val) continue;
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(rx + c * cellW + 2, ry + r * cellH + 2, cellW - 4, cellH - 4);
+              ctx.clip();
+              ctx.font = `${r === 0 ? 'bold ' : ''}${fontSize}px Inter, system-ui, sans-serif`;
+              ctx.fillText(val, rx + c * cellW + cellW / 2, ry + r * cellH + cellH / 2);
+              ctx.restore();
+            }
+          }
+        }
+        ctx.restore();
+      });
+    }
+
+    function renderBaseBlockToCanvas(block) {
       const srcW = block.srcCanvas.width;
       const top = Math.min(block.origYEnd - 20, Math.max(0, block.origYStart + block.trimTop));
       const bot = Math.max(top + 20, Math.min(block.srcCanvas.height, block.origYEnd - block.trimBottom));
@@ -2295,6 +3156,20 @@
         ctx.putImageData(img, 0, 0);
       }
 
+      return out;
+    }
+
+    function renderBlockToCanvas(block) {
+      const out = renderBaseBlockToCanvas(block);
+      let baseSnap = null;
+      if (Array.isArray(block.annotations) && block.annotations.some(a => a.type === 'cropcopy')) {
+        baseSnap = document.createElement('canvas');
+        baseSnap.width = out.width;
+        baseSnap.height = out.height;
+        baseSnap.getContext('2d').drawImage(out, 0, 0);
+      }
+      const ctx = out.getContext('2d');
+      drawAnnotationsOnCanvas(ctx, block, out.width, out.height, false, baseSnap);
       return out;
     }
 
@@ -2811,6 +3686,8 @@
       els.blockInspectorBar.classList.remove('hidden');
       els.selectedBlockTitle.textContent = blk.label;
       els.selectedBlockDims.textContent = isFoot ? 'Tüm sayfalara uygulanır' : `Kaynak: Sayfa ${blk.sourcePage}`;
+      const beBtn = document.getElementById('openBlockEditorBtn');
+      if (beBtn) beBtn.classList.toggle('hidden', isFoot);
       els.moveUpBtn.classList.toggle('hidden', isFoot);
       els.moveDownBtn.classList.toggle('hidden', isFoot);
       els.toggleBreakBtn.classList.toggle('hidden', isFoot);
@@ -4448,7 +5325,8 @@
       els.boundaryEditorModal,
       document.getElementById('resetConfirmModal'),
       document.getElementById('projectsModal'),
-      document.getElementById('renameProjectModal')
+      document.getElementById('renameProjectModal'),
+      document.getElementById('blockEditorModal')
     ].filter(Boolean);
 
     function syncBodyScrollLock() {
@@ -4648,7 +5526,8 @@
         frameColorOverride: b.frameColorOverride || null,
         frameStyleOverride: b.frameStyleOverride || null,
         frameRadiusOverride: typeof b.frameRadiusOverride === 'number' ? b.frameRadiusOverride : null,
-        frameWidthOverride: typeof b.frameWidthOverride === 'number' ? b.frameWidthOverride : null
+        frameWidthOverride: typeof b.frameWidthOverride === 'number' ? b.frameWidthOverride : null,
+        annotations: Array.isArray(b.annotations) ? JSON.parse(JSON.stringify(b.annotations)) : []
       }));
     }
 
@@ -4867,7 +5746,9 @@
         const card = document.createElement('div');
         card.className = `rounded-xl border p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${isActive ? 'border-blue-500 bg-blue-50/40' : 'border-slate-200 bg-slate-50/60'}`;
         const dateStr = proj.updatedAt ? new Date(proj.updatedAt).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
-        const metaTxt = `${proj.pdfFileName || 'PDF yok'} • ${proj.pageCount || 0} sayfa • ${proj.blockCount || 0} soru • ${dateStr}`;
+        const sizeMb = proj.pdfBytes ? (proj.pdfBytes.byteLength / (1024 * 1024)) : 0;
+        const sizeLabel = sizeMb >= 0.1 ? ` • ${sizeMb.toFixed(1)} MB` : '';
+        const metaTxt = `${proj.pdfFileName || 'PDF yok'} • ${proj.pageCount || 0} sayfa • ${proj.blockCount || 0} soru${sizeLabel} • ${dateStr}`;
 
         const info = document.createElement('div');
         info.className = 'min-w-0';
@@ -4936,6 +5817,33 @@
         expBtn.addEventListener('click', () => exportProjectBackupFile(proj));
 
         actions.appendChild(openBtn);
+        if (sizeMb > 3.0) {
+          const shrinkBtn = document.createElement('button');
+          shrinkBtn.type = 'button';
+          shrinkBtn.className = 'px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 text-[11px] font-semibold transition';
+          shrinkBtn.textContent = 'Küçült';
+          shrinkBtn.title = 'Büyük PDF boyutunu ~1-2 MB seviyesine indir';
+          shrinkBtn.addEventListener('click', async () => {
+            setLoading(true, `"${proj.name}" sıkıştırılıyor...`);
+            try {
+              const compact = await compressPdfBytesStandalone(proj.pdfBytes);
+              if (compact && compact.byteLength < proj.pdfBytes.byteLength) {
+                proj.pdfBytes = compact;
+                proj.updatedAt = Date.now();
+                await dbPutProject(proj);
+                if (state.activeProjectId === proj.id) state.pdfBytes = compact;
+                await renderProjectsModalList();
+                showToast(`Proje ${(compact.byteLength / (1024 * 1024)).toFixed(1)} MB'a küçültüldü!`, 'success');
+              }
+            } catch (err) {
+              console.error(err);
+              showToast('Sıkıştırma sırasında hata oluştu.', 'error');
+            } finally {
+              setLoading(false);
+            }
+          });
+          actions.appendChild(shrinkBtn);
+        }
         actions.appendChild(dupBtn);
         actions.appendChild(expBtn);
         actions.appendChild(renBtn);
@@ -5039,7 +5947,20 @@
       return u8;
     }
 
-    function exportProjectBackupFile(proj) {
+    async function exportProjectBackupFile(proj) {
+      if (proj.pdfBytes && proj.pdfBytes.byteLength > 3 * 1024 * 1024) {
+        setLoading(true, 'Yedek boyutu küçültülüyor...');
+        try {
+          const compact = await compressPdfBytesStandalone(proj.pdfBytes);
+          if (compact && compact.byteLength < proj.pdfBytes.byteLength) {
+            proj.pdfBytes = compact;
+            await dbPutProject(proj);
+            if (state.activeProjectId === proj.id) state.pdfBytes = compact;
+            await renderProjectsModalList();
+          }
+        } catch (ce) { console.warn('Backup compression skipped:', ce); }
+        finally { setLoading(false); }
+      }
       const payload = {
         format: 'spdf-project-v1',
         name: proj.name,
@@ -5097,6 +6018,1330 @@
         console.error(err);
         showToast('Proje dosyası okunamadı.', 'error');
       }
+    });
+
+    // ========================
+    // MINI EDİTÖR (v5.0)
+    // ========================
+    const beState = {
+      block: null,
+      baseCanvas: null,
+      tool: 'select',
+      color: '#0f172a',
+      whiteoutColor: '#ffffff',
+      textSize: 18,
+      brushSize: 4,
+      eraserSize: 18,
+      highlightSize: 18,
+      selectedId: null,
+      dragging: null,
+      drawing: null,
+      undoStack: [],
+      redoStack: [],
+      editingTextId: null,
+      editingTableId: null,
+      eyedropper: false,
+      pickingColor: false,
+      lastPickedHex: '#ffffff',
+      globalOpacity: 100,
+      zoom: 1.0
+    };
+
+    const beModal = document.getElementById('blockEditorModal');
+    const beCanvas = document.getElementById('beCanvas');
+    const beContainer = document.getElementById('beCanvasContainer');
+    const beInlineText = document.getElementById('beInlineTextEditor');
+    const beInlineTable = document.getElementById('beInlineTableEditor');
+
+    function beSnapshotUndo() {
+      if (!beState.block) return;
+      beState.undoStack.push(JSON.stringify(beState.block.annotations || []));
+      if (beState.undoStack.length > 40) beState.undoStack.shift();
+      beState.redoStack = [];
+      document.getElementById('beUndoBtn').disabled = beState.undoStack.length === 0;
+      document.getElementById('beRedoBtn').disabled = true;
+    }
+
+    function beGetSelectedAnn() {
+      if (!beState.block || !beState.selectedId) return null;
+      return (beState.block.annotations || []).find(a => a.id === beState.selectedId) || null;
+    }
+
+    function beGetAnnBounds(ann) {
+      if (ann.type === 'brush' || ann.type === 'highlight' || ann.type === 'eraser') {
+        const pts = ann.points || [];
+        if (pts.length === 0) return { x: 0, y: 0, w: 0, h: 0 };
+        let minX = 1, minY = 1, maxX = 0, maxY = 0;
+        pts.forEach(p => {
+          if (p.x < minX) minX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y > maxY) maxY = p.y;
+        });
+        const pad = 0.02;
+        return { x: Math.max(0, minX - pad), y: Math.max(0, minY - pad), w: Math.max(0.04, maxX - minX + pad * 2), h: Math.max(0.04, maxY - minY + pad * 2) };
+      }
+      if (ann.type === 'arrow' || ann.type === 'line') {
+        const x1 = ann.x, y1 = ann.y, x2 = ann.x + ann.w, y2 = ann.y + ann.h;
+        return { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.max(0.04, Math.abs(ann.w)), h: Math.max(0.04, Math.abs(ann.h)) };
+      }
+      return { x: ann.x, y: ann.y, w: ann.w, h: ann.h };
+    }
+
+    function beSyncPropUI() {
+      const sel = beGetSelectedAnn();
+      const selPill = document.getElementById('beSelectedActionPill');
+      if (selPill) selPill.classList.toggle('hidden', !sel);
+      document.getElementById('beDeleteBtn').classList.toggle('hidden', !sel);
+      document.getElementById('beDuplicateBtn').classList.toggle('hidden', !sel);
+      document.getElementById('beLockBtn').classList.toggle('hidden', !sel);
+      document.getElementById('beLockBtn').classList.toggle('be-active', !!(sel && sel.locked));
+      document.getElementById('beLayerControls').classList.toggle('hidden', !sel);
+      document.getElementById('beUndoBtn').disabled = beState.undoStack.length === 0;
+      document.getElementById('beRedoBtn').disabled = beState.redoStack.length === 0;
+      document.getElementById('beZoomLabel').textContent = `${Math.round(beState.zoom * 100)}%`;
+
+      document.querySelectorAll('.be-tool-btn').forEach(btn => {
+        const active = btn.getAttribute('data-be-tool') === beState.tool;
+        btn.classList.toggle('be-active', active);
+      });
+
+      const activeType = sel ? sel.type : beState.tool;
+      const isText = activeType === 'text';
+      const isBoxShape = activeType === 'rect' || activeType === 'circle' || activeType === 'triangle';
+      const isBoxLike = isText || isBoxShape;
+      const isTable = activeType === 'table';
+      const isLine = activeType === 'line';
+
+      document.getElementById('beMainColorGroup').classList.remove('hidden');
+      const eyeBtn = document.getElementById('beEyedropperBtn');
+      if (eyeBtn) eyeBtn.classList.toggle('be-active', !!beState.eyedropper);
+
+      document.getElementById('beTextControls').classList.toggle('hidden', !isText);
+      document.getElementById('beBoxStyleControls').classList.toggle('hidden', !isBoxLike);
+      document.getElementById('beLineStyleControls').classList.toggle('hidden', !isLine);
+      document.getElementById('beTableControls').classList.toggle('hidden', !isTable);
+      document.getElementById('beTableEditActions').classList.toggle('hidden', !(sel && sel.type === 'table'));
+      document.getElementById('beRadiusBtn').classList.toggle('hidden', activeType === 'circle' || activeType === 'triangle');
+
+      if (isLine && sel) {
+        document.getElementById('beLineDashBtn').textContent = sel.borderStyle === 'dashed' ? 'Çizgi: Kesikli' : 'Çizgi: Düz';
+      }
+      if (isTable && sel) {
+        document.getElementById('beTblHeaderColor').value = sel.headerColor || '#f1f5f9';
+      }
+      if (sel) {
+        document.getElementById('beRotateVal').textContent = `${sel.rotation || 0}°`;
+      }
+
+      const activeColor = (sel && sel.color) ? sel.color : ((beState.tool === 'whiteout' || beState.tool === 'eraser') ? (beState.whiteoutColor || '#ffffff') : beState.color);
+      document.getElementById('beColorInput').value = activeColor;
+      const qDot = document.getElementById('beQuickColorDot');
+      if (qDot) qDot.style.backgroundColor = activeColor;
+      const toolNameMap = {
+        select: 'Araçlar', text: 'Metin Kutusu', brush: 'Fırça', eraser: 'Silgi',
+        highlight: 'Fosforlu', whiteout: 'Kapatıcı', cropcopy: 'Parça Kopyala',
+        rect: 'Kutu', circle: 'Daire', triangle: 'Üçgen', line: 'Çizgi', arrow: 'Ok', table: 'Tablo'
+      };
+      const actLbl = document.getElementById('beActiveToolLabel');
+      if (actLbl) actLbl.textContent = toolNameMap[beState.tool] || 'Araçlar';
+      document.querySelectorAll('.be-color-swatch').forEach(sw => {
+        const match = sw.getAttribute('data-be-color').toLowerCase() === activeColor.toLowerCase();
+        sw.classList.toggle('ring-2', match);
+        sw.classList.toggle('ring-offset-1', match);
+        sw.classList.toggle('ring-indigo-600', match);
+      });
+
+      const sizeRange = document.getElementById('beSizeRange');
+      const sizeGroup = document.getElementById('beSizeGroup');
+      sizeGroup.classList.toggle('hidden', activeType === 'whiteout' || activeType === 'select' || activeType === 'cropcopy' || activeType === 'image');
+
+      if (isText) {
+        document.getElementById('beSizeLabel').textContent = 'Yazı:';
+        const fz = sel ? (sel.fontSize || 18) : beState.textSize;
+        sizeRange.min = 10; sizeRange.max = 60; sizeRange.value = fz;
+        document.getElementById('beSizeVal').textContent = `${fz}px`;
+        const alignMap = { left: 'Hiza: Sol', center: 'Hiza: Orta', right: 'Hiza: Sağ' };
+        document.getElementById('beAlignBtn').textContent = alignMap[(sel && sel.align) || 'left'];
+        const ffMap = { sans: 'Font: Sans', serif: 'Font: Serif', mono: 'Font: Mono' };
+        document.getElementById('beFontFamilyBtn').textContent = ffMap[(sel && sel.fontFamily) || 'sans'];
+        const lh = (sel && sel.lineHeight) || 1.28;
+        document.getElementById('beLineHeightBtn').textContent = `Satır: ${lh.toFixed(1)}`;
+        const etSpan = document.querySelector('#beEditTextInlineBtn span');
+        if (etSpan) etSpan.textContent = beState.editingTextId ? 'Yazıyı Bitir' : 'Metni Yaz';
+      } else if (isTable) {
+        document.getElementById('beSizeLabel').textContent = 'Hücre:';
+        const fz = sel ? (sel.fontSize || 13) : 13;
+        sizeRange.min = 9; sizeRange.max = 28; sizeRange.value = fz;
+        document.getElementById('beSizeVal').textContent = `${fz}px`;
+      } else if (activeType === 'eraser') {
+        document.getElementById('beSizeLabel').textContent = 'Silgi:';
+        const sw = sel ? (sel.strokeWidth || 18) : beState.eraserSize;
+        sizeRange.min = 6; sizeRange.max = 60; sizeRange.value = sw;
+        document.getElementById('beSizeVal').textContent = `${sw}px`;
+      } else if (activeType === 'highlight') {
+        document.getElementById('beSizeLabel').textContent = 'Kalınlık:';
+        const sw = sel ? (sel.strokeWidth || 18) : beState.highlightSize;
+        sizeRange.min = 8; sizeRange.max = 48; sizeRange.value = sw;
+        document.getElementById('beSizeVal').textContent = `${sw}px`;
+      } else {
+        document.getElementById('beSizeLabel').textContent = 'Kalınlık:';
+        const sw = sel ? (sel.strokeWidth || sel.borderWidth || 4) : beState.brushSize;
+        sizeRange.min = 1; sizeRange.max = 40; sizeRange.value = sw;
+        document.getElementById('beSizeVal').textContent = `${sw}px`;
+      }
+
+      const gOp = sel ? (typeof sel.opacity === 'number' ? sel.opacity : 100) : beState.globalOpacity;
+      document.getElementById('beGlobalOpacityInput').value = gOp;
+      document.getElementById('beGlobalOpacityVal').textContent = `${gOp}%`;
+
+      if (isBoxLike) {
+        const hasFill = sel ? (sel.fillMode === 'solid' || sel.fillMode === 'light' || (!sel.fillMode && sel.bgMode === 'white')) : false;
+        document.getElementById('beFillToggleBtn').textContent = hasFill ? 'Dolgu: Açık' : 'Dolgu: Yok';
+        document.getElementById('beFillToggleBtn').classList.toggle('be-active', hasFill);
+        if (sel) {
+          document.getElementById('beFillColorInput').value = sel.fillColor || (sel.bgMode === 'white' ? '#ffffff' : '#fef08a');
+          const op = !hasFill ? 0 : (sel.fillMode === 'light' ? 20 : (typeof sel.fillOpacity === 'number' ? sel.fillOpacity : 100));
+          document.getElementById('beFillOpacityInput').value = op;
+          document.getElementById('beFillOpacityVal').textContent = `${op}%`;
+
+          const bStyle = sel.borderStyle || (isText ? 'none' : 'solid');
+          const bMap = { none: 'Çizgi: Yok', solid: 'Çizgi: Düz', dashed: 'Çizgi: Kesikli' };
+          document.getElementById('beBorderStyleBtn').textContent = bMap[bStyle];
+          document.getElementById('beBorderColorInput').value = sel.borderColor || sel.color || '#0f172a';
+          document.getElementById('beBorderThickBtn').textContent = `${sel.borderWidth || sel.strokeWidth || 2}px`;
+          document.getElementById('beRadiusBtn').textContent = (sel.borderRadius || 0) > 0 ? 'Köşe: Yuvarlak' : 'Köşe: Dik';
+        }
+      }
+    }
+
+    function beGetHandlesForAnn(ann, cw, ch) {
+      if (!ann || ann.locked) return [];
+      if (ann.type === 'arrow' || ann.type === 'line') {
+        return [
+          { k: 'start', x: ann.x * cw, y: ann.y * ch },
+          { k: 'end', x: (ann.x + ann.w) * cw, y: (ann.y + ann.h) * ch }
+        ];
+      }
+      const b = beGetAnnBounds(ann);
+      const rx = b.x * cw, ry = b.y * ch, rw = b.w * cw, rh = b.h * ch;
+      return [
+        { k: 'nw', x: rx, y: ry },
+        { k: 'n', x: rx + rw / 2, y: ry },
+        { k: 'ne', x: rx + rw, y: ry },
+        { k: 'e', x: rx + rw, y: ry + rh / 2 },
+        { k: 'se', x: rx + rw, y: ry + rh },
+        { k: 's', x: rx + rw / 2, y: ry + rh },
+        { k: 'sw', x: rx, y: ry + rh },
+        { k: 'w', x: rx, y: ry + rh / 2 }
+      ];
+    }
+
+    function beRenderCanvas() {
+      if (!beState.block || !beState.baseCanvas) return;
+      const cw = beState.baseCanvas.width;
+      const ch = beState.baseCanvas.height;
+      beCanvas.width = cw;
+      beCanvas.height = ch;
+
+      // Apply Zoom via container/canvas CSS width
+      const stageWrap = document.getElementById('blockEditorStageWrap');
+      const fitW = Math.max(260, Math.min(cw, (stageWrap ? stageWrap.clientWidth - 32 : cw)));
+      beCanvas.style.width = `${Math.round(fitW * beState.zoom)}px`;
+      beCanvas.style.height = 'auto';
+
+      const ctx = beCanvas.getContext('2d');
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(beState.baseCanvas, 0, 0);
+      drawAnnotationsOnCanvas(ctx, beState.block, cw, ch, true, beState.baseCanvas);
+
+      // Draw active cropcopy selection preview
+      if (beState.drawing && beState.drawing.ann && beState.drawing.ann.type === 'cropcopy_temp') {
+        const d = beState.drawing.ann;
+        ctx.save();
+        ctx.strokeStyle = '#059669';
+        ctx.lineWidth = Math.max(2, cw / 300);
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(d.x * cw, d.y * ch, d.w * cw, d.h * ch);
+        ctx.restore();
+      }
+
+      const sel = beGetSelectedAnn();
+      if (sel && beState.editingTextId !== sel.id && beState.editingTableId !== sel.id) {
+        const b = beGetAnnBounds(sel);
+        const rx = b.x * cw, ry = b.y * ch, rw = b.w * cw, rh = b.h * ch;
+        ctx.save();
+        ctx.strokeStyle = sel.locked ? '#f59e0b' : '#4f46e5';
+        ctx.lineWidth = Math.max(2, cw / 320);
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.setLineDash([]);
+
+        if (sel.locked) {
+          ctx.fillStyle = '#f59e0b';
+          ctx.fillRect(rx, Math.max(0, ry - 20), 54, 18);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 11px Inter, sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('KİLİTLİ', rx + 6, Math.max(9, ry - 11));
+        }
+
+        const handles = beGetHandlesForAnn(sel, cw, ch);
+        const hr = Math.max(9, cw / 58);
+        handles.forEach(h => {
+          ctx.beginPath();
+          ctx.arc(h.x, h.y, hr, 0, Math.PI * 2);
+          ctx.fillStyle = '#4f46e5';
+          ctx.fill();
+          ctx.lineWidth = Math.max(2.5, hr * 0.3);
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+      beSyncPropUI();
+    }
+
+    function beCommitInlineText() {
+      if (!beState.editingTextId || !beState.block) return;
+      const ann = (beState.block.annotations || []).find(a => a.id === beState.editingTextId);
+      if (ann) {
+        ann.html = beInlineText.innerHTML || 'Metin';
+      }
+      beState.editingTextId = null;
+      beInlineText.classList.add('hidden');
+      const donePill = document.getElementById('beInlineDonePill');
+      if (donePill) donePill.classList.add('hidden');
+      beRenderCanvas();
+    }
+
+    function beOpenInlineText(ann) {
+      if (!ann || ann.type !== 'text' || ann.locked) return;
+      beCommitInlineTable();
+      beState.editingTextId = ann.id;
+      beState.selectedId = ann.id;
+      const rect = beCanvas.getBoundingClientRect();
+      const dispScale = rect.width / beCanvas.width;
+      const fontSize = Math.max(16, Math.round((ann.fontSize || 18) * (beCanvas.width / 700) * dispScale));
+      beInlineText.style.left = `${ann.x * rect.width}px`;
+      beInlineText.style.top = `${ann.y * rect.height}px`;
+      beInlineText.style.width = `${Math.max(100, ann.w * rect.width)}px`;
+      beInlineText.style.minHeight = `${Math.max(38, ann.h * rect.height)}px`;
+      beInlineText.style.fontSize = `${fontSize}px`;
+      beInlineText.style.color = ann.color || '#0f172a';
+      beInlineText.style.textAlign = ann.align || 'left';
+      beInlineText.style.fontFamily = getCanvasFontFamily(ann.fontFamily || 'sans');
+      beInlineText.style.backgroundColor = (ann.fillMode === 'solid' || ann.bgMode === 'white') ? (ann.fillColor || '#ffffff') : 'rgba(255,255,255,0.92)';
+      beInlineText.innerHTML = ann.html || 'Metin';
+      beInlineText.classList.remove('hidden');
+      const donePill = document.getElementById('beInlineDonePill');
+      if (donePill) {
+        donePill.style.left = `${Math.max(4, ann.x * rect.width)}px`;
+        donePill.style.top = `${Math.max(4, ann.y * rect.height - 32)}px`;
+        donePill.classList.remove('hidden');
+      }
+      beRenderCanvas();
+      setTimeout(() => { beInlineText.focus(); }, 20);
+    }
+
+    function beCommitInlineTable() {
+      if (!beState.editingTableId || !beState.block) return;
+      const ann = (beState.block.annotations || []).find(a => a.id === beState.editingTableId);
+      if (ann) {
+        const inputs = beInlineTable.querySelectorAll('input[data-r][data-c]');
+        inputs.forEach(inp => {
+          const r = parseInt(inp.getAttribute('data-r'), 10);
+          const c = parseInt(inp.getAttribute('data-c'), 10);
+          if (!ann.cells[r]) ann.cells[r] = [];
+          ann.cells[r][c] = inp.value;
+        });
+      }
+      beState.editingTableId = null;
+      beInlineTable.classList.add('hidden');
+      beInlineTable.innerHTML = '';
+      beRenderCanvas();
+    }
+
+    function beOpenInlineTable(ann) {
+      if (!ann || ann.type !== 'table' || ann.locked) return;
+      beCommitInlineText();
+      beState.editingTableId = ann.id;
+      beState.selectedId = ann.id;
+      const rect = beCanvas.getBoundingClientRect();
+      beInlineTable.style.left = `${ann.x * rect.width}px`;
+      beInlineTable.style.top = `${ann.y * rect.height}px`;
+      beInlineTable.style.width = `${Math.max(180, ann.w * rect.width)}px`;
+      beInlineTable.style.minHeight = `${Math.max(90, ann.h * rect.height)}px`;
+
+      const rows = ann.rows || 2, cols = ann.cols || 2;
+      let tblHtml = `<div class="grid gap-1" style="grid-template-columns:repeat(${cols}, minmax(0, 1fr))">`;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const val = (ann.cells && ann.cells[r] && ann.cells[r][c]) ? String(ann.cells[r][c]).replace(/"/g, '&quot;') : '';
+          tblHtml += `<input type="text" data-r="${r}" data-c="${c}" value="${val}" style="font-size:16px;" class="w-full px-1.5 py-1 border border-slate-300 rounded bg-white text-slate-900 ${r === 0 ? 'font-bold bg-slate-100' : ''}" placeholder="${r === 0 ? 'Başlık' : '...'}" />`;
+        }
+      }
+      tblHtml += `</div><div class="flex justify-end mt-1.5"><button type="button" id="beDoneTableBtn" class="px-2.5 py-1 rounded text-[11px] font-semibold">Tabloyu Uygula</button></div>`;
+      beInlineTable.innerHTML = tblHtml;
+      beInlineTable.classList.remove('hidden');
+      document.getElementById('beDoneTableBtn').addEventListener('click', beCommitInlineTable);
+      beRenderCanvas();
+    }
+
+    function openBlockEditor(block) {
+      if (!block || block.isVirtualFooter) return;
+      beState.block = block;
+      if (!Array.isArray(block.annotations)) block.annotations = [];
+      beState.baseCanvas = renderBaseBlockToCanvas(block);
+      beState.tool = 'select';
+      beState.selectedId = null;
+      beState.undoStack = [];
+      beState.redoStack = [];
+      beState.zoom = 1.0;
+      beState.editingTextId = null;
+      beState.editingTableId = null;
+      beInlineText.classList.add('hidden');
+      beInlineTable.classList.add('hidden');
+      const donePill = document.getElementById('beInlineDonePill');
+      if (donePill) donePill.classList.add('hidden');
+      document.getElementById('beTitle').textContent = `${block.label} — Mini Editör`;
+      beModal.classList.remove('hidden');
+      beRenderCanvas();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeBlockEditor() {
+      beCommitInlineText();
+      beCommitInlineTable();
+      beModal.classList.add('hidden');
+      beState.block = null;
+      recomputeLayoutAndRender();
+      scheduleAutoSave();
+    }
+
+    document.getElementById('openBlockEditorBtn').addEventListener('click', () => {
+      const blk = getSelectedBlock();
+      if (blk && !blk.isVirtualFooter) openBlockEditor(blk);
+    });
+    document.getElementById('beSaveCloseBtn').addEventListener('click', closeBlockEditor);
+
+    document.getElementById('beZoomOutBtn').addEventListener('click', () => {
+      beState.zoom = Math.max(0.75, Math.round((beState.zoom - 0.25) * 100) / 100);
+      beRenderCanvas();
+    });
+    document.getElementById('beZoomInBtn').addEventListener('click', () => {
+      beState.zoom = Math.min(3.0, Math.round((beState.zoom + 0.25) * 100) / 100);
+      beRenderCanvas();
+    });
+
+    document.getElementById('beUndoBtn').addEventListener('click', () => {
+      if (!beState.block || beState.undoStack.length === 0) return;
+      beCommitInlineText();
+      beCommitInlineTable();
+      beState.redoStack.push(JSON.stringify(beState.block.annotations || []));
+      const prev = beState.undoStack.pop();
+      beState.block.annotations = JSON.parse(prev);
+      beState.selectedId = null;
+      beRenderCanvas();
+    });
+
+    document.getElementById('beRedoBtn').addEventListener('click', () => {
+      if (!beState.block || beState.redoStack.length === 0) return;
+      beCommitInlineText();
+      beCommitInlineTable();
+      beState.undoStack.push(JSON.stringify(beState.block.annotations || []));
+      const nxt = beState.redoStack.pop();
+      beState.block.annotations = JSON.parse(nxt);
+      beState.selectedId = null;
+      beRenderCanvas();
+    });
+
+    document.getElementById('beLockBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      beSnapshotUndo();
+      sel.locked = !sel.locked;
+      showToast(sel.locked ? 'Öğe kilitlendi.' : 'Öğe kilidi açıldı.', 'info');
+      beRenderCanvas();
+    });
+
+    document.getElementById('beDuplicateBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || !beState.block) return;
+      beCommitInlineText();
+      beCommitInlineTable();
+      beSnapshotUndo();
+      const copy = JSON.parse(JSON.stringify(sel));
+      copy.id = 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      copy.locked = false;
+      if (typeof copy.x === 'number') copy.x = Math.min(0.9, copy.x + 0.03);
+      if (typeof copy.y === 'number') copy.y = Math.min(0.9, copy.y + 0.03);
+      if (Array.isArray(copy.points)) copy.points = copy.points.map(p => ({ x: Math.min(1, p.x + 0.03), y: Math.min(1, p.y + 0.03) }));
+      beState.block.annotations.push(copy);
+      beState.selectedId = copy.id;
+      beRenderCanvas();
+    });
+
+    document.getElementById('beDeleteBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      openConfirmModal({
+        title: 'Öğeyi Sil',
+        message: 'Seçili metin, şekil veya çizim öğesini kaldırmak istiyor musunuz?',
+        confirmText: 'Evet, Sil',
+        onConfirm: () => {
+          beCommitInlineText();
+          beCommitInlineTable();
+          beSnapshotUndo();
+          beState.block.annotations = beState.block.annotations.filter(a => a.id !== sel.id);
+          beState.selectedId = null;
+          beRenderCanvas();
+          showToast('Öğe silindi.', 'info');
+        }
+      });
+    });
+
+    document.getElementById('beRotateMinusBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || sel.locked) return;
+      beSnapshotUndo();
+      sel.rotation = ((sel.rotation || 0) - 15) % 360;
+      beRenderCanvas();
+    });
+    document.getElementById('beRotatePlusBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || sel.locked) return;
+      beSnapshotUndo();
+      sel.rotation = ((sel.rotation || 0) + 15) % 360;
+      beRenderCanvas();
+    });
+
+    document.getElementById('beBringFrontBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || !beState.block) return;
+      beSnapshotUndo();
+      beState.block.annotations = beState.block.annotations.filter(a => a.id !== sel.id);
+      beState.block.annotations.push(sel);
+      beRenderCanvas();
+    });
+
+    document.getElementById('beSendBackBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || !beState.block) return;
+      beSnapshotUndo();
+      beState.block.annotations = beState.block.annotations.filter(a => a.id !== sel.id);
+      beState.block.annotations.unshift(sel);
+      beRenderCanvas();
+    });
+
+    const beToolsDropdown = document.getElementById('beToolsDropdown');
+    const bePropBar = document.getElementById('blockEditorPropBar');
+    const beToolsMenuBtn = document.getElementById('beToolsMenuBtn');
+    const bePropsMenuBtn = document.getElementById('bePropsMenuBtn');
+
+    beToolsMenuBtn.addEventListener('click', () => {
+      bePropBar.classList.add('hidden');
+      beToolsDropdown.classList.toggle('hidden');
+      beToolsMenuBtn.classList.toggle('be-active', !beToolsDropdown.classList.contains('hidden'));
+      bePropsMenuBtn.classList.remove('be-active');
+    });
+    document.getElementById('beCloseToolsDropdownBtn').addEventListener('click', () => {
+      beToolsDropdown.classList.add('hidden');
+      beToolsMenuBtn.classList.remove('be-active');
+    });
+
+    bePropsMenuBtn.addEventListener('click', () => {
+      beToolsDropdown.classList.add('hidden');
+      bePropBar.classList.toggle('hidden');
+      bePropsMenuBtn.classList.toggle('be-active', !bePropBar.classList.contains('hidden'));
+      beToolsMenuBtn.classList.remove('be-active');
+    });
+    document.getElementById('beClosePropsDropdownBtn').addEventListener('click', () => {
+      bePropBar.classList.add('hidden');
+      bePropsMenuBtn.classList.remove('be-active');
+    });
+
+    document.querySelectorAll('.be-tool-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        beCommitInlineText();
+        beCommitInlineTable();
+        beState.tool = btn.getAttribute('data-be-tool');
+        if (beState.tool !== 'select') beState.selectedId = null;
+        beToolsDropdown.classList.add('hidden');
+        beToolsMenuBtn.classList.remove('be-active');
+        if (beState.tool === 'cropcopy') showToast('Kopyalamak istediğin bölgenin üzerine kutu çiz.', 'info');
+        beRenderCanvas();
+      });
+    });
+
+    // Ready Exam Templates & Image Upload
+    document.getElementById('beToggleTemplatesBtn').addEventListener('click', () => {
+      document.getElementById('beTemplatesBar').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('[data-be-tpl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!beState.block) return;
+        beCommitInlineText();
+        beCommitInlineTable();
+        beSnapshotUndo();
+        const tpl = btn.getAttribute('data-be-tpl');
+        const id = 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        let ann = null;
+        if (tpl === 'opts4' || tpl === 'opts5') {
+          const txt = tpl === 'opts5' ? 'A) <br>B) <br>C) <br>D) <br>E) ' : 'A) <br>B) <br>C) <br>D) ';
+          ann = { id, type: 'text', x: 0.08, y: 0.55, w: 0.35, h: 0.25, html: txt, fontSize: 16, color: '#0f172a', align: 'left', opacity: 100, fillMode: 'none', borderStyle: 'none' };
+        } else if (tpl === 'puan10') {
+          ann = { id, type: 'text', x: 0.72, y: 0.06, w: 0.22, h: 0.08, html: '<b>(10 Puan)</b>', fontSize: 15, color: '#1e40af', align: 'center', opacity: 100, fillMode: 'solid', fillColor: '#dbeafe', fillOpacity: 100, borderStyle: 'solid', borderColor: '#2563eb', borderWidth: 2, borderRadius: 12 };
+        } else if (tpl === 'dy') {
+          ann = { id, type: 'text', x: 0.06, y: 0.12, w: 0.22, h: 0.08, html: '<b>(  ) D / Y</b>', fontSize: 16, color: '#0f172a', align: 'left', opacity: 100, fillMode: 'none', borderStyle: 'none' };
+        } else if (tpl === 'blank') {
+          ann = { id, type: 'text', x: 0.25, y: 0.35, w: 0.25, h: 0.07, html: '__________', fontSize: 18, color: '#0f172a', align: 'center', opacity: 100, fillMode: 'none', borderStyle: 'none' };
+        } else if (tpl === 'numberline') {
+          ann = { id, type: 'numberline', x: 0.10, y: 0.45, w: 0.78, h: 0.12, color: '#0f172a', opacity: 100 };
+        } else if (tpl === 'coordgrid') {
+          ann = { id, type: 'coordgrid', x: 0.25, y: 0.25, w: 0.42, h: 0.42, color: '#0f172a', opacity: 100 };
+        }
+        if (ann) {
+          beState.block.annotations.push(ann);
+          beState.tool = 'select';
+          beState.selectedId = ann.id;
+          document.getElementById('beTemplatesBar').classList.add('hidden'); document.getElementById('beToolsDropdown').classList.add('hidden'); document.getElementById('beToolsMenuBtn').classList.remove('be-active');
+          beRenderCanvas();
+        }
+      });
+    });
+
+    document.getElementById('beAddImageBtn').addEventListener('click', () => {
+      document.getElementById('beImageFileInput').click();
+    });
+    document.getElementById('beImageFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file || !beState.block) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let iw = img.width, ih = img.height;
+          if (iw > maxDim || ih > maxDim) {
+            const r = Math.min(maxDim / iw, maxDim / ih);
+            iw = Math.round(iw * r); ih = Math.round(ih * r);
+          }
+          const c = document.createElement('canvas');
+          c.width = iw; c.height = ih;
+          c.getContext('2d').drawImage(img, 0, 0, iw, ih);
+          const dataUrl = c.toDataURL('image/png');
+          beSnapshotUndo();
+          const aspect = ih / Math.max(1, iw);
+          const annW = 0.35;
+          const annH = Math.min(0.65, annW * aspect * (beState.baseCanvas.width / Math.max(1, beState.baseCanvas.height)));
+          const ann = {
+            id: 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            type: 'image',
+            x: 0.15,
+            y: 0.15,
+            w: annW,
+            h: Math.max(0.08, annH),
+            dataUrl,
+            opacity: 100
+          };
+          beState.block.annotations.push(ann);
+          beState.tool = 'select';
+          beState.selectedId = ann.id;
+          beRenderCanvas();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function beApplyColor(hex) {
+      const sel = beGetSelectedAnn();
+      if ((sel && (sel.type === 'whiteout' || sel.type === 'eraser')) || (!sel && (beState.tool === 'whiteout' || beState.tool === 'eraser'))) {
+        beState.whiteoutColor = hex;
+      } else {
+        beState.color = hex;
+      }
+      if (sel) {
+        beSnapshotUndo();
+        sel.color = hex;
+        if ((sel.type === 'rect' || sel.type === 'circle' || sel.type === 'triangle') && !sel.borderColor) sel.borderColor = hex;
+        if (beState.editingTextId === sel.id) beInlineText.style.color = hex;
+        beRenderCanvas();
+      } else {
+        beSyncPropUI();
+      }
+    }
+    document.querySelectorAll('.be-color-swatch').forEach(sw => {
+      sw.addEventListener('click', () => beApplyColor(sw.getAttribute('data-be-color')));
+    });
+    document.getElementById('beColorInput').addEventListener('input', (e) => beApplyColor(e.target.value));
+
+    function beSetSizeValue(val) {
+      const sel = beGetSelectedAnn();
+      if (sel) {
+        if (sel.type === 'text') {
+          sel.fontSize = Math.min(60, Math.max(10, val));
+          if (beState.editingTextId === sel.id) {
+            const rect = beCanvas.getBoundingClientRect();
+            beInlineText.style.fontSize = `${Math.max(16, Math.round(sel.fontSize * (beCanvas.width / 700) * (rect.width / beCanvas.width)))}px`;
+          }
+        } else if (sel.type === 'table') {
+          sel.fontSize = Math.min(28, Math.max(9, val));
+        } else {
+          sel.strokeWidth = Math.min(60, Math.max(1, val));
+          if (sel.type === 'rect' || sel.type === 'circle' || sel.type === 'triangle') sel.borderWidth = sel.strokeWidth;
+        }
+        beRenderCanvas();
+      } else {
+        if (beState.tool === 'text') beState.textSize = Math.min(60, Math.max(10, val));
+        else if (beState.tool === 'eraser') beState.eraserSize = Math.min(60, Math.max(6, val));
+        else if (beState.tool === 'highlight') beState.highlightSize = Math.min(48, Math.max(8, val));
+        else beState.brushSize = Math.min(40, Math.max(1, val));
+        beSyncPropUI();
+      }
+    }
+    document.getElementById('beSizeRange').addEventListener('input', (e) => beSetSizeValue(parseInt(e.target.value, 10)));
+    document.getElementById('beSizeMinusBtn').addEventListener('click', () => {
+      const cur = parseInt(document.getElementById('beSizeRange').value, 10) || 18;
+      if (beGetSelectedAnn()) beSnapshotUndo();
+      beSetSizeValue(cur - 2);
+    });
+    document.getElementById('beSizePlusBtn').addEventListener('click', () => {
+      const cur = parseInt(document.getElementById('beSizeRange').value, 10) || 18;
+      if (beGetSelectedAnn()) beSnapshotUndo();
+      beSetSizeValue(cur + 2);
+    });
+
+    function beApplyInlineCmd(cmd, tag, val = null) {
+      const sel = beGetSelectedAnn();
+      if (beState.editingTextId) {
+        beInlineText.focus();
+        document.execCommand(cmd, false, val);
+        return;
+      }
+      if (sel && sel.type === 'text') {
+        beSnapshotUndo();
+        const re = new RegExp(`^<${tag}>([\\s\\S]*)</${tag}>$`, 'i');
+        if (re.test(sel.html || '')) sel.html = sel.html.replace(re, '$1');
+        else sel.html = `<${tag}>${sel.html || 'Metin'}</${tag}>`;
+        beRenderCanvas();
+      }
+    }
+    document.getElementById('beBoldBtn').addEventListener('mousedown', (e) => { e.preventDefault(); beApplyInlineCmd('bold', 'b'); });
+    document.getElementById('beItalicBtn').addEventListener('mousedown', (e) => { e.preventDefault(); beApplyInlineCmd('italic', 'i'); });
+    document.getElementById('beUnderlineBtn').addEventListener('mousedown', (e) => { e.preventDefault(); beApplyInlineCmd('underline', 'u'); });
+    document.getElementById('beSupBtn').addEventListener('mousedown', (e) => { e.preventDefault(); beApplyInlineCmd('superscript', 'sup'); });
+    document.getElementById('beSubBtn').addEventListener('mousedown', (e) => { e.preventDefault(); beApplyInlineCmd('subscript', 'sub'); });
+    document.getElementById('beMarkBtn').addEventListener('mousedown', (e) => { e.preventDefault(); beApplyInlineCmd('hiliteColor', 'mark', '#fef08a'); });
+
+    document.querySelectorAll('[data-be-sym]').forEach(btn => {
+      btn.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        const sym = btn.getAttribute('data-be-sym');
+        if (beState.editingTextId) {
+          beInlineText.focus();
+          document.execCommand('insertText', false, sym);
+        } else {
+          const sel = beGetSelectedAnn();
+          if (sel && sel.type === 'text') {
+            beSnapshotUndo();
+            sel.html = (sel.html || '') + sym;
+            beRenderCanvas();
+          }
+        }
+      });
+    });
+
+    document.getElementById('beFontFamilyBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (sel && sel.type === 'text') {
+        beSnapshotUndo();
+        const order = ['sans', 'serif', 'mono'];
+        sel.fontFamily = order[(order.indexOf(sel.fontFamily || 'sans') + 1) % order.length];
+        if (beState.editingTextId === sel.id) beInlineText.style.fontFamily = getCanvasFontFamily(sel.fontFamily);
+        beRenderCanvas();
+      }
+    });
+
+    document.getElementById('beLineHeightBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (sel && sel.type === 'text') {
+        beSnapshotUndo();
+        const order = [1.0, 1.28, 1.6];
+        const curIdx = order.findIndex(v => Math.abs(v - (sel.lineHeight || 1.28)) < 0.1);
+        sel.lineHeight = order[(curIdx + 1) % order.length];
+        beRenderCanvas();
+      }
+    });
+
+    document.getElementById('beAlignBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (sel && sel.type === 'text') {
+        beSnapshotUndo();
+        const order = ['left', 'center', 'right'];
+        sel.align = order[(order.indexOf(sel.align || 'left') + 1) % order.length];
+        if (beState.editingTextId === sel.id) beInlineText.style.textAlign = sel.align;
+        beRenderCanvas();
+      }
+    });
+
+    document.getElementById('beEditTextInlineBtn').addEventListener('click', () => {
+      if (beState.editingTextId) {
+        const keepId = beState.editingTextId;
+        beCommitInlineText();
+        beState.selectedId = keepId;
+        beRenderCanvas();
+        return;
+      }
+      const sel = beGetSelectedAnn();
+      if (sel && sel.type === 'text') beOpenInlineText(sel);
+    });
+
+    document.getElementById('beGlobalOpacityInput').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      beState.globalOpacity = val;
+      const sel = beGetSelectedAnn();
+      if (sel) {
+        sel.opacity = val;
+        beRenderCanvas();
+      } else {
+        beSyncPropUI();
+      }
+    });
+
+    document.getElementById('beFillToggleBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      beSnapshotUndo();
+      const hasFill = sel.fillMode === 'solid' || sel.fillMode === 'light' || (!sel.fillMode && sel.bgMode === 'white');
+      if (hasFill) {
+        sel.fillMode = 'none';
+        sel.bgMode = 'transparent';
+        sel.fillOpacity = 0;
+      } else {
+        sel.fillMode = 'solid';
+        if (!sel.fillColor) sel.fillColor = sel.type === 'text' ? '#ffffff' : '#fef08a';
+        if (!sel.fillOpacity) sel.fillOpacity = sel.type === 'text' ? 100 : 35;
+      }
+      beRenderCanvas();
+    });
+
+    document.getElementById('beFillColorInput').addEventListener('input', (e) => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      sel.fillMode = 'solid';
+      sel.fillColor = e.target.value;
+      if (!sel.fillOpacity) sel.fillOpacity = 100;
+      beRenderCanvas();
+    });
+
+    document.getElementById('beFillOpacityInput').addEventListener('input', (e) => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      const val = parseInt(e.target.value, 10);
+      if (val <= 0) {
+        sel.fillMode = 'none';
+        sel.bgMode = 'transparent';
+        sel.fillOpacity = 0;
+      } else {
+        sel.fillMode = 'solid';
+        if (!sel.fillColor) sel.fillColor = sel.type === 'text' ? '#ffffff' : '#fef08a';
+        sel.fillOpacity = val;
+      }
+      beRenderCanvas();
+    });
+
+    document.getElementById('beBorderStyleBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      beSnapshotUndo();
+      const cur = sel.borderStyle || (sel.type === 'text' ? 'none' : 'solid');
+      const order = ['none', 'solid', 'dashed'];
+      sel.borderStyle = order[(order.indexOf(cur) + 1) % order.length];
+      if (sel.borderStyle !== 'none' && !sel.borderColor) sel.borderColor = sel.color || '#0f172a';
+      if (sel.borderStyle !== 'none' && !sel.borderWidth) sel.borderWidth = 2;
+      beRenderCanvas();
+    });
+
+    document.getElementById('beBorderColorInput').addEventListener('input', (e) => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      sel.borderColor = e.target.value;
+      if (!sel.borderStyle || sel.borderStyle === 'none') sel.borderStyle = 'solid';
+      beRenderCanvas();
+    });
+
+    document.getElementById('beBorderThickBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      beSnapshotUndo();
+      const cur = sel.borderWidth || sel.strokeWidth || 2;
+      const next = cur >= 8 ? 1 : cur + 2;
+      sel.borderWidth = next;
+      sel.strokeWidth = next;
+      if (!sel.borderStyle || sel.borderStyle === 'none') sel.borderStyle = 'solid';
+      beRenderCanvas();
+    });
+
+    document.getElementById('beRadiusBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel) return;
+      beSnapshotUndo();
+      sel.borderRadius = (sel.borderRadius || 0) > 0 ? 0 : 14;
+      beRenderCanvas();
+    });
+
+    document.getElementById('beLineDashBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || sel.type !== 'line') return;
+      beSnapshotUndo();
+      sel.borderStyle = sel.borderStyle === 'dashed' ? 'solid' : 'dashed';
+      beRenderCanvas();
+    });
+
+    // Table Add/Remove Rows & Cols + Header Color
+    document.getElementById('beTblRowPlus').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || sel.type !== 'table' || sel.rows >= 10) return;
+      beSnapshotUndo();
+      sel.rows += 1;
+      sel.cells.push(Array(sel.cols).fill(''));
+      beRenderCanvas();
+    });
+    document.getElementById('beTblRowMinus').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || sel.type !== 'table' || sel.rows <= 1) return;
+      beSnapshotUndo();
+      sel.rows -= 1;
+      sel.cells.pop();
+      beRenderCanvas();
+    });
+    document.getElementById('beTblColPlus').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || sel.type !== 'table' || sel.cols >= 8) return;
+      beSnapshotUndo();
+      sel.cols += 1;
+      sel.cells.forEach((row, r) => row.push(r === 0 ? `Sütun ${sel.cols}` : ''));
+      beRenderCanvas();
+    });
+    document.getElementById('beTblColMinus').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (!sel || sel.type !== 'table' || sel.cols <= 1) return;
+      beSnapshotUndo();
+      sel.cols -= 1;
+      sel.cells.forEach(row => row.pop());
+      beRenderCanvas();
+    });
+    document.getElementById('beTblHeaderColor').addEventListener('input', (e) => {
+      const sel = beGetSelectedAnn();
+      if (!sel || sel.type !== 'table') return;
+      sel.headerColor = e.target.value;
+      beRenderCanvas();
+    });
+
+    document.querySelectorAll('[data-be-table]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!beState.block) return;
+        beCommitInlineText();
+        beCommitInlineTable();
+        const [cols, rows] = btn.getAttribute('data-be-table').split('x').map(Number);
+        beSnapshotUndo();
+        const cells = Array.from({ length: rows }, (_, r) =>
+          Array.from({ length: cols }, (_, c) => (r === 0 ? `Sütun ${c + 1}` : ''))
+        );
+        const ann = {
+          id: 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'table',
+          x: 0.12,
+          y: 0.15,
+          w: 0.65,
+          h: Math.min(0.65, 0.08 * rows + 0.04),
+          rows,
+          cols,
+          cells,
+          color: '#1e293b',
+          headerColor: '#f1f5f9',
+          fontSize: 13,
+          opacity: beState.globalOpacity
+        };
+        beState.block.annotations.push(ann);
+        beState.tool = 'select';
+        beState.selectedId = ann.id;
+        beOpenInlineTable(ann);
+      });
+    });
+
+    document.getElementById('beEditTableCellsBtn').addEventListener('click', () => {
+      const sel = beGetSelectedAnn();
+      if (sel && sel.type === 'table') beOpenInlineTable(sel);
+    });
+
+    function beGetPointerNorm(e) {
+      const rect = beCanvas.getBoundingClientRect();
+      return {
+        x: Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)),
+        y: Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)),
+        px: e.clientX - rect.left,
+        py: e.clientY - rect.top,
+        rectW: rect.width,
+        rectH: rect.height
+      };
+    }
+
+    function beHitTestHandle(ann, pt) {
+      if (!ann || ann.locked || !beCanvas.width) return null;
+      const handles = beGetHandlesForAnn(ann, pt.rectW, pt.rectH);
+      const tolPx = 26;
+      for (const h of handles) {
+        if (Math.hypot(pt.px - h.x, pt.py - h.y) <= tolPx) return h.k;
+      }
+      return null;
+    }
+
+    function beHitTestAnn(pt) {
+      const anns = beState.block ? (beState.block.annotations || []) : [];
+      const padX = 16 / Math.max(100, pt.rectW);
+      const padY = 16 / Math.max(100, pt.rectH);
+      for (let i = anns.length - 1; i >= 0; i--) {
+        const b = beGetAnnBounds(anns[i]);
+        if (pt.x >= b.x - padX && pt.x <= b.x + b.w + padX && pt.y >= b.y - padY && pt.y <= b.y + b.h + padY) {
+          return anns[i];
+        }
+      }
+      return null;
+    }
+
+    const beLoupe = document.getElementById('beEyedropperLoupe');
+    const beLoupeRing = document.getElementById('beLoupeRing');
+    const beLoupeCanvas = document.getElementById('beLoupeCanvas');
+    const beLoupeHex = document.getElementById('beLoupeHex');
+
+    function beUpdateEyedropperLoupe(e, pt) {
+      if (!beState.baseCanvas) return '#ffffff';
+      const bw = beState.baseCanvas.width;
+      const bh = beState.baseCanvas.height;
+      const sx = Math.min(bw - 1, Math.max(0, Math.round(pt.x * bw)));
+      const sy = Math.min(bh - 1, Math.max(0, Math.round(pt.y * bh)));
+      const pxData = beState.baseCanvas.getContext('2d', { willReadFrequently: true }).getImageData(sx, sy, 1, 1).data;
+      const hex = '#' + [pxData[0], pxData[1], pxData[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      beState.lastPickedHex = hex;
+
+      const lCtx = beLoupeCanvas.getContext('2d');
+      lCtx.imageSmoothingEnabled = false;
+      lCtx.fillStyle = '#ffffff';
+      lCtx.fillRect(0, 0, 76, 76);
+      const sampleR = 14;
+      lCtx.drawImage(beState.baseCanvas, sx - sampleR, sy - sampleR, sampleR * 2, sampleR * 2, 0, 0, 76, 76);
+
+      beLoupeRing.style.borderColor = hex;
+      beLoupeHex.textContent = hex.toUpperCase();
+      beLoupe.style.left = `${Math.max(8, Math.min(window.innerWidth - 84, e.clientX - 38))}px`;
+      beLoupe.style.top = `${Math.max(8, e.clientY - 108)}px`;
+      beLoupe.classList.remove('hidden');
+      return hex;
+    }
+
+    document.getElementById('beEyedropperBtn').addEventListener('click', () => {
+      beState.eyedropper = !beState.eyedropper;
+      beSyncPropUI();
+      if (beState.eyedropper) { document.getElementById('blockEditorPropBar').classList.add('hidden'); document.getElementById('bePropsMenuBtn').classList.remove('be-active'); showToast('Parmağını resmin üzerinde gezdirip istediğin tonda bırak.', 'info'); }
+    });
+
+    beCanvas.addEventListener('pointerdown', (e) => {
+      if (!beState.block) return;
+      if (beState.editingTextId) {
+        const keepId = beState.editingTextId;
+        beCommitInlineText();
+        beState.selectedId = keepId;
+        beRenderCanvas();
+        return;
+      }
+      if (beState.editingTableId) {
+        const keepId = beState.editingTableId;
+        beCommitInlineTable();
+        beState.selectedId = keepId;
+        beRenderCanvas();
+        return;
+      }
+
+      const pt = beGetPointerNorm(e);
+
+      if (beState.eyedropper && beState.baseCanvas) {
+        beState.pickingColor = true;
+        try { beCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        beUpdateEyedropperLoupe(e, pt);
+        return;
+      }
+
+      if (beState.tool === 'select') {
+        const curSel = beGetSelectedAnn();
+        const handle = beHitTestHandle(curSel, pt);
+        if (curSel && handle) {
+          beSnapshotUndo();
+          const ob = beGetAnnBounds(curSel);
+          beState.dragging = {
+            mode: 'resize',
+            handle,
+            ann: curSel,
+            startPt: pt,
+            orig: { ...curSel, ob, points: curSel.points ? curSel.points.map(p => ({ ...p })) : null }
+          };
+          try { beCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+          return;
+        }
+        const hit = beHitTestAnn(pt);
+        beState.selectedId = hit ? hit.id : null;
+        if (hit && !hit.locked) {
+          beSnapshotUndo();
+          beState.dragging = {
+            mode: 'move',
+            ann: hit,
+            startPt: pt,
+            orig: { x: hit.x, y: hit.y, points: hit.points ? hit.points.map(p => ({ ...p })) : null }
+          };
+          try { beCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        beRenderCanvas();
+        return;
+      }
+
+      if (beState.tool === 'text') {
+        beSnapshotUndo();
+        const ann = {
+          id: 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'text',
+          x: Math.min(0.70, pt.x),
+          y: Math.min(0.84, pt.y),
+          w: 0.30,
+          h: 0.11,
+          html: 'Metin',
+          fontSize: beState.textSize || 18,
+          color: beState.color || '#0f172a',
+          align: 'left',
+          fontFamily: 'sans',
+          lineHeight: 1.28,
+          opacity: beState.globalOpacity,
+          fillMode: 'none',
+          fillColor: '#ffffff',
+          fillOpacity: 0,
+          borderStyle: 'solid',
+          borderColor: beState.color || '#0f172a',
+          borderWidth: 2,
+          borderRadius: 8
+        };
+        beState.block.annotations.push(ann);
+        beState.tool = 'select';
+        beState.selectedId = ann.id;
+        beOpenInlineText(ann);
+        return;
+      }
+
+      if (beState.tool === 'table') {
+        document.querySelector('[data-be-table="3x3"]').click();
+        return;
+      }
+
+      if (beState.tool === 'cropcopy') {
+        beState.drawing = { ann: { type: 'cropcopy_temp', x: pt.x, y: pt.y, w: 0.02, h: 0.02 }, startPt: pt };
+        try { beCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        beRenderCanvas();
+        return;
+      }
+
+      beSnapshotUndo();
+      const id = 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      if (beState.tool === 'brush' || beState.tool === 'highlight' || beState.tool === 'eraser') {
+        const sw = beState.tool === 'eraser' ? beState.eraserSize : (beState.tool === 'highlight' ? beState.highlightSize : beState.brushSize);
+        const col = beState.tool === 'eraser' ? (beState.whiteoutColor || '#ffffff') : (beState.tool === 'highlight' ? (beState.color === '#0f172a' ? '#eab308' : beState.color) : beState.color);
+        const ann = {
+          id,
+          type: beState.tool,
+          points: [{ x: pt.x, y: pt.y }],
+          color: col,
+          strokeWidth: sw,
+          opacity: beState.globalOpacity
+        };
+        beState.block.annotations.push(ann);
+        beState.drawing = { ann, startPt: pt };
+      } else {
+        const ann = {
+          id,
+          type: beState.tool,
+          x: pt.x,
+          y: pt.y,
+          w: 0.02,
+          h: 0.02,
+          color: beState.tool === 'whiteout' ? (beState.whiteoutColor || '#ffffff') : beState.color,
+          borderColor: beState.color,
+          strokeWidth: beState.brushSize || 3,
+          borderWidth: beState.brushSize || 3,
+          borderStyle: 'solid',
+          opacity: beState.globalOpacity,
+          fillMode: 'none',
+          fillColor: '#fef08a',
+          fillOpacity: 35,
+          borderRadius: 0
+        };
+        beState.block.annotations.push(ann);
+        beState.drawing = { ann, startPt: pt };
+      }
+      try { beCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+      beRenderCanvas();
+    });
+
+    beCanvas.addEventListener('pointermove', (e) => {
+      if (beState.pickingColor) {
+        const pt = beGetPointerNorm(e);
+        beUpdateEyedropperLoupe(e, pt);
+        return;
+      }
+      if (!beState.dragging && !beState.drawing) return;
+      const pt = beGetPointerNorm(e);
+      if (beState.dragging) {
+        const d = beState.dragging;
+        const dx = pt.x - d.startPt.x;
+        const dy = pt.y - d.startPt.y;
+        if (d.mode === 'move') {
+          if (d.ann.type === 'brush' || d.ann.type === 'highlight' || d.ann.type === 'eraser') {
+            d.ann.points = d.orig.points.map(p => ({ x: Math.min(1, Math.max(0, p.x + dx)), y: Math.min(1, Math.max(0, p.y + dy)) }));
+          } else {
+            d.ann.x = Math.min(0.95, Math.max(0, d.orig.x + dx));
+            d.ann.y = Math.min(0.95, Math.max(0, d.orig.y + dy));
+          }
+        } else if (d.mode === 'resize') {
+          const o = d.orig;
+          if (d.ann.type === 'arrow' || d.ann.type === 'line') {
+            if (d.handle === 'start') {
+              d.ann.x = o.x + dx;
+              d.ann.y = o.y + dy;
+              d.ann.w = o.w - dx;
+              d.ann.h = o.h - dy;
+            } else {
+              d.ann.w = o.w + dx;
+              d.ann.h = o.h + dy;
+            }
+          } else if (d.ann.type === 'brush' || d.ann.type === 'highlight' || d.ann.type === 'eraser') {
+            const ob = o.ob;
+            let nx = ob.x, ny = ob.y, nw = ob.w, nh = ob.h;
+            if (d.handle.includes('e')) nw = Math.max(0.04, ob.w + dx);
+            if (d.handle.includes('s')) nh = Math.max(0.04, ob.h + dy);
+            if (d.handle.includes('w')) { nx = Math.min(ob.x + ob.w - 0.04, ob.x + dx); nw = ob.x + ob.w - nx; }
+            if (d.handle.includes('n')) { ny = Math.min(ob.y + ob.h - 0.04, ob.y + dy); nh = ob.y + ob.h - ny; }
+            const oldW = Math.max(0.001, ob.w);
+            const oldH = Math.max(0.001, ob.h);
+            d.ann.points = o.points.map(p => ({
+              x: Math.min(1, Math.max(0, nx + ((p.x - ob.x) / oldW) * nw)),
+              y: Math.min(1, Math.max(0, ny + ((p.y - ob.y) / oldH) * nh))
+            }));
+          } else {
+            let nx = o.x, ny = o.y, nw = o.w, nh = o.h;
+            if (d.handle.includes('e')) nw = Math.max(0.04, o.w + dx);
+            if (d.handle.includes('s')) nh = Math.max(0.04, o.h + dy);
+            if (d.handle.includes('w')) { nx = Math.min(o.x + o.w - 0.04, o.x + dx); nw = o.x + o.w - nx; }
+            if (d.handle.includes('n')) { ny = Math.min(o.y + o.h - 0.04, o.y + dy); nh = o.y + o.h - ny; }
+            d.ann.x = nx; d.ann.y = ny; d.ann.w = nw; d.ann.h = nh;
+          }
+        }
+        beRenderCanvas();
+      } else if (beState.drawing) {
+        const dr = beState.drawing;
+        if (dr.ann.type === 'brush' || dr.ann.type === 'highlight' || dr.ann.type === 'eraser') {
+          dr.ann.points.push({ x: pt.x, y: pt.y });
+        } else if (dr.ann.type === 'arrow' || dr.ann.type === 'line') {
+          dr.ann.w = pt.x - dr.startPt.x;
+          dr.ann.h = pt.y - dr.startPt.y;
+        } else {
+          dr.ann.x = Math.min(dr.startPt.x, pt.x);
+          dr.ann.y = Math.min(dr.startPt.y, pt.y);
+          dr.ann.w = Math.max(0.03, Math.abs(pt.x - dr.startPt.x));
+          dr.ann.h = Math.max(0.03, Math.abs(pt.y - dr.startPt.y));
+        }
+        beRenderCanvas();
+      }
+    });
+
+    beCanvas.addEventListener('pointerup', () => {
+      if (beState.pickingColor) {
+        beState.pickingColor = false;
+        beState.eyedropper = false;
+        beLoupe.classList.add('hidden');
+        const hex = beState.lastPickedHex || '#ffffff';
+        beApplyColor(hex);
+        showToast(`Renk alındı: ${hex.toUpperCase()}`, 'success');
+        return;
+      }
+      if (beState.drawing) {
+        const finished = beState.drawing.ann;
+        beState.drawing = null;
+        if (finished.type === 'cropcopy_temp') {
+          if (finished.w > 0.03 && finished.h > 0.03) {
+            beSnapshotUndo();
+            const copyAnn = {
+              id: 'ann_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              type: 'cropcopy',
+              srcX: finished.x,
+              srcY: finished.y,
+              srcW: finished.w,
+              srcH: finished.h,
+              x: Math.min(0.85, finished.x + 0.04),
+              y: Math.min(0.85, finished.y + 0.04),
+              w: finished.w,
+              h: finished.h,
+              opacity: beState.globalOpacity
+            };
+            beState.block.annotations.push(copyAnn);
+            beState.tool = 'select';
+            beState.selectedId = copyAnn.id;
+            showToast('Parça kopyalandı! İstediğin yere taşıyabilirsin.', 'success');
+          }
+          beRenderCanvas();
+          return;
+        }
+        if (finished.type !== 'brush' && finished.type !== 'highlight' && finished.type !== 'eraser') {
+          beState.tool = 'select';
+          beState.selectedId = finished.id;
+        }
+        beRenderCanvas();
+      }
+      beState.dragging = null;
+    });
+
+    const beDonePill = document.getElementById('beInlineDonePill');
+    if (beDonePill) {
+      beDonePill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const keepId = beState.editingTextId;
+        beCommitInlineText();
+        if (keepId) beState.selectedId = keepId;
+        beRenderCanvas();
+      });
+    }
+
+    beCanvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) e.preventDefault();
+    }, { passive: false });
+    beCanvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 1) e.preventDefault();
+    }, { passive: false });
+    beCanvas.addEventListener('pointercancel', () => {
+      beState.dragging = null;
+      beState.drawing = null;
+      if (beState.pickingColor) {
+        beState.pickingColor = false;
+        beState.eyedropper = false;
+        beLoupe.classList.add('hidden');
+      }
+    });
+
+    beCanvas.addEventListener('dblclick', (e) => {
+      if (!beState.block) return;
+      const pt = beGetPointerNorm(e);
+      const hit = beHitTestAnn(pt);
+      if (hit && hit.type === 'text') beOpenInlineText(hit);
+      else if (hit && hit.type === 'table') beOpenInlineTable(hit);
     });
 
     window.addEventListener('DOMContentLoaded', async () => {
