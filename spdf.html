@@ -513,7 +513,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 min-w-0">
             <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">PDF Düzenleyici</h1>
-            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v3.3</span>
+            <span id="appVersionBadge" class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 shrink-0">v4.0</span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block">Boşlukları temizle, hedef sayfa sayısına sığdır</p>
         </div>
@@ -764,14 +764,7 @@
               <input id="cleanWatermarkToggle" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
             </label>
 
-            <label class="flex items-center justify-between gap-2 cursor-pointer">
-              <span class="text-xs sm:text-sm text-slate-700">Sayfalara Filigran Ekle</span>
-              <input id="addWatermarkToggle" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
-            </label>
 
-            <div id="watermarkTextRow" class="hidden">
-              <input id="watermarkTextInput" type="text" placeholder="Filigran kodu veya metni (ör. ad9aMP...)" class="w-full text-xs sm:text-sm rounded-lg border border-slate-300 px-3 py-1.5 outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
           </div>
 
           <div class="space-y-1.5 pt-2 border-t border-slate-100">
@@ -791,6 +784,127 @@
           </div>
         </section>
       </div>
+
+      <!-- Dedicated Watermark Adding Section -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Filigran Ekleme</h2>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <span class="text-xs sm:text-sm font-medium text-slate-700">Sayfalara Filigran Ekle</span>
+            <input id="addWatermarkToggle" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+          </label>
+        </div>
+        <div id="watermarkTextRow" class="hidden pt-2 border-t border-slate-100 space-y-3">
+          <input id="watermarkTextInput" type="text" placeholder="Filigran kodu veya metni (ör. ad9aMP...)" class="w-full text-xs sm:text-sm rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <span class="block text-[11px] font-medium text-slate-600">Yerleşim</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-wm-layout="tiled" class="wm-layout-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">Döşeli</button>
+                <button type="button" data-wm-layout="single" class="wm-layout-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">Tek (Ortada)</button>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <span class="block text-[11px] font-medium text-slate-600">Yazı Stili</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-wm-weight="normal" class="wm-weight-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">Normal</button>
+                <button type="button" data-wm-weight="bold" class="wm-weight-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">Kalın</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-medium text-slate-600 mr-1">Renk:</span>
+            <button type="button" data-wm-color="#94a3b8" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#94a3b8" title="Açık Gri"></button>
+            <button type="button" data-wm-color="#334155" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#334155" title="Koyu Gri"></button>
+            <button type="button" data-wm-color="#2563eb" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#2563eb" title="Mavi"></button>
+            <button type="button" data-wm-color="#dc2626" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#dc2626" title="Kırmızı"></button>
+            <button type="button" data-wm-color="#059669" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#059669" title="Yeşil"></button>
+            <button type="button" data-wm-color="#7c3aed" class="wm-color-swatch blk-color-swatch w-6 h-6 rounded-full border border-slate-300 transition" style="background:#7c3aed" title="Mor"></button>
+            <input id="watermarkColorInput" type="color" value="#94a3b8" class="w-7 h-7 p-0 border border-slate-300 rounded cursor-pointer bg-transparent" title="Özel Renk" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-600 font-medium">Boyut</span>
+                <span id="wmSizeVal" class="font-semibold text-blue-600">20 px</span>
+              </div>
+              <input id="wmSizeRange" type="range" min="10" max="72" value="20" class="w-full accent-blue-600" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-600 font-medium">Saydamlık</span>
+                <span id="wmOpacityVal" class="font-semibold text-blue-600">35%</span>
+              </div>
+              <input id="wmOpacityRange" type="range" min="10" max="85" value="35" class="w-full accent-blue-600" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-600 font-medium">Açı</span>
+                <span id="wmAngleVal" class="font-semibold text-blue-600">-24°</span>
+              </div>
+              <input id="wmAngleRange" type="range" min="-60" max="60" value="-24" class="w-full accent-blue-600" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exam Tools: Booklet A/B, Auto Numbering, Writing Lines, Exam Header -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Sınav Araçları</h2>
+          <button id="shuffleQuestionsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+            <span>Soruları Karıştır</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-slate-700">Kitapçık Grubu (1. Sayfa)</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-booklet="none" class="booklet-group-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">Yok</button>
+              <button type="button" data-booklet="A" class="booklet-group-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">A Grubu</button>
+              <button type="button" data-booklet="B" class="booklet-group-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">B Grubu</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-medium text-slate-700">Alt Pay Çözüm Çizgileri</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-line-style="none" class="extra-line-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">Yok</button>
+              <button type="button" data-line-style="solid" class="extra-line-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">Çizgili</button>
+              <button type="button" data-line-style="dotted" class="extra-line-btn py-1.5 px-2 text-xs font-semibold rounded-lg border border-slate-200 transition">Noktalı</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 space-y-3">
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="text-xs sm:text-sm text-slate-700">Soru Numaralarını Otomatik Sırala (1, 2, 3...)</span>
+            <input id="autoNumberToggle" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+          </label>
+
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <span class="text-xs sm:text-sm text-slate-700">1. Sayfaya Hazır Sınav Üst Başlığı Ekle</span>
+            <input id="addExamHeaderToggle" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+          </label>
+
+          <div id="examHeaderOptionsRow" class="hidden pl-3 border-l-2 border-blue-200 space-y-2.5 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="examSchoolInput" type="text" placeholder="Okul / Kurum Adı" class="w-full text-xs sm:text-sm rounded-lg border border-slate-300 px-3 py-1.5 outline-none focus:ring-2 focus:ring-blue-500" />
+              <input id="examDateInput" type="text" placeholder="Tarih / Süre (ör. 14.12.2026 • 40 dk)" class="w-full text-xs sm:text-sm rounded-lg border border-slate-300 px-3 py-1.5 outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <input id="examTitleInput" type="text" placeholder="Sınav Başlığı (ör. 7. Sınıf Fen Bilimleri 1. Dönem 1. Yazılı)" class="w-full text-xs sm:text-sm rounded-lg border border-slate-300 px-3 py-1.5 outline-none focus:ring-2 focus:ring-blue-500" />
+            <label class="flex items-center justify-between gap-2 cursor-pointer">
+              <span class="text-xs text-slate-600">Ad-Soyad / Sınıf / No / Puan Kutusu Göster</span>
+              <input id="examStudentRowToggle" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
+            </label>
+          </div>
+        </div>
+      </section>
 
       <!-- Frame & Alignment (Global Defaults) -->
       <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
@@ -1127,6 +1241,11 @@
           <h3 class="text-sm font-bold text-slate-800">Kayıtlı Yazılılar / Projeler</h3>
         </div>
         <div class="flex items-center gap-1.5">
+          <input id="importProjectInput" type="file" accept=".json,.spdf.json" class="hidden" />
+          <button id="importProjectBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-semibold transition" title="Yedekten İçe Aktar">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>İçe Aktar</span>
+          </button>
           <button id="modalNewProjectBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
             <span>Yeni Proje</span>
@@ -1210,6 +1329,20 @@
         cleanWatermark: false,
         addWatermark: false,
         watermarkText: '',
+        watermarkLayout: 'tiled',
+        watermarkWeight: 'bold',
+        watermarkColor: '#94a3b8',
+        watermarkSize: 20,
+        watermarkOpacity: 35,
+        watermarkAngle: -24,
+        bookletGroup: 'none',
+        extraSpaceLineStyle: 'none',
+        autoNumberQuestions: false,
+        addExamHeader: false,
+        examSchoolName: '',
+        examTitle: '',
+        examDate: '',
+        examShowStudentRow: true,
         gapThreshold: 22,
         blockGap: 10,
         margin: 24,
@@ -1429,6 +1562,61 @@
         sw.classList.toggle('ring-offset-1', active);
         sw.classList.toggle('ring-blue-600', active);
       });
+      document.querySelectorAll('.wm-layout-btn').forEach(btn => {
+        const active = btn.getAttribute('data-wm-layout') === (state.settings.watermarkLayout || 'tiled');
+        btn.classList.toggle('bg-blue-600', active);
+        btn.classList.toggle('text-white', active);
+      });
+      document.querySelectorAll('.wm-weight-btn').forEach(btn => {
+        const active = btn.getAttribute('data-wm-weight') === (state.settings.watermarkWeight || 'bold');
+        btn.classList.toggle('bg-blue-600', active);
+        btn.classList.toggle('text-white', active);
+      });
+      const activeWmColor = (state.settings.watermarkColor || '#94a3b8').toLowerCase();
+      const wmColorInp = document.getElementById('watermarkColorInput');
+      if (wmColorInp) wmColorInp.value = activeWmColor;
+      document.querySelectorAll('.wm-color-swatch').forEach(sw => {
+        const active = sw.getAttribute('data-wm-color').toLowerCase() === activeWmColor;
+        sw.classList.toggle('ring-2', active);
+        sw.classList.toggle('ring-offset-1', active);
+        sw.classList.toggle('ring-blue-600', active);
+      });
+      const wmSizeEl = document.getElementById('wmSizeRange');
+      const wmSizeVal = document.getElementById('wmSizeVal');
+      if (wmSizeEl) wmSizeEl.value = state.settings.watermarkSize || 20;
+      if (wmSizeVal) wmSizeVal.textContent = `${state.settings.watermarkSize || 20} px`;
+      const wmOpEl = document.getElementById('wmOpacityRange');
+      const wmOpVal = document.getElementById('wmOpacityVal');
+      if (wmOpEl) wmOpEl.value = state.settings.watermarkOpacity || 35;
+      if (wmOpVal) wmOpVal.textContent = `${state.settings.watermarkOpacity || 35}%`;
+      const wmAngEl = document.getElementById('wmAngleRange');
+      const wmAngVal = document.getElementById('wmAngleVal');
+      if (wmAngEl) wmAngEl.value = state.settings.watermarkAngle ?? -24;
+      if (wmAngVal) wmAngVal.textContent = `${state.settings.watermarkAngle ?? -24}°`;
+      document.querySelectorAll('.booklet-group-btn').forEach(btn => {
+        const active = btn.getAttribute('data-booklet') === (state.settings.bookletGroup || 'none');
+        btn.classList.toggle('bg-blue-600', active);
+        btn.classList.toggle('text-white', active);
+      });
+      document.querySelectorAll('.extra-line-btn').forEach(btn => {
+        const active = btn.getAttribute('data-line-style') === (state.settings.extraSpaceLineStyle || 'none');
+        btn.classList.toggle('bg-blue-600', active);
+        btn.classList.toggle('text-white', active);
+      });
+      const anEl = document.getElementById('autoNumberToggle');
+      if (anEl) anEl.checked = !!state.settings.autoNumberQuestions;
+      const ehEl = document.getElementById('addExamHeaderToggle');
+      if (ehEl) ehEl.checked = !!state.settings.addExamHeader;
+      const ehRow = document.getElementById('examHeaderOptionsRow');
+      if (ehRow) ehRow.classList.toggle('hidden', !state.settings.addExamHeader);
+      const schEl = document.getElementById('examSchoolInput');
+      if (schEl && schEl.value !== (state.settings.examSchoolName || '')) schEl.value = state.settings.examSchoolName || '';
+      const titEl = document.getElementById('examTitleInput');
+      if (titEl && titEl.value !== (state.settings.examTitle || '')) titEl.value = state.settings.examTitle || '';
+      const datEl = document.getElementById('examDateInput');
+      if (datEl && datEl.value !== (state.settings.examDate || '')) datEl.value = state.settings.examDate || '';
+      const stuEl = document.getElementById('examStudentRowToggle');
+      if (stuEl) stuEl.checked = state.settings.examShowStudentRow !== false;
       renderFooterMiniPreview();
     }
 
@@ -2110,6 +2298,96 @@
       return out;
     }
 
+    function getExamHeaderHeight() {
+      if (state.settings.addExamHeader) {
+        return state.settings.examShowStudentRow !== false ? 72 : 46;
+      }
+      if (state.settings.bookletGroup && state.settings.bookletGroup !== 'none') {
+        return 26;
+      }
+      return 0;
+    }
+
+    function buildExamHeaderCanvas(usableW, scale = 2) {
+      const h = getExamHeaderHeight();
+      if (h <= 0) return null;
+      const c = document.createElement('canvas');
+      c.width = Math.round(usableW * scale);
+      c.height = Math.round(h * scale);
+      const ctx = c.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, usableW, h);
+
+      const group = state.settings.bookletGroup || 'none';
+      if (!state.settings.addExamHeader) {
+        if (group !== 'none') {
+          const bw = 74, bh = 20;
+          const bx = usableW - bw;
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(bx, 1, bw, bh, 5) : ctx.rect(bx, 1, bw, bh);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 10px Inter, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${group} GRUBU`, bx + bw / 2, 11);
+        }
+        return c;
+      }
+
+      const showStu = state.settings.examShowStudentRow !== false;
+      const topH = showStu ? 42 : h - 4;
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.1;
+      ctx.strokeRect(0.6, 0.6, usableW - 1.2, h - 5);
+
+      const school = (state.settings.examSchoolName || 'OKUL / KURUM ADI').trim();
+      const title = (state.settings.examTitle || 'SINAV / ÇALIŞMA KAĞIDI').trim();
+      const dt = (state.settings.examDate || '').trim();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '700 10.5px Inter, system-ui, sans-serif';
+      ctx.fillText(school, usableW / 2, 12, usableW - 120);
+      ctx.font = '600 9.5px Inter, system-ui, sans-serif';
+      ctx.fillText(title, usableW / 2, 26, usableW - 120);
+      if (dt) {
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 8px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(dt, 8, 12, 120);
+      }
+      if (group !== 'none') {
+        const bw = 62, bh = 18;
+        const bx = usableW - bw - 6;
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(bx, 6, bw, bh);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 9px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${group} GRUBU`, bx + bw / 2, 15.5);
+      }
+
+      if (showStu) {
+        ctx.beginPath();
+        ctx.moveTo(0.6, topH);
+        ctx.lineTo(usableW - 0.6, topH);
+        ctx.stroke();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '600 8.5px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        const rowY = topH + (h - 5 - topH) / 2;
+        ctx.fillText('Adı Soyadı: ________________________', 8, rowY);
+        ctx.fillText('Sınıf / No: ____________', usableW * 0.50, rowY);
+        ctx.fillText('Puan: ______', usableW * 0.80, rowY);
+      }
+      return c;
+    }
+
     function packBlocks(visibleBlocks, globalScale) {
       const { columns, blockGap, margin } = state.settings;
       const colGap = columns === 2 ? 16 : 0;
@@ -2147,8 +2425,9 @@
         const scaledDrawW = drawW * globalScale;
         const totalItemH = drawH + blk.extraSpace;
 
+        const pageUsableH = pages.length === 0 ? Math.max(120, usableH - getExamHeaderHeight()) : usableH;
         const gapNeeded = currentPage.columns[colIdx].length > 0 ? blockGap : 0;
-        if (currentPage.colHeights[colIdx] + gapNeeded + totalItemH > usableH && currentPage.columns[colIdx].length > 0) {
+        if (currentPage.colHeights[colIdx] + gapNeeded + totalItemH > pageUsableH && currentPage.columns[colIdx].length > 0) {
           if (colIdx + 1 < columns) {
             colIdx++;
           } else {
@@ -2257,6 +2536,7 @@
       const colGap = columns === 2 ? 16 : 0;
       const zoom = state.previewZoom;
 
+      let autoQNum = 1;
       state.packedPages.forEach((page, pIdx) => {
         const pageWrapper = document.createElement('div');
         pageWrapper.className = 'flex flex-col items-center gap-2 mx-auto';
@@ -2271,10 +2551,27 @@
         a4El.style.width = `${A4_WIDTH * zoom}px`;
         a4El.style.height = `${A4_HEIGHT * zoom}px`;
         a4El.style.padding = `${margin * zoom}px`;
+        const hdrH = (pIdx === 0) ? getExamHeaderHeight() : 0;
         a4El.style.display = 'grid';
         a4El.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
         a4El.style.columnGap = `${colGap * zoom}px`;
         a4El.style.alignItems = 'start';
+        a4El.style.paddingTop = `${(margin + hdrH) * zoom}px`;
+
+        if (pIdx === 0 && hdrH > 0) {
+          const hdrCanv = buildExamHeaderCanvas(A4_WIDTH - margin * 2, 2);
+          if (hdrCanv) {
+            const hdrImg = document.createElement('img');
+            hdrImg.src = hdrCanv.toDataURL('image/png');
+            hdrImg.style.position = 'absolute';
+            hdrImg.style.left = `${margin * zoom}px`;
+            hdrImg.style.top = `${margin * zoom}px`;
+            hdrImg.style.width = `${(A4_WIDTH - margin * 2) * zoom}px`;
+            hdrImg.style.height = `${hdrH * zoom}px`;
+            hdrImg.style.pointerEvents = 'none';
+            a4El.appendChild(hdrImg);
+          }
+        }
 
         page.columns.forEach(colItems => {
           const colEl = document.createElement('div');
@@ -2319,8 +2616,46 @@
               blockCanvas.style.height = `${item.drawH * zoom}px`;
             }
             blockCanvas.style.display = 'block';
+            frameBox.style.position = 'relative';
             frameBox.appendChild(blockCanvas);
+            if (state.settings.autoNumberQuestions && !blk.isHeader) {
+              const numOv = document.createElement('div');
+              numOv.textContent = `${autoQNum++}.`;
+              numOv.style.position = 'absolute';
+              numOv.style.top = `${2 * zoom}px`;
+              numOv.style.left = `${2 * zoom}px`;
+              numOv.style.minWidth = `${19 * zoom}px`;
+              numOv.style.height = `${14 * zoom}px`;
+              numOv.style.padding = `0 ${3 * zoom}px`;
+              numOv.style.background = '#ffffff';
+              numOv.style.color = '#0f172a';
+              numOv.style.fontWeight = '700';
+              numOv.style.fontSize = `${10 * zoom}px`;
+              numOv.style.lineHeight = `${14 * zoom}px`;
+              numOv.style.pointerEvents = 'none';
+              frameBox.appendChild(numOv);
+            }
             blkEl.appendChild(frameBox);
+            const lineSt = state.settings.extraSpaceLineStyle || 'none';
+            if (lineSt !== 'none' && item.extraSpace >= 16) {
+              const linesWrap = document.createElement('div');
+              linesWrap.style.position = 'relative';
+              linesWrap.style.width = '100%';
+              linesWrap.style.height = `${item.extraSpace * zoom}px`;
+              linesWrap.style.pointerEvents = 'none';
+              const step = 18;
+              for (let ly = 14; ly <= item.extraSpace - 2; ly += step) {
+                const ln = document.createElement('div');
+                ln.style.position = 'absolute';
+                ln.style.left = '0';
+                ln.style.right = '0';
+                ln.style.top = `${ly * zoom}px`;
+                ln.style.borderTop = `1px ${lineSt === 'dotted' ? 'dotted' : 'solid'} #94a3b8`;
+                linesWrap.appendChild(ln);
+              }
+              blkEl.style.paddingBottom = '0px';
+              blkEl.appendChild(linesWrap);
+            }
 
             blkEl.addEventListener('click', (e) => {
               e.stopPropagation();
@@ -2343,21 +2678,34 @@
           wmLayer.style.overflow = 'hidden';
           wmLayer.style.zIndex = '5';
           const txt = state.settings.watermarkText.trim();
-          const positions = [
-            { top: '22%', left: '12%' },
-            { top: '50%', left: '30%' },
-            { top: '76%', left: '16%' }
-          ];
+          const wmLayout = state.settings.watermarkLayout || 'tiled';
+          const wmWeight = (state.settings.watermarkWeight || 'bold') === 'bold' ? '700' : '400';
+          const wmColor = state.settings.watermarkColor || '#94a3b8';
+          const wmSize = Number(state.settings.watermarkSize || 20);
+          const wmOpacity = Number(state.settings.watermarkOpacity || 35) / 100;
+          const wmAngle = Number(state.settings.watermarkAngle ?? -24);
+
+          const positions = wmLayout === 'single'
+            ? [{ top: '50%', left: '50%' }]
+            : [
+                { top: '18%', left: '22%' },
+                { top: '18%', left: '72%' },
+                { top: '42%', left: '48%' },
+                { top: '65%', left: '22%' },
+                { top: '65%', left: '72%' },
+                { top: '86%', left: '48%' }
+              ];
           positions.forEach(pos => {
             const sp = document.createElement('span');
             sp.textContent = txt;
             sp.style.position = 'absolute';
             sp.style.top = pos.top;
             sp.style.left = pos.left;
-            sp.style.transform = 'rotate(-24deg)';
-            sp.style.fontSize = `${14 * zoom}px`;
-            sp.style.fontWeight = '600';
-            sp.style.color = 'rgba(148, 163, 184, 0.38)';
+            sp.style.transform = `translate(-50%, -50%) rotate(${wmAngle}deg)`;
+            sp.style.fontSize = `${wmSize * zoom}px`;
+            sp.style.fontWeight = wmWeight;
+            sp.style.color = wmColor;
+            sp.style.opacity = String(wmOpacity);
             sp.style.whiteSpace = 'nowrap';
             wmLayer.appendChild(sp);
           });
@@ -2546,6 +2894,8 @@
         const { PDFDocument, StandardFonts, rgb } = PDFLib;
         const pdfDoc = await PDFDocument.create();
         const helveticaFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+        const helveticaBoldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+        let pdfAutoQNum = 1;
         let embeddedFooterImg = null;
         if (state.settings.keepFooterNotice && state.footerCanvas) {
           const fUrl = state.footerCanvas.toDataURL('image/png');
@@ -2563,9 +2913,23 @@
           const page = state.packedPages[pIdx];
           const pdfPage = pdfDoc.addPage([A4_WIDTH, A4_HEIGHT]);
 
+          const pdfHdrH = (pIdx === 0) ? getExamHeaderHeight() : 0;
+          if (pIdx === 0 && pdfHdrH > 0) {
+            const hdrCanv = buildExamHeaderCanvas(A4_WIDTH - margin * 2, 2);
+            if (hdrCanv) {
+              const hdrPngBytes = await (await fetch(hdrCanv.toDataURL('image/png'))).arrayBuffer();
+              const embeddedHdr = await pdfDoc.embedPng(hdrPngBytes);
+              pdfPage.drawImage(embeddedHdr, {
+                x: margin,
+                y: A4_HEIGHT - margin - pdfHdrH,
+                width: A4_WIDTH - margin * 2,
+                height: pdfHdrH
+              });
+            }
+          }
           for (let cIdx = 0; cIdx < page.columns.length; cIdx++) {
             const xOffset = margin + cIdx * (colW + colGap);
-            let yCursor = A4_HEIGHT - margin;
+            let yCursor = A4_HEIGHT - margin - pdfHdrH;
 
             for (const item of page.columns[cIdx]) {
               const blockCanvas = renderBlockToCanvas(item.block);
@@ -2630,27 +2994,78 @@
                   height: item.drawH
                 });
               }
+              if (state.settings.autoNumberQuestions && !item.block.isHeader) {
+                const qTxt = `${pdfAutoQNum++}.`;
+                pdfPage.drawRectangle({
+                  x: drawX + 2,
+                  y: yCursor + item.drawH - 16,
+                  width: 21,
+                  height: 14,
+                  color: rgb(1, 1, 1)
+                });
+                pdfPage.drawText(qTxt, {
+                  x: drawX + 4,
+                  y: yCursor + item.drawH - 13,
+                  size: 10,
+                  font: helveticaBoldFont,
+                  color: rgb(0.06, 0.09, 0.16)
+                });
+              }
+              const pdfLineSt = state.settings.extraSpaceLineStyle || 'none';
+              if (pdfLineSt !== 'none' && item.extraSpace >= 16) {
+                for (let ly = 14; ly <= item.extraSpace - 2; ly += 18) {
+                  const lineY = yCursor - ly;
+                  const lineOpts = {
+                    start: { x: drawX, y: lineY },
+                    end: { x: drawX + item.drawW, y: lineY },
+                    thickness: 0.75,
+                    color: rgb(0.58, 0.64, 0.72)
+                  };
+                  if (pdfLineSt === 'dotted') lineOpts.dashArray = [1.5, 3];
+                  pdfPage.drawLine(lineOpts);
+                }
+              }
               yCursor -= (item.extraSpace + blockGap);
             }
           }
           if (state.settings.addWatermark && state.settings.watermarkText.trim()) {
             const wmTxt = state.settings.watermarkText.trim();
-            const wmPositions = [
-              { x: A4_WIDTH * 0.14, y: A4_HEIGHT * 0.72 },
-              { x: A4_WIDTH * 0.30, y: A4_HEIGHT * 0.45 },
-              { x: A4_WIDTH * 0.18, y: A4_HEIGHT * 0.20 }
-            ];
+            const wmScale = 2;
+            const wmCanv = document.createElement('canvas');
+            wmCanv.width = Math.round(A4_WIDTH * wmScale);
+            wmCanv.height = Math.round(A4_HEIGHT * wmScale);
+            const wctx = wmCanv.getContext('2d');
+            const wmLayout = state.settings.watermarkLayout || 'tiled';
+            const wmWeight = (state.settings.watermarkWeight || 'bold') === 'bold' ? '700' : '400';
+            const wmColor = state.settings.watermarkColor || '#94a3b8';
+            const wmSize = Number(state.settings.watermarkSize || 20) * wmScale;
+            const wmOpacity = Number(state.settings.watermarkOpacity || 35) / 100;
+            const wmAngle = (Number(state.settings.watermarkAngle ?? -24) * Math.PI) / 180;
+            wctx.fillStyle = wmColor;
+            wctx.globalAlpha = wmOpacity;
+            wctx.font = `${wmWeight} ${wmSize}px Inter, system-ui, -apple-system, sans-serif`;
+            wctx.textAlign = 'center';
+            wctx.textBaseline = 'middle';
+            const wmPositions = wmLayout === 'single'
+              ? [{ x: 0.50, y: 0.50 }]
+              : [
+                  { x: 0.22, y: 0.18 },
+                  { x: 0.72, y: 0.18 },
+                  { x: 0.48, y: 0.42 },
+                  { x: 0.22, y: 0.65 },
+                  { x: 0.72, y: 0.65 },
+                  { x: 0.48, y: 0.86 }
+                ];
             wmPositions.forEach(p => {
-              pdfPage.drawText(wmTxt, {
-                x: p.x,
-                y: p.y,
-                size: 13,
-                font: helveticaFont,
-                color: rgb(0.62, 0.65, 0.70),
-                opacity: 0.38,
-                rotate: PDFLib.degrees(24)
-              });
+              wctx.save();
+              wctx.translate(wmCanv.width * p.x, wmCanv.height * p.y);
+              wctx.rotate(wmAngle);
+              wctx.fillText(wmTxt, 0, 0);
+              wctx.restore();
             });
+            const wmPngBytes = await (await fetch(wmCanv.toDataURL('image/png'))).arrayBuffer();
+            const embeddedWm = await pdfDoc.embedPng(wmPngBytes);
+            pdfPage.drawImage(embeddedWm, { x: 0, y: 0, width: A4_WIDTH, height: A4_HEIGHT });
           }
           if (embeddedFooterImg) {
             const fMet = getFooterLayoutMetrics(margin);
@@ -2736,7 +3151,9 @@
       let qNum = 1;
       state.blocks.forEach(b => {
         if (!b.hidden) {
-          b.label = b.isHeader ? 'Sınav Başlığı' : `Soru #${qNum++}`;
+          if (b.isFooter) b.label = 'Alt Bilgi';
+          else if (b.isHeader) b.label = 'Sınav Başlığı';
+          else b.label = `Soru #${qNum++}`;
         }
       });
     }
@@ -2802,6 +3219,11 @@
       els.boundaryActionBar.classList.remove('hidden');
       els.selectedBoundaryLabel.textContent = `${blk.label} (Sayfa ${blk.sourcePage})`;
       els.toggleBoundaryTypeBtn.textContent = blk.isHeader ? 'Soru Yap' : 'Başlık Yap';
+      if (els.setAsFooterBtn) {
+        els.setAsFooterBtn.textContent = blk.isFooter ? 'Alt Bilgi ✓' : 'Alt Bilgi Yap';
+        els.setAsFooterBtn.classList.toggle('bg-teal-600', !!blk.isFooter);
+        els.setAsFooterBtn.classList.toggle('text-white', !!blk.isFooter);
+      }
     }
 
     function renderBoundaryEditor() {
@@ -2850,57 +3272,25 @@
           const detectAutoXRange = (yStartPx, yEndPx, startXPct, endXPct) => {
             const w = pageObj.width;
             const h = pageObj.height;
+            const scaleFactor = w / A4_WIDTH;
+            const defaultXStart = Math.floor(w * 0.035);
+            const defaultXEnd = Math.floor(w * 0.965);
             const ctx = pageObj.canvas.getContext('2d', { willReadFrequently: true });
             const imgData = ctx.getImageData(0, 0, w, h).data;
             const gutterX = detectTwoColumnGutter(imgData, w, h, Math.floor(h * 0.15), Math.floor(h * 0.92));
 
-            let scanX0 = Math.floor(w * 0.02);
-            let scanX1 = Math.floor(w * 0.98);
             if (gutterX !== null) {
               const gPct = (gutterX / w) * 100;
               const minP = Math.min(startXPct, endXPct);
               const maxP = Math.max(startXPct, endXPct);
+              const padG = Math.round(4 * scaleFactor);
               if (maxP <= gPct + 2) {
-                scanX1 = Math.max(scanX0 + 20, gutterX - 4);
+                return { xStart: defaultXStart, xEnd: Math.max(defaultXStart + 20, gutterX - padG) };
               } else if (minP >= gPct - 2) {
-                scanX0 = Math.min(scanX1 - 20, gutterX + 4);
+                return { xStart: Math.min(defaultXEnd - 20, gutterX + padG), xEnd: defaultXEnd };
               }
             }
-
-            const y0 = Math.max(0, yStartPx);
-            const y1 = Math.min(h - 1, yEndPx);
-            let minContentX = scanX1;
-            let maxContentX = scanX0;
-            let found = false;
-
-            for (let x = scanX0; x <= scanX1; x += 2) {
-              let colDark = 0;
-              for (let y = y0; y <= y1; y += 3) {
-                const idx = (y * w + x) * 4;
-                const lum = 0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2];
-                if (lum < 190) {
-                  colDark++;
-                  if (colDark >= 1) break;
-                }
-              }
-              if (colDark >= 1) {
-                if (!found) minContentX = x;
-                maxContentX = x;
-                found = true;
-              }
-            }
-
-            if (!found || (maxContentX - minContentX) < Math.round(w * 0.04)) {
-              return {
-                xStart: Math.max(Math.floor(w * 0.035), scanX0),
-                xEnd: Math.min(Math.floor(w * 0.965), scanX1)
-              };
-            }
-            const padX = Math.round(w * 0.014);
-            return {
-              xStart: Math.max(Math.floor(w * 0.02), minContentX - padX),
-              xEnd: Math.min(Math.floor(w * 0.98), maxContentX + padX)
-            };
+            return { xStart: defaultXStart, xEnd: defaultXEnd };
           };
 
           pageWrap.addEventListener('pointerdown', (e) => {
@@ -3639,6 +4029,61 @@
       state.settings.watermarkText = e.target.value; saveAppSettings();
       if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
     });
+    document.querySelectorAll('.wm-layout-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.settings.watermarkLayout = btn.getAttribute('data-wm-layout');
+        saveAppSettings(); syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+      });
+    });
+    document.querySelectorAll('.wm-weight-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.settings.watermarkWeight = btn.getAttribute('data-wm-weight');
+        saveAppSettings(); syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+      });
+    });
+    document.querySelectorAll('.wm-color-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        state.settings.watermarkColor = sw.getAttribute('data-wm-color');
+        saveAppSettings(); syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+      });
+    });
+    const wmColorInpEl = document.getElementById('watermarkColorInput');
+    if (wmColorInpEl) {
+      const onWmCol = (e) => {
+        state.settings.watermarkColor = e.target.value;
+        saveAppSettings(); syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+      };
+      wmColorInpEl.addEventListener('input', onWmCol);
+      wmColorInpEl.addEventListener('change', onWmCol);
+    }
+    const wmSizeRangeEl = document.getElementById('wmSizeRange');
+    if (wmSizeRangeEl) {
+      wmSizeRangeEl.addEventListener('input', (e) => {
+        state.settings.watermarkSize = parseInt(e.target.value, 10);
+        saveAppSettings(); syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+      });
+    }
+    const wmOpacityRangeEl = document.getElementById('wmOpacityRange');
+    if (wmOpacityRangeEl) {
+      wmOpacityRangeEl.addEventListener('input', (e) => {
+        state.settings.watermarkOpacity = parseInt(e.target.value, 10);
+        saveAppSettings(); syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+      });
+    }
+    const wmAngleRangeEl = document.getElementById('wmAngleRange');
+    if (wmAngleRangeEl) {
+      wmAngleRangeEl.addEventListener('input', (e) => {
+        state.settings.watermarkAngle = parseInt(e.target.value, 10);
+        saveAppSettings(); syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+      });
+    }
 
     els.gapThresholdRange.addEventListener('input', (e) => {
       state.settings.gapThreshold = parseInt(e.target.value, 10); saveAppSettings();
@@ -4483,8 +4928,16 @@
           });
         });
 
+        const expBtn = document.createElement('button');
+        expBtn.type = 'button';
+        expBtn.className = 'px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 text-[11px] font-semibold transition';
+        expBtn.textContent = 'Yedekle';
+        expBtn.title = 'Dosya olarak indir (başka cihaza aktar)';
+        expBtn.addEventListener('click', () => exportProjectBackupFile(proj));
+
         actions.appendChild(openBtn);
         actions.appendChild(dupBtn);
+        actions.appendChild(expBtn);
         actions.appendChild(renBtn);
         actions.appendChild(delBtn);
         card.appendChild(info);
@@ -4505,6 +4958,145 @@
     document.getElementById('modalNewProjectBtn').addEventListener('click', async () => {
       projectsModal.classList.add('hidden');
       await startNewBlankProject();
+    });
+
+    // --- Exam Tools Event Listeners ---
+    document.getElementById('shuffleQuestionsBtn').addEventListener('click', () => {
+      const visQ = state.blocks.filter(b => !b.hidden && !b.isHeader && !b.isFooter);
+      if (visQ.length < 2) {
+        showToast('Karıştırmak için en az 2 soru gerekli.', 'warn');
+        return;
+      }
+      for (let i = visQ.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [visQ[i], visQ[j]] = [visQ[j], visQ[i]];
+      }
+      let qCursor = 0;
+      state.blocks = state.blocks.map(b => (!b.hidden && !b.isHeader && !b.isFooter) ? visQ[qCursor++] : b);
+      recomputeLayoutAndRender();
+      showToast('Soruların sırası karıştırıldı.', 'success');
+    });
+
+    document.querySelectorAll('.booklet-group-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.settings.bookletGroup = btn.getAttribute('data-booklet');
+        saveAppSettings(); syncLayoutPillButtons();
+        recomputeLayoutAndRender();
+      });
+    });
+
+    document.querySelectorAll('.extra-line-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.settings.extraSpaceLineStyle = btn.getAttribute('data-line-style');
+        saveAppSettings(); syncLayoutPillButtons();
+        if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+      });
+    });
+
+    document.getElementById('autoNumberToggle').addEventListener('change', (e) => {
+      state.settings.autoNumberQuestions = e.target.checked;
+      saveAppSettings();
+      if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+    });
+
+    document.getElementById('addExamHeaderToggle').addEventListener('change', (e) => {
+      state.settings.addExamHeader = e.target.checked;
+      saveAppSettings(); syncLayoutPillButtons();
+      recomputeLayoutAndRender();
+    });
+
+    document.getElementById('examSchoolInput').addEventListener('input', (e) => {
+      state.settings.examSchoolName = e.target.value; saveAppSettings();
+      if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+    });
+    document.getElementById('examTitleInput').addEventListener('input', (e) => {
+      state.settings.examTitle = e.target.value; saveAppSettings();
+      if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+    });
+    document.getElementById('examDateInput').addEventListener('input', (e) => {
+      state.settings.examDate = e.target.value; saveAppSettings();
+      if (!els.previewModal.classList.contains('hidden')) renderPreviewPages();
+    });
+    document.getElementById('examStudentRowToggle').addEventListener('change', (e) => {
+      state.settings.examShowStudentRow = e.target.checked;
+      saveAppSettings();
+      recomputeLayoutAndRender();
+    });
+
+    function uint8ToBase64(u8) {
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < u8.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUint8(b64) {
+      const bin = atob(b64);
+      const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      return u8;
+    }
+
+    function exportProjectBackupFile(proj) {
+      const payload = {
+        format: 'spdf-project-v1',
+        name: proj.name,
+        pdfFileName: proj.pdfFileName || '',
+        pdfBase64: proj.pdfBytes ? uint8ToBase64(new Uint8Array(proj.pdfBytes)) : null,
+        settings: proj.settings || null,
+        footerMeta: proj.footerMeta || null,
+        footerSourceRect: proj.footerSourceRect || null,
+        blocksData: proj.blocksData || []
+      };
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (proj.name || 'yazili').replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]+/g, '_');
+      a.href = url;
+      a.download = `${safeName}.spdf.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`"${proj.name}" yedek dosyası indirildi.`, 'success');
+    }
+
+    document.getElementById('importProjectBtn').addEventListener('click', () => {
+      document.getElementById('importProjectInput').click();
+    });
+
+    document.getElementById('importProjectInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!data || data.format !== 'spdf-project-v1') {
+          showToast('Geçersiz proje yedek dosyası.', 'error');
+          return;
+        }
+        const imported = {
+          id: 'proj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: data.name || 'İçe Aktarılan Yazılı',
+          updatedAt: Date.now(),
+          pdfFileName: data.pdfFileName || '',
+          pdfBytes: data.pdfBase64 ? base64ToUint8(data.pdfBase64) : null,
+          pageCount: 0,
+          blockCount: (data.blocksData || []).filter(b => !b.hidden && !b.isFooter).length,
+          settings: data.settings || { ...INITIAL_DEFAULT_SETTINGS },
+          footerMeta: data.footerMeta || null,
+          footerSourceRect: data.footerSourceRect || null,
+          blocksData: data.blocksData || []
+        };
+        await dbPutProject(imported);
+        document.getElementById('projectsModal').classList.add('hidden');
+        await loadProjectFromDB(imported);
+        showToast(`"${imported.name}" içe aktarıldı ve açıldı.`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Proje dosyası okunamadı.', 'error');
+      }
     });
 
     window.addEventListener('DOMContentLoaded', async () => {
